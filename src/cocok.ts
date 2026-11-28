@@ -1,4 +1,5 @@
 // Penilaian kecocokan profil terhadap satu formasi. Murni, tanpa akses DOM.
+import { syaratDariDokumen } from "./dokumen.ts";
 import type { StatusBerkas } from "./pantau.ts";
 
 export type Formasi = {
@@ -107,6 +108,8 @@ export function nilai(f: Formasi, p: Profil, s: Syarat | undefined, hariIni: str
 
   if (!s) {
     cek.push("Syarat instansi ini belum diringkas, baca pengumumannya");
+    const diminta = syaratDariDokumen(f.dokumen);
+    if (diminta.length) cek.push(`Dokumen khusus yang diminta: ${diminta.join(", ")}`);
   } else {
     // Kejaksaan tidak mensyaratkan IPK untuk cum laude, instansi lain tetap memakai batasnya.
     const min = papua || disabilitas ? s.ipkMin.khusus : s.ipkMin.umum;

@@ -1,6 +1,8 @@
 // Komponen pendukung: label status, formulir profil, panel detail.
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { syaratDariDokumen } from "./dokumen.ts";
 import { TEKS_PANTAU } from "./pantau.ts";
+import { rapikanLokasi } from "./riwayat.ts";
 import { cakupan, jenisSkb, PROFIL_KOSONG, rapikanProdi, SKB, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
 
 export const rupiah = (n: number | null) =>
@@ -170,7 +172,7 @@ export function IsiDetail({ formasi, hasil, syarat, children, aksi }: PropDetail
         {[
           ["Jenis formasi", judulJenis(formasi.jenis)],
           ["Jumlah kebutuhan", `${formasi.jumlah} kursi`],
-          ["Penempatan", formasi.penempatan],
+          ["Penempatan", rapikanLokasi(formasi.penempatan)],
           ["Penghasilan", `${rupiah(formasi.gajiMin)} - ${rupiah(formasi.gajiMax)}`],
         ].map(([k, v]) => (
           <div key={k}>
@@ -199,6 +201,24 @@ export function IsiDetail({ formasi, hasil, syarat, children, aksi }: PropDetail
               </li>
             ))}
           </ul>
+        </section>
+      )}
+      {!syarat && (
+        <p className="rounded-lg border border-warn px-3 py-2 text-sm font-medium text-warn">
+          ! Pengumuman instansi ini belum diringkas. Batas IPK, akreditasi, dan jenis SKB belum tersedia.
+        </p>
+      )}
+      {syaratDariDokumen(formasi.dokumen).length > 0 && (
+        <section className="text-sm">
+          <h3 className="mb-1 text-base font-medium">Dokumen khusus</h3>
+          <ul className="flex flex-wrap gap-1.5">
+            {syaratDariDokumen(formasi.dokumen).map((s) => (
+              <li key={s} className="rounded-md border border-warn px-2 py-0.5 text-xs font-semibold text-warn">
+                {s}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1 text-xs text-ink-2">Dikenali otomatis dari daftar dokumen SSCASN.</p>
         </section>
       )}
       {syarat?.statusBerkas === "berubah" && (

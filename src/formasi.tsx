@@ -9,9 +9,10 @@ import {
 } from "@tanstack/react-table";
 import { useEffect, useMemo, useState } from "react";
 import { FormProfil, InputPelamar, IsiDetail, judulJenis, Kolom, LABEL, LabelStatus, PanelDetail, rupiah } from "./bagian.tsx";
+import { rapikanLokasi } from "./riwayat.ts";
 import { cakupan, CAKUPAN, jenisSkb, SKB, teksRasio, type Cakupan, type JenisSkb, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
 
-export type Baris = Formasi & { hasil: Hasil; pelamar: string; rasio: number | undefined };
+export type Baris = Formasi & { hasil: Hasil; pelamar: string; rasio: number | undefined; baruBerubah: "baru" | "berubah" | undefined };
 
 const FILTER_KOSONG = { cari: "", instansi: "", jenis: "", status: "", gaji: "", prodi: "", skb: "" };
 const DI_HP = ["jabatan", "jumlah", "status"];
@@ -27,7 +28,7 @@ const URUTAN: { nilai: string; teks: string; id: string; desc: boolean }[] = [
 ];
 
 // huruf pengganti lambang; lambang resmi instansi sengaja tidak dipakai
-const HURUF: Record<string, string> = { BPK: "BPK", BPKP: "BPKP", "Kejaksaan RI": "KJ", Kemenkum: "KH" };
+const HURUF: Record<string, string> = { BPK: "BPK", BPKP: "BPKP", "Kejaksaan RI": "KJ", Kemenkum: "KH", "Kepolisian Negara": "POLRI" };
 
 function useLayarLebar() {
   const [lebar, setLebar] = useState(() => matchMedia("(min-width: 1024px)").matches);
@@ -89,9 +90,10 @@ export function BagianFormasi({
             <button type="button" className="cursor-pointer text-left font-medium text-accent underline-offset-2 hover:underline" onClick={() => setPilih(row.original.kunci)}>
               {row.original.jabatan}
             </button>
+            {row.original.baruBerubah && <span className="ml-2 rounded-md bg-date px-1.5 py-0.5 text-[10px] font-semibold whitespace-nowrap text-surface">{row.original.baruBerubah === "baru" ? "Baru ditambahkan" : "Baru berubah"}</span>}
             {/* di layar kecil kolom lain disembunyikan, ringkasannya ditaruh di sini */}
             <p className="text-xs text-ink-2 md:hidden">
-              {nama(row.original.instansi)} · {judulJenis(row.original.jenis)} · {row.original.penempatan} · {rupiah(row.original.gajiMin)} - {rupiah(row.original.gajiMax)}
+              {nama(row.original.instansi)} · {judulJenis(row.original.jenis)} · {rapikanLokasi(row.original.penempatan)} · {rupiah(row.original.gajiMin)} - {rupiah(row.original.gajiMax)}
             </p>
           </>
         ),
@@ -109,7 +111,7 @@ export function BagianFormasi({
           return !c ? "-" : <span className={c.kelompok === "khusus" ? "font-semibold text-accent" : ""}>{c.kelompok === "khusus" ? "Khusus" : c.jumlah}</span>;
         },
       },
-      { accessorKey: "penempatan", header: "Penempatan" },
+      { id: "penempatan", header: "Penempatan", accessorFn: (b) => rapikanLokasi(b.penempatan) },
       { id: "gajiMin", header: "Gaji min", accessorFn: (b) => b.gajiMin ?? 0, cell: ({ row }) => rupiah(row.original.gajiMin), sortDescFirst: true },
       { id: "gajiMax", header: "Gaji max", accessorFn: (b) => b.gajiMax ?? 0, cell: ({ row }) => rupiah(row.original.gajiMax), sortDescFirst: true },
       {
@@ -340,9 +342,14 @@ export function BagianFormasi({
                     <svg aria-hidden viewBox="0 0 24 24" className="mt-0.5 size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
                     </svg>
-                    {b.penempatan}
+                    {rapikanLokasi(b.penempatan)}
                   </span>
                   <span className="flex flex-wrap gap-1.5 text-xs font-semibold">
+                    {b.baruBerubah && (
+                      <span className="rounded-md bg-date px-2 py-0.5 text-surface" title="Dalam 7 hari terakhir, lihat Perubahan data">
+                        {b.baruBerubah === "baru" ? "Baru ditambahkan" : "Baru berubah"}
+                      </span>
+                    )}
                     <span className="rounded-md bg-soft px-2 py-0.5 text-accent">{judulJenis(b.jenis)}</span>
                     {cakupan(b.pendidikan) && (
                       <span className={`rounded-md px-2 py-0.5 ${cakupan(b.pendidikan)!.kelompok === "khusus" ? "bg-brand-tua text-white" : "border border-line"}`}>

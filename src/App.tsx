@@ -1,15 +1,18 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { TombolTema } from "./bagian.tsx";
+import { syaratDariDokumen } from "./dokumen.ts";
 import { nilai, PROFIL_KOSONG, rasio, type Formasi, type Profil, type Syarat } from "./cocok.ts";
 import { BagianFormasi, type Baris } from "./formasi.tsx";
 import { rentang, statusTahap, type Timeline } from "./jadwal.ts";
 import { TEKS_PANTAU, type Pemantauan } from "./pantau.ts";
+import { BagianRiwayat } from "./riwayat-panel.tsx";
+import { kunciBaruBerubah, type Riwayat } from "./riwayat.ts";
 import { BagianTimeline } from "./timeline.tsx";
 
 type Data = {
   formasi: { dicekPada: string; sumber: string; instansi: { instansi: string; totalKursi: number }[]; formasi: Formasi[] };
   syarat: { dibacaPada: string; pendaftaran: { mulai: string; tutup: string }; instansi: Record<string, Syarat> };
-  riwayat: { waktu: string; perubahan: string[] }[];
+  riwayat: Riwayat;
   timeline: Timeline;
   pantau: Pemantauan | null;
 };
@@ -265,17 +268,21 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
   const syarat = data.syarat.instansi;
   const hariIni = hariWIB();
 
-  const semua: Baris[] = useMemo(
-    () =>
-      data.formasi.formasi.map((f) => ({
+  const semua: Baris[] = useMemo(() => {
+    const berubah = kunciBaruBerubah(data.riwayat, Date.now());
+    return data.formasi.formasi.map((f) => ({
         ...f,
         hasil: nilai(f, profil, syarat[f.instansi], hariIni),
         pelamar: pelamar[f.kunci] ?? "",
         rasio: rasio(pelamar[f.kunci], f.jumlah),
-      })),
-    [data, profil, syarat, hariIni, pelamar],
-  );
+        baruBerubah: berubah.get(f.kunci),
+      }));
+  }, [data, profil, syarat, hariIni, pelamar]);
   const instansiCocok = [...new Set(semua.map((b) => b.instansi))];
+  // instansi yang muncul di data tetapi pengumumannya belum diringkas di syarat.json
+  const belumDiringkas = instansiCocok.filter((i) => !syarat[i]);
+  const barisSyarat = Object.keys(instansiCocok.map((i) => syarat[i]).find(Boolean)?.ringkasan ?? {});
+  const dokumenKhusus = (i: string) => syaratDariDokumen(semua.filter((b) => b.instansi === i).flatMap((b) => b.dokumen)).join(", ") || "Tidak ada yang dikenali";
 
   const { bagian, jauh } = usePosisi();
 
@@ -287,6 +294,20 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 px-4 pb-12">
           <div className="-mt-12">
             <PanelUpdate data={data} muatUlang={muatUlang} />
+            {belumDiringkas.length > 0 && (
+              <div className="kartu mt-3 border-warn" role="status">
+                <p className="text-sm font-semibold text-warn">! Instansi baru, pengumuman belum diringkas</p>
+                <ul className="mt-1 grid gap-0.5 text-sm">
+                  {belumDiringkas.map((i) => (
+                    <li key={i}>
+                      <span className="font-medium">{i}</span>
+                      <span className="text-ink-2"> · {semua.filter((b) => b.instansi === i).length} formasi · dokumen khusus: {dokumenKhusus(i)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-1 text-xs text-ink-2">Batas IPK, akreditasi, dan jenis SKB belum tersedia. Cek pengumuman resmi instansinya.</p>
+              </div>
+            )}
           </div>
 
           <Bagian id="timeline" judul="Timeline Pengadaan">
@@ -316,7 +337,7 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
                   </tr>
                 </thead>
                 <tbody>
-                  {Object.keys(syarat[instansiCocok[0]]?.ringkasan ?? {}).map((k) => (
+                  {barisSyarat.map((k) => (
                     <tr key={k} className="border-t border-line align-top transition-colors hover:bg-soft">
                       <th className="px-3 py-2 font-medium text-ink-2">{k}</th>
                       {instansiCocok.map((i) => (
@@ -324,6 +345,14 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
                       ))}
                     </tr>
                   ))}
+                  <tr className="border-t border-line align-top transition-colors hover:bg-soft">
+                    <th className="px-3 py-2 font-medium text-ink-2">
+                      Dokumen khusus <span className="block text-xs font-normal">otomatis</span>
+                    </th>
+                    {instansiCocok.map((i) => (
+                      <td key={i} className="px-3 py-2">{dokumenKhusus(i)}</td>
+                    ))}
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -352,25 +381,7 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
               </div>
             )}
 
-            <div className="kartu mt-4">
-              <h3 className="mb-2 font-semibold">Perubahan data</h3>
-              {data.riwayat.length === 0 ? (
-                <p className="text-sm text-ink-2">Belum ada perubahan sejak data pertama diambil.</p>
-              ) : (
-                <ul className="grid gap-2 text-sm">
-                  {data.riwayat.slice(0, 10).map((r) => (
-                    <li key={r.waktu}>
-                      <p className="font-medium">{tanggal(r.waktu)}</p>
-                      <ul className="list-disc pl-5">
-                        {r.perubahan.map((p) => (
-                          <li key={p}>{p}</li>
-                        ))}
-                      </ul>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+            <BagianRiwayat riwayat={data.riwayat} tanggal={tanggal} singkatan={(i) => syarat[i]?.singkatan ?? i} />
           </Bagian>
         </div>
       </main>
