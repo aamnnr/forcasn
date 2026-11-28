@@ -1,0 +1,129 @@
+// Penilaian kecocokan profil terhadap satu formasi. Murni, tanpa akses DOM.
+
+export type Formasi = {
+  kunci: string;
+  instansi: string;
+  jabatan: string;
+  jenis: string;
+  penempatan: string;
+  jumlah: number;
+  gajiMin: number | null;
+  gajiMax: number | null;
+  usiaMin: number | null;
+  usiaMax: number | null;
+  uraian: string;
+  dokumen: string[];
+};
+
+export type Syarat = {
+  singkatan: string;
+  ipkMin: { umum: number; khusus: number };
+  akreditasiMin: number;
+  toeflPbtMin?: number;
+  tinggiMin?: { L: number; P: number };
+  cekManual: string[];
+  ringkasan: Record<string, string>;
+  tautan: { judul: string; url: string }[];
+};
+
+/** Isian disimpan sebagai teks seperti di formulir; kosong berarti belum diisi. */
+export type Profil = {
+  ipk: string;
+  akreditasiPT: string; // "" | "1" (C/Baik) | "2" (B/Baik Sekali) | "3" (A/Unggul)
+  akreditasiProdi: string;
+  tanggalLahir: string; // YYYY-MM-DD
+  toefl: string;
+  jenisKelamin: string; // "" | "L" | "P"
+  tinggi: string;
+  cumlaude: boolean;
+  papua: boolean;
+  disabilitas: boolean;
+};
+
+export const PROFIL_KOSONG: Profil = {
+  ipk: "",
+  akreditasiPT: "",
+  akreditasiProdi: "",
+  tanggalLahir: "",
+  toefl: "",
+  jenisKelamin: "",
+  tinggi: "",
+  cumlaude: false,
+  papua: false,
+  disabilitas: false,
+};
+
+export type Status = "memenuhi" | "cek" | "tidak" | "belum";
+export type Hasil = { status: Status; alasan: string[] };
+
+const angka = (s: string) => {
+  const n = Number(s.replace(",", "."));
+  return s.trim() !== "" && Number.isFinite(n) ? n : null;
+};
+
+/** Tanggal (YYYY-MM-DD) ditambah sekian tahun, tetap sebagai teks yang bisa dibandingkan. */
+const tambahTahun = (tgl: string, tahun: number) => `${Number(tgl.slice(0, 4)) + tahun}${tgl.slice(4)}`;
+
+export function nilai(f: Formasi, p: Profil, s: Syarat | undefined, hariIni: string): Hasil {
+  const tolak: string[] = [];
+  const kurang: string[] = [];
+  const cek: string[] = [];
+  const jenis = f.jenis.toUpperCase();
+  const lulusanTerbaik = jenis.includes("LULUSAN TERBAIK") || jenis.includes("CUMLAUDE");
+  const papua = jenis.includes("PAPUA");
+  const disabilitas = jenis.includes("DISABILITAS");
+
+  if (papua && !p.papua) tolak.push("Khusus putra/putri Papua");
+  if (disabilitas && !p.disabilitas) tolak.push("Khusus penyandang disabilitas");
+  if (lulusanTerbaik && !p.cumlaude) tolak.push("Khusus lulusan berpredikat cum laude");
+
+  const pt = angka(p.akreditasiPT);
+  const prodi = angka(p.akreditasiProdi);
+  const akreditasiMin = lulusanTerbaik ? 3 : papua ? 1 : (s?.akreditasiMin ?? 1);
+  if (akreditasiMin > 1) {
+    if (pt === null || prodi === null) kurang.push("akreditasi PT dan prodi");
+    else if (pt < akreditasiMin || prodi < akreditasiMin) {
+      tolak.push(`Akreditasi PT dan prodi minimal ${akreditasiMin === 3 ? "A/Unggul" : "B/Baik Sekali"}`);
+    }
+  }
+
+  if (!p.tanggalLahir) kurang.push("tanggal lahir");
+  else {
+    if (f.usiaMin !== null && tambahTahun(p.tanggalLahir, f.usiaMin) > hariIni) {
+      tolak.push(`Usia di bawah ${f.usiaMin} tahun`);
+    }
+    if (f.usiaMax !== null && tambahTahun(p.tanggalLahir, f.usiaMax) < hariIni) {
+      tolak.push(`Usia di atas ${f.usiaMax} tahun`);
+    }
+  }
+
+  const ipk = angka(p.ipk);
+  if (ipk === null) kurang.push("IPK");
+
+  if (!s) {
+    cek.push("Syarat instansi ini belum diringkas, baca pengumumannya");
+  } else {
+    // Kejaksaan tidak mensyaratkan IPK untuk cum laude, instansi lain tetap memakai batasnya.
+    const min = papua || disabilitas ? s.ipkMin.khusus : s.ipkMin.umum;
+    if (ipk !== null && !(lulusanTerbaik && s.toeflPbtMin) && ipk < min) {
+      tolak.push(`IPK minimal ${min.toFixed(2).replace(".", ",")}`);
+    }
+    if (s.toeflPbtMin) {
+      const toefl = angka(p.toefl);
+      if (toefl === null) cek.push(`Perlu TOEFL PBT minimal ${s.toeflPbtMin} atau tes setara`);
+      else if (toefl < s.toeflPbtMin) tolak.push(`TOEFL PBT minimal ${s.toeflPbtMin}`);
+    }
+    if (s.tinggiMin) {
+      const tinggi = angka(p.tinggi);
+      const jk = p.jenisKelamin as "L" | "P" | "";
+      if (tinggi === null || jk === "") cek.push(`Tinggi minimal ${s.tinggiMin.L} cm pria / ${s.tinggiMin.P} cm wanita`);
+      else if (tinggi < s.tinggiMin[jk]) tolak.push(`Tinggi minimal ${s.tinggiMin[jk]} cm`);
+    }
+    cek.push(...s.cekManual);
+  }
+
+  if (tolak.length) return { status: "tidak", alasan: tolak };
+  if (kurang.length) return { status: "belum", alasan: [`Isi ${kurang.join(", ")} di profil`] };
+  if (cek.length) return { status: "cek", alasan: cek };
+  return { status: "memenuhi", alasan: ["IPK, usia, dan akreditasi sesuai syarat yang diringkas"] };
+}

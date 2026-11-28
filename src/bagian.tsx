@@ -1,0 +1,205 @@
+// Komponen pendukung: label status, formulir profil, panel detail.
+import { useEffect, useRef, type ReactNode } from "react";
+import { PROFIL_KOSONG, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
+
+export const rupiah = (n: number | null) =>
+  n === null ? "-" : `${(n / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt`;
+
+export const judulJenis = (s: string) => s.toLowerCase().replace(/(^|[\s/])\w/g, (c) => c.toUpperCase());
+
+export const LABEL: Record<Status, { teks: string; tanda: string; warna: string }> = {
+  memenuhi: { teks: "Memenuhi", tanda: "✓", warna: "text-good" },
+  cek: { teks: "Cek syarat", tanda: "!", warna: "text-warn" },
+  tidak: { teks: "Tidak memenuhi", tanda: "✕", warna: "text-bad" },
+  belum: { teks: "Isi profil", tanda: "?", warna: "text-ink-2" },
+};
+
+export function LabelStatus({ status }: { status: Status }) {
+  const l = LABEL[status];
+  return (
+    <span className={`inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap ${l.warna}`}>
+      <span aria-hidden className="grid size-4 place-items-center rounded-full border border-current text-[10px]">
+        {l.tanda}
+      </span>
+      {l.teks}
+    </span>
+  );
+}
+
+export function Kolom({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <label className="grid min-w-0 gap-1 text-xs text-ink-2">
+      {label}
+      {children}
+    </label>
+  );
+}
+
+const AKREDITASI = (
+  <>
+    <option value="">Pilih</option>
+    <option value="3">A / Unggul</option>
+    <option value="2">B / Baik Sekali</option>
+    <option value="1">C / Baik</option>
+  </>
+);
+
+export function FormProfil({ profil, ubah }: { profil: Profil; ubah: (p: Profil) => void }) {
+  const set = <K extends keyof Profil>(k: K, v: Profil[K]) => ubah({ ...profil, [k]: v });
+  return (
+    <details className="kartu" open={profil.ipk === ""}>
+      <summary className="cursor-pointer font-medium">
+        Profil Anda
+        <span className="ml-2 text-sm font-normal text-ink-2">disimpan hanya di browser ini</span>
+      </summary>
+      <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <Kolom label="IPK">
+          <input className="isian" inputMode="decimal" placeholder="mis. 3,25" value={profil.ipk} onChange={(e) => set("ipk", e.target.value)} />
+        </Kolom>
+        <Kolom label="Tanggal lahir">
+          <input className="isian" type="date" value={profil.tanggalLahir} onChange={(e) => set("tanggalLahir", e.target.value)} />
+        </Kolom>
+        <Kolom label="Akreditasi kampus">
+          <select className="isian" value={profil.akreditasiPT} onChange={(e) => set("akreditasiPT", e.target.value)}>
+            {AKREDITASI}
+          </select>
+        </Kolom>
+        <Kolom label="Akreditasi prodi">
+          <select className="isian" value={profil.akreditasiProdi} onChange={(e) => set("akreditasiProdi", e.target.value)}>
+            {AKREDITASI}
+          </select>
+        </Kolom>
+        <Kolom label="TOEFL PBT">
+          <input className="isian" inputMode="numeric" placeholder="mis. 500" value={profil.toefl} onChange={(e) => set("toefl", e.target.value)} />
+        </Kolom>
+        <Kolom label="Jenis kelamin">
+          <select className="isian" value={profil.jenisKelamin} onChange={(e) => set("jenisKelamin", e.target.value)}>
+            <option value="">Pilih</option>
+            <option value="L">Pria</option>
+            <option value="P">Wanita</option>
+          </select>
+        </Kolom>
+        <Kolom label="Tinggi badan (cm)">
+          <input className="isian" inputMode="numeric" value={profil.tinggi} onChange={(e) => set("tinggi", e.target.value)} />
+        </Kolom>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        {(
+          [
+            ["cumlaude", "Lulus cum laude"],
+            ["papua", "Putra/putri Papua"],
+            ["disabilitas", "Penyandang disabilitas"],
+          ] as const
+        ).map(([k, teks]) => (
+          <label key={k} className="flex items-center gap-1.5">
+            <input type="checkbox" checked={profil[k]} onChange={(e) => set(k, e.target.checked)} />
+            {teks}
+          </label>
+        ))}
+        <button type="button" className="tombol ml-auto" onClick={() => ubah(PROFIL_KOSONG)}>
+          Kosongkan
+        </button>
+      </div>
+    </details>
+  );
+}
+
+export function PanelDetail({
+  formasi,
+  hasil,
+  syarat,
+  tutup,
+}: {
+  formasi: Formasi;
+  hasil: Hasil;
+  syarat: Syarat | undefined;
+  tutup: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (!ref.current?.open) ref.current?.showModal();
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      onClose={tutup}
+      onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
+      className="m-0 ml-auto h-dvh max-h-none w-full max-w-lg border-l border-line bg-surface p-0 text-ink backdrop:bg-black/50"
+      aria-label="Detail formasi"
+    >
+      <div className="grid gap-4 p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-sm text-ink-2">{formasi.instansi}</p>
+            <h2 className="text-lg font-semibold text-balance">{formasi.jabatan}</h2>
+          </div>
+          <button type="button" className="tombol" onClick={() => ref.current?.close()}>
+            Tutup
+          </button>
+        </div>
+        <dl className="grid grid-cols-2 gap-3 text-sm">
+          {[
+            ["Jenis formasi", judulJenis(formasi.jenis)],
+            ["Jumlah kebutuhan", `${formasi.jumlah} kursi`],
+            ["Penempatan", formasi.penempatan],
+            ["Penghasilan", `${rupiah(formasi.gajiMin)} - ${rupiah(formasi.gajiMax)}`],
+          ].map(([k, v]) => (
+            <div key={k}>
+              <dt className="text-ink-2">{k}</dt>
+              <dd className="font-medium">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <section>
+          <LabelStatus status={hasil.status} />
+          <ul className="mt-1 list-disc pl-5 text-sm">
+            {hasil.alasan.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        </section>
+        {syarat && (
+          <section>
+            <h3 className="mb-1 font-medium">Syarat instansi</h3>
+            <dl className="grid gap-2 text-sm">
+              {Object.entries(syarat.ringkasan).map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-ink-2">{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+        {formasi.uraian && (
+          <section>
+            <h3 className="mb-1 font-medium">Uraian tugas</h3>
+            <p className="text-sm">{formasi.uraian}</p>
+          </section>
+        )}
+        <section>
+          <h3 className="mb-1 font-medium">Dokumen yang diunggah</h3>
+          <ul className="list-disc pl-5 text-sm">
+            {formasi.dokumen.map((d, i) => (
+              <li key={i}>{d}</li>
+            ))}
+          </ul>
+        </section>
+        {syarat && (
+          <section>
+            <h3 className="mb-1 font-medium">File dari instansi</h3>
+            <ul className="grid gap-1 text-sm">
+              {syarat.tautan.map((t) => (
+                <li key={t.url}>
+                  <a className="text-accent underline" href={t.url} target="_blank" rel="noreferrer">
+                    {t.judul}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </dialog>
+  );
+}

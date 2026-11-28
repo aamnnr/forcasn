@@ -1,0 +1,363 @@
+{
+  "dicekPada": "2026-11-28T02:56:11.903Z",
+  "sumber": "https://api-rekrutmen.bkn.go.id/portal/api/spf",
+  "event": "Seleksi CASN Nasional 2026",
+  "prodi": "S-1 TEKNIK KOMPUTER",
+  "instansi": [
+    {
+      "instansi": "Badan Pemeriksa Keuangan",
+      "totalKursi": 952
+    },
+    {
+      "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+      "totalKursi": 2007
+    },
+    {
+      "instansi": "Badan Siber dan Sandi Negara",
+      "totalKursi": 200
+    },
+    {
+      "instansi": "Kejaksaan Republik Indonesia",
+      "totalKursi": 1660
+    },
+    {
+      "instansi": "Kementerian Hukum",
+      "totalKursi": 1297
+    },
+    {
+      "instansi": "Kementerian Koperasi",
+      "totalKursi": 986
+    },
+    {
+      "instansi": "Mahkamah Agung RI",
+      "totalKursi": 4430
+    }
+  ],
+  "formasi": [
+    {
+      "kunci": "Badan Pemeriksa Keuangan | Pemeriksa Ahli Pertama | UMUM | Regional Jawa",
+      "instansi": "Badan Pemeriksa Keuangan",
+      "jabatan": "Pemeriksa Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Regional Jawa",
+      "jumlah": 13,
+      "gajiMin": 18000000,
+      "gajiMax": 19000000,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melakukan kegiatan pemeriksaan pengelolaan dan tanggung jawab keuangan negara (pemeriksaan keuangan, pemeriksaan kinerja, dan pemeriksaan dengan tujuan tertentu, maupun pemeriksaan investigatif) dan kegiatan lain yang terkait dengan pemeriksaan, berdasarkan rencana dan program yang telah ditetapkan untuk pemeriksaan pada entitas, sesuai arahan Kepala Satuan Kerja serta mengacu kepada ketentuan dan/atau pedoman pemeriksaan yang telah ditetapkan, guna memperoleh hasil pemeriksaan yang akurat.",
+      "dokumen": [
+        "Surat pernyataan bermeterai yang menerangkan bahwa pelamar bebas dari permasalahan hukum, kondisi kesehatan, serta kesediaan tidak mengajukan mutasi.",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Badan Pemeriksa Keuangan | Pemeriksa Ahli Pertama | UMUM | Regional Sulawesi, Maluku, Papua, Bali, dan Nusa Tenggara",
+      "instansi": "Badan Pemeriksa Keuangan",
+      "jabatan": "Pemeriksa Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Regional Sulawesi, Maluku, Papua, Bali, dan Nusa Tenggara",
+      "jumlah": 10,
+      "gajiMin": 18000000,
+      "gajiMax": 19000000,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melakukan kegiatan pemeriksaan pengelolaan dan tanggung jawab keuangan negara (pemeriksaan keuangan, pemeriksaan kinerja, dan pemeriksaan dengan tujuan tertentu, maupun pemeriksaan investigatif) dan kegiatan lain yang terkait dengan pemeriksaan, berdasarkan rencana dan program yang telah ditetapkan untuk pemeriksaan pada entitas, sesuai arahan Kepala Satuan Kerja serta mengacu kepada ketentuan dan/atau pedoman pemeriksaan yang telah ditetapkan, guna memperoleh hasil pemeriksaan yang akurat.",
+      "dokumen": [
+        "Surat pernyataan bermeterai yang menerangkan bahwa pelamar bebas dari permasalahan hukum, kondisi kesehatan, serta kesediaan tidak mengajukan mutasi.",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Badan Pemeriksa Keuangan | Pranata Komputer Ahli Pertama | UMUM | Regional Jawa",
+      "instansi": "Badan Pemeriksa Keuangan",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Regional Jawa",
+      "jumlah": 5,
+      "gajiMin": 17000000,
+      "gajiMax": 18000000,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan manajemen layanan TI, pengelolaan data (data management), pengumpulan data dalam rangka audit TI, pengelolaan sistem jaringan komputer, manajemen infrastruktur TI, pengelolaan sistem informasi, pengolahan data dalam rangka pengelolaan sistem informasi dan multimedia, dan kegiatan di bidang area TI spesial/khusus, sesuai standar, sistem, dan prosedur yang berlaku guna mendukung efektivitas dan efisiensi pelaksanaan tata kelola dan tatalaksana TI, infrastruktur TI, dan sistem informasi dan multimedia.",
+      "dokumen": [
+        "Surat pernyataan bermeterai yang menerangkan bahwa pelamar bebas dari permasalahan hukum, kondisi kesehatan, serta kesediaan tidak mengajukan mutasi.",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Badan Pemeriksa Keuangan | Pranata Komputer Ahli Pertama | UMUM | Regional Sulawesi, Maluku, Papua, Bali, dan Nusa Tenggara",
+      "instansi": "Badan Pemeriksa Keuangan",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Regional Sulawesi, Maluku, Papua, Bali, dan Nusa Tenggara",
+      "jumlah": 4,
+      "gajiMin": 17000000,
+      "gajiMax": 18000000,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan manajemen layanan TI, pengelolaan data (data management), pengumpulan data dalam rangka audit TI, pengelolaan sistem jaringan komputer, manajemen infrastruktur TI, pengelolaan sistem informasi, pengolahan data dalam rangka pengelolaan sistem informasi dan multimedia, dan kegiatan di bidang area TI spesial/khusus, sesuai standar, sistem, dan prosedur yang berlaku guna mendukung efektivitas dan efisiensi pelaksanaan tata kelola dan tatalaksana TI, infrastruktur TI, dan sistem informasi dan multimedia.",
+      "dokumen": [
+        "Surat pernyataan bermeterai yang menerangkan bahwa pelamar bebas dari permasalahan hukum, kondisi kesehatan, serta kesediaan tidak mengajukan mutasi.",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Badan Pengawasan Keuangan dan Pembangunan | Auditor Ahli Pertama | UMUM | Badan Pengawasan Keuangan dan Pembangunan",
+      "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+      "jabatan": "Auditor Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Badan Pengawasan Keuangan dan Pembangunan",
+      "jumlah": 225,
+      "gajiMin": 9600000,
+      "gajiMax": 11500000,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan tugas tugas pengawasan yang memerlukan analisis dan pertimbangan profesional dengan kompleksitas tinggi dalam audit, evaluasi, reviu, pemantauan, dan pengawasan lainnya, serta dalam rangka membantu melaksanakan kegiatan perencanaan, pengorganisasian, pengendalian, dan evaluasi pengawasan",
+      "dokumen": [
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Kejaksaan Republik Indonesia | Sandiman Ahli Pertama | LULUSAN TERBAIK | Kejaksaan Agung Jakarta",
+      "instansi": "Kejaksaan Republik Indonesia",
+      "jabatan": "Sandiman Ahli Pertama",
+      "jenis": "LULUSAN TERBAIK",
+      "penempatan": "Kejaksaan Agung Jakarta",
+      "jumlah": 26,
+      "gajiMin": 8490570,
+      "gajiMax": 9097828,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan pengamanan informasi, persandian, dan keamanan siber, termasuk penanganan gangguan serta insiden keamanan informasi.",
+      "dokumen": [
+        "Sertifikat asli TOEFL iBT, TOEFL PBT (Prediction), TOEFL CBT, IELTS, atau TOEIC yang masih berlaku, diterbitkan oleh lembaga resmi, dan ditandatangani oleh pejabat yang berwenang.",
+        "Surat Keterangan Dokter yang memuat hasil pengukuran tinggi badan, berat badan, dan perhitungan Body Mass Index (BMI), yang ditandatangani oleh dokter yang berstatus Pegawai Negeri Sipil (PNS) dengan mencantumkan Nomor Induk Pegawai (NIP).",
+        "Bukti predikat lulusan terbaik (cum laude) ; dan Bukti akreditasi perguruan tinggi dan program studi masing-masing A/Unggul pada saat tanggal kelulusan dari PDDikti/BAN-PT/LAM. Seluruh dokumen digabung dalam 1 (satu) file pdf.",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Kejaksaan Republik Indonesia | Sandiman Ahli Pertama | PUTRA/PUTRI PAPUA | Kejaksaan Agung Jakarta",
+      "instansi": "Kejaksaan Republik Indonesia",
+      "jabatan": "Sandiman Ahli Pertama",
+      "jenis": "PUTRA/PUTRI PAPUA",
+      "penempatan": "Kejaksaan Agung Jakarta",
+      "jumlah": 8,
+      "gajiMin": 8490570,
+      "gajiMax": 9097828,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan pengamanan informasi, persandian, dan keamanan siber, termasuk penanganan gangguan serta insiden keamanan informasi.",
+      "dokumen": [
+        "Sertifikat asli TOEFL iBT, TOEFL PBT (Prediction), TOEFL CBT, IELTS, atau TOEIC yang masih berlaku, diterbitkan oleh lembaga resmi, dan ditandatangani oleh pejabat yang berwenang.",
+        "Surat Keterangan Dokter yang memuat hasil pengukuran tinggi badan, berat badan, dan perhitungan Body Mass Index (BMI), yang ditandatangani oleh dokter yang berstatus Pegawai Negeri Sipil (PNS) dengan mencantumkan Nomor Induk Pegawai (NIP).",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Akta Kelahiran atau Surat Keterangan Lahir.",
+        "Surat keterangan dari Kepala Desa/Kepala Suku yang menyatakan bahwa Pelamar asli Papua."
+      ]
+    },
+    {
+      "kunci": "Kejaksaan Republik Indonesia | Sandiman Ahli Pertama | UMUM | Kejaksaan Agung Jakarta",
+      "instansi": "Kejaksaan Republik Indonesia",
+      "jabatan": "Sandiman Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Kejaksaan Agung Jakarta",
+      "jumlah": 226,
+      "gajiMin": 8490570,
+      "gajiMax": 9097828,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan pengamanan informasi, persandian, dan keamanan siber, termasuk penanganan gangguan serta insiden keamanan informasi.",
+      "dokumen": [
+        "Sertifikat asli TOEFL iBT, TOEFL PBT (Prediction), TOEFL CBT, IELTS, atau TOEIC yang masih berlaku, diterbitkan oleh lembaga resmi, dan ditandatangani oleh pejabat yang berwenang.",
+        "Surat Keterangan Dokter yang memuat hasil pengukuran tinggi badan, berat badan, dan perhitungan Body Mass Index (BMI), yang ditandatangani oleh dokter yang berstatus Pegawai Negeri Sipil (PNS) dengan mencantumkan Nomor Induk Pegawai (NIP).",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Kementerian Hukum | Penata Kelola Informatika SPBE Ahli Pertama | LULUSAN TERBAIK | Kementerian Hukum - Unit Utama",
+      "instansi": "Kementerian Hukum",
+      "jabatan": "Penata Kelola Informatika SPBE Ahli Pertama",
+      "jenis": "LULUSAN TERBAIK",
+      "penempatan": "Kementerian Hukum - Unit Utama",
+      "jumlah": 2,
+      "gajiMin": 7380850,
+      "gajiMax": 9170350,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "",
+      "dokumen": [
+        "Bukti predikat lulusan terbaik (cum laude) ; dan Bukti akreditasi perguruan tinggi dan program studi masing-masing A/Unggul pada saat tanggal kelulusan dari PDDikti/BAN-PT/LAM. Seluruh dokumen digabung dalam 1 (satu) file pdf.",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Kementerian Hukum | Penata Kelola Informatika SPBE Ahli Pertama | PENYANDANG DISABILITAS | Kementerian Hukum - Unit Utama",
+      "instansi": "Kementerian Hukum",
+      "jabatan": "Penata Kelola Informatika SPBE Ahli Pertama",
+      "jenis": "PENYANDANG DISABILITAS",
+      "penempatan": "Kementerian Hukum - Unit Utama",
+      "jumlah": 3,
+      "gajiMin": 7380850,
+      "gajiMax": 9170350,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "",
+      "dokumen": [
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Kementerian Hukum | Penata Kelola Informatika SPBE Ahli Pertama | PUTRA/PUTRI PAPUA | Kementerian Hukum - Kantor Wilayah",
+      "instansi": "Kementerian Hukum",
+      "jabatan": "Penata Kelola Informatika SPBE Ahli Pertama",
+      "jenis": "PUTRA/PUTRI PAPUA",
+      "penempatan": "Kementerian Hukum - Kantor Wilayah",
+      "jumlah": 1,
+      "gajiMin": 7380850,
+      "gajiMax": 9170350,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "",
+      "dokumen": [
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Akta Kelahiran atau Surat Keterangan Lahir.",
+        "Surat keterangan dari Kepala Desa/Kepala Suku yang menyatakan bahwa Pelamar asli Papua."
+      ]
+    },
+    {
+      "kunci": "Kementerian Hukum | Penata Kelola Informatika SPBE Ahli Pertama | UMUM | Kementerian Hukum - Kantor Wilayah",
+      "instansi": "Kementerian Hukum",
+      "jabatan": "Penata Kelola Informatika SPBE Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Kementerian Hukum - Kantor Wilayah",
+      "jumlah": 32,
+      "gajiMin": 7380850,
+      "gajiMax": 9170350,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "",
+      "dokumen": [
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Kementerian Hukum | Penata Kelola Informatika SPBE Ahli Pertama | UMUM | Kementerian Hukum - Unit Utama",
+      "instansi": "Kementerian Hukum",
+      "jabatan": "Penata Kelola Informatika SPBE Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Kementerian Hukum - Unit Utama",
+      "jumlah": 38,
+      "gajiMin": 7380850,
+      "gajiMax": 9170350,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "",
+      "dokumen": [
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Kementerian Hukum | Pranata Komputer Ahli Pertama | LULUSAN TERBAIK | Kementerian Hukum - Unit Utama",
+      "instansi": "Kementerian Hukum",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "LULUSAN TERBAIK",
+      "penempatan": "Kementerian Hukum - Unit Utama",
+      "jumlah": 5,
+      "gajiMin": 7380850,
+      "gajiMax": 9170350,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "",
+      "dokumen": [
+        "Bukti predikat lulusan terbaik (cum laude) ; dan Bukti akreditasi perguruan tinggi dan program studi masing-masing A/Unggul pada saat tanggal kelulusan dari PDDikti/BAN-PT/LAM. Seluruh dokumen digabung dalam 1 (satu) file pdf.",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Kementerian Hukum | Pranata Komputer Ahli Pertama | PENYANDANG DISABILITAS | Kementerian Hukum - Unit Utama",
+      "instansi": "Kementerian Hukum",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "PENYANDANG DISABILITAS",
+      "penempatan": "Kementerian Hukum - Unit Utama",
+      "jumlah": 6,
+      "gajiMin": 7380850,
+      "gajiMax": 9170350,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "",
+      "dokumen": [
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Kementerian Hukum | Pranata Komputer Ahli Pertama | PUTRA/PUTRI PAPUA | Kementerian Hukum - Kantor Wilayah",
+      "instansi": "Kementerian Hukum",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "PUTRA/PUTRI PAPUA",
+      "penempatan": "Kementerian Hukum - Kantor Wilayah",
+      "jumlah": 3,
+      "gajiMin": 7380850,
+      "gajiMax": 9170350,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "",
+      "dokumen": [
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Akta Kelahiran atau Surat Keterangan Lahir.",
+        "Surat keterangan dari Kepala Desa/Kepala Suku yang menyatakan bahwa Pelamar asli Papua."
+      ]
+    },
+    {
+      "kunci": "Kementerian Hukum | Pranata Komputer Ahli Pertama | UMUM | Kementerian Hukum - Kantor Wilayah",
+      "instansi": "Kementerian Hukum",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Kementerian Hukum - Kantor Wilayah",
+      "jumlah": 80,
+      "gajiMin": 7380850,
+      "gajiMax": 9170350,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "",
+      "dokumen": [
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    },
+    {
+      "kunci": "Kementerian Hukum | Pranata Komputer Ahli Pertama | UMUM | Kementerian Hukum - Unit Utama",
+      "instansi": "Kementerian Hukum",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Kementerian Hukum - Unit Utama",
+      "jumlah": 106,
+      "gajiMin": 7380850,
+      "gajiMax": 9170350,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "",
+      "dokumen": [
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+      ]
+    }
+  ]
+}

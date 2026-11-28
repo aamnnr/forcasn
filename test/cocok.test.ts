@@ -1,0 +1,64 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { nilai, PROFIL_KOSONG, type Formasi, type Syarat } from "../src/cocok.ts";
+
+const baca = (n: string) => JSON.parse(readFileSync(new URL(`../public/data/${n}`, import.meta.url), "utf8"));
+const syarat: Record<string, Syarat> = baca("syarat.json").instansi;
+// salinan tetap, supaya perubahan data harian tidak menggagalkan tes dan penerbitan
+const formasi: Formasi[] = JSON.parse(readFileSync(new URL("./contoh-formasi.json", import.meta.url), "utf8")).formasi;
+
+const HARI = "2026-11-28";
+// Profil contoh
+const contoh = {
+  ...PROFIL_KOSONG,
+  ipk: "3,20",
+  akreditasiPT: "2",
+  akreditasiProdi: "2",
+  tanggalLahir: "2001-05-10",
+  toefl: "500",
+};
+
+const cari = (instansi: string, jenis = "UMUM") => {
+  const f = formasi.find((x) => x.instansi === instansi && x.jenis === jenis);
+  assert.ok(f, `tidak ada formasi ${instansi} ${jenis}`);
+  return f;
+};
+const status = (instansi: string, ubah = {}, jenis = "UMUM") =>
+  nilai(cari(instansi, jenis), { ...contoh, ...ubah }, syarat[instansi], HARI).status;
+
+test("setiap instansi di data punya ringkasan syarat", () => {
+  for (const f of formasi) assert.ok(syarat[f.instansi], f.instansi);
+});
+
+test("profil kosong diminta mengisi dulu", () => {
+  const f = cari("Kementerian Hukum");
+  assert.equal(nilai(f, PROFIL_KOSONG, syarat[f.instansi], HARI).status, "belum");
+});
+
+test("batas IPK berbeda antarinstansi", () => {
+  assert.equal(status("Kementerian Hukum", { ipk: "2.80" }), "memenuhi");
+  assert.equal(status("Badan Pemeriksa Keuangan", { ipk: "2.80" }), "tidak");
+});
+
+test("Kejaksaan: TOEFL, akreditasi, dan tinggi", () => {
+  assert.equal(status("Kejaksaan Republik Indonesia"), "cek");
+  assert.equal(status("Kejaksaan Republik Indonesia", { toefl: "440" }), "tidak");
+  assert.equal(status("Kejaksaan Republik Indonesia", { akreditasiProdi: "1" }), "tidak");
+  assert.equal(status("Kejaksaan Republik Indonesia", { jenisKelamin: "L", tinggi: "158" }), "tidak");
+});
+
+test("jalur khusus tertutup tanpa kriterianya", () => {
+  assert.equal(status("Kementerian Hukum", {}, "LULUSAN TERBAIK"), "tidak");
+  assert.equal(status("Kementerian Hukum", {}, "PUTRA/PUTRI PAPUA"), "tidak");
+  assert.equal(status("Kementerian Hukum", {}, "PENYANDANG DISABILITAS"), "tidak");
+  assert.equal(
+    status("Kementerian Hukum", { cumlaude: true, akreditasiPT: "3", akreditasiProdi: "3" }, "LULUSAN TERBAIK"),
+    "memenuhi",
+  );
+});
+
+test("batas usia 35 tahun tepat", () => {
+  assert.equal(status("Kementerian Hukum", { tanggalLahir: "1991-11-28" }), "memenuhi");
+  assert.equal(status("Kementerian Hukum", { tanggalLahir: "1991-11-27" }), "tidak");
+});

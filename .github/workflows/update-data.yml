@@ -1,0 +1,54 @@
+name: Update data dan terbitkan
+
+on:
+  schedule:
+    - cron: "0 23 * * *" # 06.00 WIB
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Ambil dan validasi data
+        run: node scripts/ambil-data.ts
+      - name: Simpan bila berubah
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data
+          git diff --cached --quiet || git commit -m "data: update formasi"
+          git push
+
+  # Repo privat: situs diterbitkan oleh hosting yang terhubung ke repo
+  # (mis. Cloudflare Pages). Job ini hanya memastikan kode dan data bisa dibangun.
+  periksa:
+    needs: update
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
