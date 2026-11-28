@@ -90,19 +90,19 @@ section[id] {
     @apply rounded-2xl border border-line bg-surface p-4 shadow-sm;
   }
   .isian {
-    @apply w-full min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink;
+    @apply w-full min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink transition-colors hover:border-brand;
   }
   .tombol {
-    @apply cursor-pointer rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium hover:border-brand;
+    @apply cursor-pointer rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium transition-colors hover:border-brand hover:bg-soft hover:text-accent active:translate-y-px disabled:cursor-default disabled:opacity-50 disabled:hover:border-line disabled:hover:bg-surface disabled:hover:text-ink;
   }
   .tombol-utama {
-    @apply cursor-pointer rounded-lg bg-brand-tua px-3.5 py-2 text-sm font-semibold text-white hover:opacity-90;
+    @apply cursor-pointer rounded-lg bg-brand-tua px-3.5 py-2 text-sm font-semibold text-white transition hover:brightness-110 hover:shadow-md active:translate-y-px disabled:cursor-wait;
   }
   .pil {
-    @apply cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap text-ink-2 hover:text-accent;
+    @apply cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap text-ink-2 transition-colors hover:bg-soft hover:text-accent;
   }
   .pil-aktif {
-    @apply bg-brand-tua text-white hover:text-white;
+    @apply bg-brand-tua text-white hover:bg-brand-tua hover:text-white hover:brightness-110;
   }
 }
 
@@ -114,6 +114,21 @@ section[id] {
   background-size:
     14px 14px,
     100% 100%;
+}
+
+select,
+summary,
+input[type="checkbox"],
+label:has(> input[type="checkbox"]) {
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  accent-color: var(--color-brand-tua);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
 
 :focus-visible {

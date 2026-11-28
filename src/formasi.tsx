@@ -150,6 +150,9 @@ export function BagianFormasi({
     { label: "Instansi cocok", nilai: String(instansiCocok.length), ket: `dari ${semuaInstansi.length} instansi` },
   ];
 
+  const jumlahFilter = Object.values(filter).filter(Boolean).length;
+  const adaFilter = jumlahFilter > 0;
+
   const aturFilter = (k: keyof typeof FILTER_KOSONG) => (e: { target: { value: string } }) =>
     setFilter((f) => ({ ...f, [k]: e.target.value }));
 
@@ -231,8 +234,8 @@ export function BagianFormasi({
             ))}
           </select>
         </Kolom>
-        <button type="button" className="tombol" onClick={() => setFilter(FILTER_KOSONG)}>
-          Reset
+        <button type="button" className="tombol" onClick={() => setFilter(FILTER_KOSONG)} disabled={!adaFilter}>
+          Reset{adaFilter ? ` (${jumlahFilter})` : ""}
         </button>
       </div>
 
@@ -267,7 +270,12 @@ export function BagianFormasi({
       </div>
 
       {baris.length === 0 ? (
-        <p className="kartu text-center text-sm text-ink-2">Tidak ada formasi dengan filter ini. Tekan Reset.</p>
+        <div className="kartu grid justify-items-center gap-3 text-center text-sm text-ink-2">
+          <p>Tidak ada formasi dengan filter ini.</p>
+          <button type="button" className="tombol-utama" onClick={() => setFilter(FILTER_KOSONG)}>
+            Hapus semua filter
+          </button>
+        </div>
       ) : mode === "kartu" ? (
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
           <ul className="grid gap-3 md:grid-cols-2 lg:max-h-[75vh] lg:grid-cols-1 lg:overflow-y-auto lg:p-0.5">
@@ -277,14 +285,14 @@ export function BagianFormasi({
                   type="button"
                   onClick={() => setPilih(b.kunci)}
                   aria-pressed={pilih === b.kunci}
-                  className={`kartu grid h-full w-full cursor-pointer content-start gap-2 text-left hover:border-brand ${pilih === b.kunci ? "border-brand ring-2 ring-brand" : ""}`}
+                  className={`kartu group grid h-full w-full cursor-pointer content-start gap-2 text-left transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md motion-reduce:hover:translate-y-0 ${pilih === b.kunci ? "border-brand bg-soft ring-2 ring-brand" : ""}`}
                 >
                   <span className="flex items-start gap-3">
                     <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-soft text-xs font-bold text-accent">
                       {HURUF[nama(b.instansi)] ?? nama(b.instansi).slice(0, 3).toUpperCase()}
                     </span>
                     <span className="min-w-0">
-                      <span className="block font-semibold">{b.jabatan}</span>
+                      <span className="block font-semibold group-hover:text-accent">{b.jabatan}</span>
                       <span className="block text-sm text-ink-2">{b.instansi}</span>
                     </span>
                   </span>
@@ -300,7 +308,12 @@ export function BagianFormasi({
                     <span className="rounded-md border border-line px-2 py-0.5">{rupiah(b.gajiMin)} - {rupiah(b.gajiMax)}</span>
                     {b.rasio !== undefined && <span className="rounded-md border border-line px-2 py-0.5">{teksRasio(b.rasio)}</span>}
                   </span>
-                  <LabelStatus status={b.hasil.status} />
+                  <span className="flex items-center justify-between gap-2">
+                    <LabelStatus status={b.hasil.status} />
+                    <span aria-hidden className="text-xs font-semibold text-accent opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                      Lihat detail →
+                    </span>
+                  </span>
                 </button>
               </li>
             ))}
@@ -328,9 +341,11 @@ export function BagianFormasi({
                     const arah = h.column.getIsSorted();
                     return (
                       <th key={h.id} className={`px-3 py-2.5 font-semibold ${tampil(h.column.id)}`} aria-sort={arah === "asc" ? "ascending" : arah === "desc" ? "descending" : "none"}>
-                        <button type="button" className="cursor-pointer whitespace-nowrap" onClick={h.column.getToggleSortingHandler()}>
+                        <button type="button" className="group cursor-pointer whitespace-nowrap hover:text-accent" title="Klik untuk mengurutkan" onClick={h.column.getToggleSortingHandler()}>
                           {flexRender(h.column.columnDef.header, h.getContext())}
-                          {arah === "asc" ? " ↑" : arah === "desc" ? " ↓" : ""}
+                          <span aria-hidden className={arah ? "text-accent" : "text-ink-2/50 group-hover:text-accent"}>
+                            {arah === "asc" ? " ↑" : arah === "desc" ? " ↓" : " ↕"}
+                          </span>
                         </button>
                       </th>
                     );
@@ -340,7 +355,11 @@ export function BagianFormasi({
             </thead>
             <tbody>
               {tabel.getRowModel().rows.map((r) => (
-                <tr key={r.original.kunci} className="border-b border-line last:border-0 hover:bg-page">
+                <tr
+                  key={r.original.kunci}
+                  className="cursor-pointer border-b border-line transition-colors last:border-0 hover:bg-soft"
+                  onClick={(e) => !(e.target as HTMLElement).closest("input, button, a") && setPilih(r.original.kunci)}
+                >
                   {r.getVisibleCells().map((c) => (
                     <td key={c.id} className={`px-3 py-2 align-top ${c.column.id === "jabatan" ? "w-full md:w-auto" : ""} ${tampil(c.column.id)} ${["jumlah", "gajiMin", "gajiMax"].includes(c.column.id) ? "whitespace-nowrap tabular-nums" : ""}`}>
                       {flexRender(c.column.columnDef.cell, c.getContext())}
@@ -360,10 +379,18 @@ export function BagianFormasi({
 
       <section className="kartu">
         <h3 className="font-semibold">Kursi cocok per instansi</h3>
-        <p className="mb-3 text-xs text-ink-2">Mengikuti filter. Angka kedua adalah total kebutuhan instansi untuk semua jurusan.</p>
-        <ul className="grid gap-2">
+        <p className="mb-3 text-xs text-ink-2">Klik instansi untuk menyaring daftar. Angka kedua adalah total kebutuhan instansi untuk semua jurusan.</p>
+        <ul className="grid gap-1">
           {perInstansi.map((i) => (
-            <li key={i.instansi} className="grid grid-cols-[7rem_minmax(0,1fr)_7rem] items-center gap-2 text-sm md:grid-cols-[15rem_minmax(0,1fr)_9rem]" title={`${i.instansi}: ${i.kursi} dari ${i.totalKursi} kursi`}>
+            <li key={i.instansi}>
+              <button
+                type="button"
+                disabled={!i.punya}
+                aria-pressed={filter.instansi === i.instansi}
+                onClick={() => setFilter((f) => ({ ...f, instansi: f.instansi === i.instansi ? "" : i.instansi }))}
+                className={`grid w-full cursor-pointer grid-cols-[7rem_minmax(0,1fr)_7rem] items-center gap-2 rounded-lg px-2 py-1 text-left text-sm transition-colors hover:bg-soft disabled:cursor-default disabled:opacity-60 disabled:hover:bg-transparent md:grid-cols-[15rem_minmax(0,1fr)_9rem] ${filter.instansi === i.instansi ? "bg-soft font-semibold" : ""}`}
+                title={i.punya ? `${i.instansi}: ${i.kursi} dari ${i.totalKursi} kursi. Klik untuk menyaring.` : `${i.instansi}: tidak ada formasi untuk jurusan ini`}
+              >
               <span className="truncate">{nama(i.instansi)}</span>
               <span className="h-3">
                 <span className="block h-full rounded-r bg-brand" style={{ width: `${(i.kursi / terbesar) * 100}%` }} />
@@ -372,6 +399,7 @@ export function BagianFormasi({
                 {i.punya ? i.kursi.toLocaleString("id-ID") : "tidak ada"}
                 <span className="text-ink-2"> / {i.totalKursi.toLocaleString("id-ID")}</span>
               </span>
+              </button>
             </li>
           ))}
         </ul>

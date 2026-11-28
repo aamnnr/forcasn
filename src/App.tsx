@@ -89,19 +89,46 @@ export default function App() {
   return <Halaman data={data} muatUlang={muatUlang} />;
 }
 
-function Kepala() {
+/** Bagian yang sedang berada di dekat atas layar, dan apakah halaman sudah digulir jauh. */
+function usePosisi() {
+  const [posisi, setPosisi] = useState({ bagian: "beranda", jauh: false });
+  useEffect(() => {
+    const hitung = () => {
+      let bagian: string = MENU[0][0];
+      for (const [id] of MENU) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.35) bagian = id;
+      }
+      // di ujung bawah halaman, bagian terakhir dianggap aktif walau judulnya belum sampai atas
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) bagian = MENU[MENU.length - 1][0];
+      const jauh = window.scrollY > 600;
+      setPosisi((p) => (p.bagian === bagian && p.jauh === jauh ? p : { bagian, jauh }));
+    };
+    hitung();
+    window.addEventListener("scroll", hitung, { passive: true });
+    return () => window.removeEventListener("scroll", hitung);
+  }, []);
+  return posisi;
+}
+
+function Kepala({ aktif }: { aktif: string }) {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-surface/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-4 py-2">
-        <a href="#beranda" className="leading-tight">
+        <a href="#beranda" className="leading-tight transition-opacity hover:opacity-80">
           <span className="block text-xl font-bold">
             For<span className="text-accent">CASN</span>
           </span>
-          <span className="block text-[10px] font-medium text-ink-2">Rekap formasi tidak resmi</span>
+          <span className="block text-[10px] font-medium text-ink-2">Custom Rekap Formasi CASN 2026</span>
         </a>
         <nav aria-label="Menu" className="order-last flex w-full justify-between gap-1 pt-1 md:order-none md:mx-auto md:w-auto md:gap-6 md:pt-0">
           {MENU.map(([id, teks]) => (
-            <a key={id} href={`#${id}`} className="px-1 py-1 text-sm font-semibold hover:text-accent">
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={aktif === id ? "true" : undefined}
+              className={`border-b-2 px-1 py-1 text-sm font-semibold transition-colors hover:border-brand/50 hover:text-accent ${aktif === id ? "border-brand text-accent" : "border-transparent"}`}
+            >
               {teks}
             </a>
           ))}
@@ -136,10 +163,10 @@ function Hero({ data, hariIni }: { data: Data; hariIni: string }) {
             Formasi, syarat, dan jadwal yang disaring untuk satu jurusan. Ini bukan situs resmi BKN. Selalu cocokkan dengan pengumuman resmi.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <a href="#formasi" className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-brand-tua">
+            <a href="#formasi" className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-brand-tua transition hover:-translate-y-0.5 hover:shadow-lg motion-reduce:hover:translate-y-0">
               Lihat formasi
             </a>
-            <a href={URL_SSCASN} target="_blank" rel="noreferrer" className="rounded-lg border border-white/60 px-4 py-2 text-sm font-semibold">
+            <a href={URL_SSCASN} target="_blank" rel="noreferrer" className="rounded-lg border border-white/60 px-4 py-2 text-sm font-semibold transition-colors hover:bg-white/20">
               Daftar di SSCASN resmi ↗
             </a>
           </div>
@@ -239,9 +266,11 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
   );
   const instansiCocok = [...new Set(semua.map((b) => b.instansi))];
 
+  const { bagian, jauh } = usePosisi();
+
   return (
     <>
-      <Kepala />
+      <Kepala aktif={bagian} />
       <main>
         <Hero data={data} hariIni={hariIni} />
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 px-4 pb-12">
@@ -277,7 +306,7 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
                 </thead>
                 <tbody>
                   {Object.keys(syarat[instansiCocok[0]]?.ringkasan ?? {}).map((k) => (
-                    <tr key={k} className="border-t border-line align-top">
+                    <tr key={k} className="border-t border-line align-top transition-colors hover:bg-soft">
                       <th className="px-3 py-2 font-medium text-ink-2">{k}</th>
                       {instansiCocok.map((i) => (
                         <td key={i} className="px-3 py-2">{syarat[i]?.ringkasan[k] ?? "Belum diringkas"}</td>
@@ -311,6 +340,16 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
           </Bagian>
         </div>
       </main>
+      {jauh && (
+        <a
+          href="#beranda"
+          aria-label="Kembali ke atas"
+          title="Kembali ke atas"
+          className="fixed right-4 bottom-4 z-10 grid size-11 place-items-center rounded-full bg-brand-tua text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110"
+        >
+          ↑
+        </a>
+      )}
       <footer className="bg-brand-tua px-4 py-6 text-center text-sm text-white">
         <p className="font-semibold">ForCASN · rekap tidak resmi</p>
         <p className="text-white/90">

@@ -97,9 +97,9 @@ export function FormProfil({ profil, ubah }: { profil: Profil; ubah: (p: Profil)
   const set = <K extends keyof Profil>(k: K, v: Profil[K]) => ubah({ ...profil, [k]: v });
   return (
     <details className="kartu" open={profil.ipk === ""}>
-      <summary className="cursor-pointer font-medium">
+      <summary className="-m-2 rounded-lg p-2 font-medium transition-colors hover:bg-soft hover:text-accent">
         Profil Anda
-        <span className="ml-2 text-sm font-normal text-ink-2">disimpan hanya di browser ini</span>
+        <span className="ml-2 text-sm font-normal text-ink-2">disimpan hanya di browser ini · klik untuk buka atau tutup</span>
       </summary>
       <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Kolom label="IPK">

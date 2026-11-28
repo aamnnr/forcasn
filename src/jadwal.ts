@@ -22,3 +22,14 @@ export function rentang(t: Tahap): string {
   if (a.bulan !== b.bulan) return `${a.hari} ${a.bulan} – ${akhir}`;
   return `${a.hari} – ${akhir}`;
 }
+
+const jarakHari = (dari: string, ke: string) => Math.round((Date.parse(ke) - Date.parse(dari)) / 86_400_000);
+
+/** Keterangan sisa waktu di bawah label status. */
+export function keteranganTahap(t: Tahap, hari: string): string {
+  const s = statusTahap(t, hari);
+  if (s === "selesai") return `berakhir ${jarakHari(t.akhir, hari)} hari lalu`;
+  if (s === "nanti") return `mulai ${jarakHari(hari, t.mulai)} hari lagi`;
+  const sisa = jarakHari(hari, t.akhir);
+  return sisa === 0 ? "hari terakhir" : `sisa ${sisa} hari`;
+}
