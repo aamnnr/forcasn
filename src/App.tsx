@@ -18,12 +18,24 @@ type Data = {
 type Baris = Formasi & { hasil: Hasil };
 
 const KUNCI_PROFIL = "profil-cpns";
+// Update manual dijalankan di GitHub: hanya akun yang punya akses tulis ke repo yang bisa.
+// Situs statis tidak boleh menyimpan token, jadi tidak bisa memicu workflow sendiri.
+const URL_WORKFLOW = "https://github.com/aamnnr/forcasn/actions/workflows/update-data.yml";
 const DI_HP = ["jabatan", "jumlah", "status"];
 const tampil = (id: string) => (DI_HP.includes(id) ? "" : "hidden md:table-cell");
 const FILTER_KOSONG = { cari: "", instansi: "", jenis: "", status: "", gaji: "" };
 
 const tanggal = (iso: string) =>
   new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
+const waktuLengkap = (iso: string) =>
+  `${tanggal(iso)} pukul ${new Date(iso).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" })} WIB`;
+const selisih = (iso: string, kini: number) => {
+  const menit = Math.max(0, Math.floor((kini - Date.parse(iso)) / 60_000));
+  if (menit < 1) return "baru saja";
+  if (menit < 60) return `${menit} menit lalu`;
+  if (menit < 48 * 60) return `${Math.floor(menit / 60)} jam lalu`;
+  return `${Math.floor(menit / (24 * 60))} hari lalu`;
+};
 const hariWIB = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
 
 function bacaProfil(): Profil {
@@ -34,27 +46,92 @@ function bacaProfil(): Profil {
   }
 }
 
+async function muatData(): Promise<Data> {
+  const ambil = async (nama: string) => {
+    // parameter waktu melewati cache hosting supaya "Muat ulang data" benar-benar mengambil yang terbaru
+    const res = await fetch(`./data/${nama}.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`${nama}.json: HTTP ${res.status}`);
+    return res.json();
+  };
+  const [formasi, syarat, riwayat] = await Promise.all([ambil("formasi"), ambil("syarat"), ambil("riwayat")]);
+  return { formasi, syarat, riwayat };
+}
+
 export default function App() {
   const [data, setData] = useState<Data | null>(null);
   const [galat, setGalat] = useState("");
 
   useEffect(() => {
-    const ambil = async (nama: string) => {
-      const res = await fetch(`./data/${nama}.json`, { cache: "no-cache" });
-      if (!res.ok) throw new Error(`${nama}.json: HTTP ${res.status}`);
-      return res.json();
-    };
-    Promise.all([ambil("formasi"), ambil("syarat"), ambil("riwayat")])
-      .then(([formasi, syarat, riwayat]) => setData({ formasi, syarat, riwayat }))
+    muatData()
+      .then(setData)
       .catch((e: Error) => setGalat(e.message));
   }, []);
 
   if (galat) return <p className="p-6">Data gagal dimuat ({galat}). Coba muat ulang halaman.</p>;
   if (!data) return <p className="p-6 text-ink-2">Memuat data formasi…</p>;
-  return <Dashboard data={data} />;
+  const muatUlang = async () => {
+    const baru = await muatData();
+    setData(baru);
+    return baru.formasi.dicekPada !== data.formasi.dicekPada;
+  };
+  return <Dashboard data={data} muatUlang={muatUlang} />;
 }
 
-function Dashboard({ data }: { data: Data }) {
+function PanelUpdate({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boolean> }) {
+  const [pesan, setPesan] = useState("");
+  const [sibuk, setSibuk] = useState(false);
+  const [kini, setKini] = useState(Date.now);
+
+  useEffect(() => {
+    const t = setInterval(() => setKini(Date.now()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+
+  const dicek = data.formasi.dicekPada;
+  const berubah = data.riwayat[0]?.waktu;
+  const basi = kini - Date.parse(dicek) > 36 * 3_600_000;
+
+  const tekan = async () => {
+    setSibuk(true);
+    setPesan("");
+    try {
+      const adaBaru = await muatUlang();
+      setKini(Date.now());
+      setPesan(adaBaru ? "Data terbaru sudah dimuat." : "Belum ada data yang lebih baru.");
+    } catch (e) {
+      setPesan(`Gagal memuat: ${(e as Error).message}`);
+    } finally {
+      setSibuk(false);
+    }
+  };
+
+  return (
+    <div className="kartu flex flex-wrap items-center justify-between gap-3">
+      <div className="text-sm">
+        <p>
+          Terakhir diperbarui: <time dateTime={dicek} className="font-semibold">{waktuLengkap(dicek)}</time>
+          <span className="text-ink-2"> ({selisih(dicek, kini)})</span>
+        </p>
+        <p className="text-xs text-ink-2">
+          {berubah ? `Isi formasi terakhir berubah ${waktuLengkap(berubah)}.` : "Isi formasi belum berubah sejak pengambilan pertama."}
+          {" "}Otomatis tiap hari sekitar 06.00 WIB.
+        </p>
+        {basi && <p className="text-xs font-medium text-warn">! Lebih dari 36 jam belum diperbarui. Update otomatis mungkin gagal.</p>}
+        <p className="text-xs text-ink-2" role="status">{pesan}</p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="tombol disabled:opacity-60" onClick={tekan} disabled={sibuk}>
+          {sibuk ? "Memuat…" : "Muat ulang data"}
+        </button>
+        <a className="tombol" href={URL_WORKFLOW} target="_blank" rel="noreferrer" title="Buka GitHub, lalu tekan Run workflow. Hanya pemilik repo.">
+          Update manual (pemilik) ↗
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function Dashboard({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boolean> }) {
   const [profil, setProfil] = useState(bacaProfil);
   const [filter, setFilter] = useState(FILTER_KOSONG);
   const [sorting, setSorting] = useState<SortingState>([{ id: "jumlah", desc: true }]);
@@ -160,7 +237,7 @@ function Dashboard({ data }: { data: Data }) {
       <header>
         <h1 className="text-2xl font-semibold text-balance">Formasi CPNS 2026 untuk S-1 Teknik Komputer</h1>
         <p className="mt-1 text-sm text-ink-2">
-          Data formasi dicek {tanggal(data.formasi.dicekPada)}. Ringkasan syarat dibaca {tanggal(data.syarat.dibacaPada)}.
+          Ringkasan syarat dibaca {tanggal(data.syarat.dibacaPada)}.
           Bukan situs resmi, selalu cocokkan dengan{" "}
           <a className="text-accent underline" href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noreferrer">
             SSCASN
@@ -168,6 +245,8 @@ function Dashboard({ data }: { data: Data }) {
           .
         </p>
       </header>
+
+      <PanelUpdate data={data} muatUlang={muatUlang} />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {angkaUtama.map((a) => (
