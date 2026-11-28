@@ -153,19 +153,86 @@ export function FormProfil({ profil, ubah }: { profil: Profil; ubah: (p: Profil)
   );
 }
 
-export function PanelDetail({
-  formasi,
-  hasil,
-  syarat,
-  tutup,
-  children,
-}: {
-  formasi: Formasi;
-  hasil: Hasil;
-  syarat: Syarat | undefined;
-  tutup: () => void;
-  children?: ReactNode;
-}) {
+type PropDetail = { formasi: Formasi; hasil: Hasil; syarat: Syarat | undefined; children?: ReactNode };
+
+export function IsiDetail({ formasi, hasil, syarat, children, aksi }: PropDetail & { aksi?: ReactNode }) {
+  return (
+    <div className="grid gap-4 p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-sm font-medium text-accent">{formasi.instansi}</p>
+          <h2 className="text-lg font-semibold text-balance">{formasi.jabatan}</h2>
+        </div>
+        {aksi}
+      </div>
+      <dl className="grid grid-cols-2 gap-3 text-sm">
+        {[
+          ["Jenis formasi", judulJenis(formasi.jenis)],
+          ["Jumlah kebutuhan", `${formasi.jumlah} kursi`],
+          ["Penempatan", formasi.penempatan],
+          ["Penghasilan", `${rupiah(formasi.gajiMin)} - ${rupiah(formasi.gajiMax)}`],
+        ].map(([k, v]) => (
+          <div key={k}>
+            <dt className="text-ink-2">{k}</dt>
+            <dd className="font-medium">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <section>
+        <LabelStatus status={hasil.status} />
+        <ul className="mt-1 list-disc pl-5 text-sm">
+          {hasil.alasan.map((a) => (
+            <li key={a}>{a}</li>
+          ))}
+        </ul>
+      </section>
+      {children}
+      {syarat && (
+        <section>
+          <h3 className="mb-1 font-medium">Syarat instansi</h3>
+          <dl className="grid gap-2 text-sm">
+            {Object.entries(syarat.ringkasan).map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-ink-2">{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+      {formasi.uraian && (
+        <section>
+          <h3 className="mb-1 font-medium">Uraian tugas</h3>
+          <p className="text-sm">{formasi.uraian}</p>
+        </section>
+      )}
+      <section>
+        <h3 className="mb-1 font-medium">Dokumen yang diunggah</h3>
+        <ul className="list-disc pl-5 text-sm">
+          {formasi.dokumen.map((d, i) => (
+            <li key={i}>{d}</li>
+          ))}
+        </ul>
+      </section>
+      {syarat && (
+        <section>
+          <h3 className="mb-1 font-medium">File dari instansi</h3>
+          <ul className="grid gap-1 text-sm">
+            {syarat.tautan.map((t) => (
+              <li key={t.url}>
+                <a className="text-accent underline" href={t.url} target="_blank" rel="noreferrer">
+                  {t.judul}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
+export function PanelDetail({ tutup, ...isi }: PropDetail & { tutup: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (!ref.current?.open) ref.current?.showModal();
@@ -178,80 +245,14 @@ export function PanelDetail({
       className="m-0 ml-auto h-dvh max-h-none w-full max-w-lg border-l border-line bg-surface p-0 text-ink backdrop:bg-black/50"
       aria-label="Detail formasi"
     >
-      <div className="grid gap-4 p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-sm text-ink-2">{formasi.instansi}</p>
-            <h2 className="text-lg font-semibold text-balance">{formasi.jabatan}</h2>
-          </div>
+      <IsiDetail
+        {...isi}
+        aksi={
           <button type="button" className="tombol" onClick={() => ref.current?.close()}>
             Tutup
           </button>
-        </div>
-        <dl className="grid grid-cols-2 gap-3 text-sm">
-          {[
-            ["Jenis formasi", judulJenis(formasi.jenis)],
-            ["Jumlah kebutuhan", `${formasi.jumlah} kursi`],
-            ["Penempatan", formasi.penempatan],
-            ["Penghasilan", `${rupiah(formasi.gajiMin)} - ${rupiah(formasi.gajiMax)}`],
-          ].map(([k, v]) => (
-            <div key={k}>
-              <dt className="text-ink-2">{k}</dt>
-              <dd className="font-medium">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <section>
-          <LabelStatus status={hasil.status} />
-          <ul className="mt-1 list-disc pl-5 text-sm">
-            {hasil.alasan.map((a) => (
-              <li key={a}>{a}</li>
-            ))}
-          </ul>
-        </section>
-        {children}
-        {syarat && (
-          <section>
-            <h3 className="mb-1 font-medium">Syarat instansi</h3>
-            <dl className="grid gap-2 text-sm">
-              {Object.entries(syarat.ringkasan).map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-ink-2">{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
-        {formasi.uraian && (
-          <section>
-            <h3 className="mb-1 font-medium">Uraian tugas</h3>
-            <p className="text-sm">{formasi.uraian}</p>
-          </section>
-        )}
-        <section>
-          <h3 className="mb-1 font-medium">Dokumen yang diunggah</h3>
-          <ul className="list-disc pl-5 text-sm">
-            {formasi.dokumen.map((d, i) => (
-              <li key={i}>{d}</li>
-            ))}
-          </ul>
-        </section>
-        {syarat && (
-          <section>
-            <h3 className="mb-1 font-medium">File dari instansi</h3>
-            <ul className="grid gap-1 text-sm">
-              {syarat.tautan.map((t) => (
-                <li key={t.url}>
-                  <a className="text-accent underline" href={t.url} target="_blank" rel="noreferrer">
-                    {t.judul}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </div>
+        }
+      />
     </dialog>
   );
 }

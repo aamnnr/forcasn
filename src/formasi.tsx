@@ -1,0 +1,387 @@
+// Bagian daftar formasi: ringkasan, profil, filter, tampilan kartu atau tabel, dan detail.
+import {
+  flexRender,
+  getCoreRowModel,
+  getSortedRowModel,
+  useReactTable,
+  type ColumnDef,
+  type SortingState,
+} from "@tanstack/react-table";
+import { useEffect, useMemo, useState } from "react";
+import { FormProfil, InputPelamar, IsiDetail, judulJenis, Kolom, LABEL, LabelStatus, PanelDetail, rupiah } from "./bagian.tsx";
+import { teksRasio, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
+
+export type Baris = Formasi & { hasil: Hasil; pelamar: string; rasio: number | undefined };
+
+const FILTER_KOSONG = { cari: "", instansi: "", jenis: "", status: "", gaji: "" };
+const DI_HP = ["jabatan", "jumlah", "status"];
+const tampil = (id: string) => (DI_HP.includes(id) ? "" : "hidden md:table-cell");
+
+const URUTAN: { nilai: string; teks: string; id: string; desc: boolean }[] = [
+  { nilai: "jumlah-desc", teks: "Kursi terbanyak", id: "jumlah", desc: true },
+  { nilai: "jumlah-asc", teks: "Kursi paling sedikit", id: "jumlah", desc: false },
+  { nilai: "gajiMax-desc", teks: "Gaji tertinggi", id: "gajiMax", desc: true },
+  { nilai: "instansi-asc", teks: "Instansi A–Z", id: "instansi", desc: false },
+  { nilai: "rasio-asc", teks: "Rasio paling longgar", id: "rasio", desc: false },
+];
+
+// huruf pengganti lambang; lambang resmi instansi sengaja tidak dipakai
+const HURUF: Record<string, string> = { BPK: "BPK", BPKP: "BPKP", "Kejaksaan RI": "KJ", Kemenkum: "KH" };
+
+function useLayarLebar() {
+  const [lebar, setLebar] = useState(() => matchMedia("(min-width: 1024px)").matches);
+  useEffect(() => {
+    const m = matchMedia("(min-width: 1024px)");
+    const ubah = () => setLebar(m.matches);
+    m.addEventListener("change", ubah);
+    return () => m.removeEventListener("change", ubah);
+  }, []);
+  return lebar;
+}
+
+const total = (daftar: Baris[]) => daftar.reduce((n, b) => n + b.jumlah, 0);
+
+export function BagianFormasi({
+  semua,
+  syarat,
+  semuaInstansi,
+  profil,
+  ubahProfil,
+  isiPelamar,
+}: {
+  semua: Baris[];
+  syarat: Record<string, Syarat>;
+  semuaInstansi: { instansi: string; totalKursi: number }[];
+  profil: Profil;
+  ubahProfil: (p: Profil) => void;
+  isiPelamar: (kunci: string, nilai: string) => void;
+}) {
+  const [filter, setFilter] = useState(FILTER_KOSONG);
+  const [sorting, setSorting] = useState<SortingState>([{ id: "jumlah", desc: true }]);
+  const [mode, setMode] = useState<"kartu" | "tabel">("kartu");
+  const [pilih, setPilih] = useState<string | null>(null);
+  const layarLebar = useLayarLebar();
+  const nama = (i: string) => syarat[i]?.singkatan ?? i;
+
+  const baris = useMemo(() => {
+    const q = filter.cari.trim().toLowerCase();
+    return semua.filter(
+      (b) =>
+        (!q || `${b.instansi} ${nama(b.instansi)} ${b.jabatan} ${b.penempatan}`.toLowerCase().includes(q)) &&
+        (!filter.instansi || b.instansi === filter.instansi) &&
+        (!filter.jenis || b.jenis === filter.jenis) &&
+        (!filter.status || b.hasil.status === filter.status) &&
+        (!filter.gaji || (b.gajiMax ?? 0) >= Number(filter.gaji)),
+    );
+  }, [semua, filter]);
+
+  const kolom = useMemo<ColumnDef<Baris>[]>(
+    () => [
+      { id: "instansi", header: "Instansi", accessorFn: (b) => nama(b.instansi) },
+      {
+        accessorKey: "jabatan",
+        header: "Posisi",
+        cell: ({ row }) => (
+          <>
+            <button type="button" className="cursor-pointer text-left font-medium text-accent underline-offset-2 hover:underline" onClick={() => setPilih(row.original.kunci)}>
+              {row.original.jabatan}
+            </button>
+            {/* di layar kecil kolom lain disembunyikan, ringkasannya ditaruh di sini */}
+            <p className="text-xs text-ink-2 md:hidden">
+              {nama(row.original.instansi)} · {judulJenis(row.original.jenis)} · {row.original.penempatan} · {rupiah(row.original.gajiMin)} - {rupiah(row.original.gajiMax)}
+            </p>
+          </>
+        ),
+      },
+      { accessorKey: "jenis", header: "Jenis", cell: ({ row }) => judulJenis(row.original.jenis) },
+      { accessorKey: "jumlah", header: "Kursi", sortDescFirst: true },
+      { accessorKey: "penempatan", header: "Penempatan" },
+      { id: "gajiMin", header: "Gaji min", accessorFn: (b) => b.gajiMin ?? 0, cell: ({ row }) => rupiah(row.original.gajiMin), sortDescFirst: true },
+      { id: "gajiMax", header: "Gaji max", accessorFn: (b) => b.gajiMax ?? 0, cell: ({ row }) => rupiah(row.original.gajiMax), sortDescFirst: true },
+      {
+        id: "rasio",
+        header: "Pelamar / rasio",
+        accessorFn: (b) => b.rasio,
+        // yang belum diisi selalu di bawah; klik pertama mengurutkan dari yang paling longgar
+        sortUndefined: "last",
+        sortDescFirst: false,
+        cell: ({ row }) => (
+          <>
+            <InputPelamar nilai={row.original.pelamar} label={`Jumlah pelamar ${row.original.jabatan}, ${judulJenis(row.original.jenis)}, ${row.original.penempatan}`} simpan={(v) => isiPelamar(row.original.kunci, v)} />
+            {row.original.rasio !== undefined && <p className="text-xs font-medium whitespace-nowrap">{teksRasio(row.original.rasio)}</p>}
+          </>
+        ),
+      },
+      { id: "status", header: "Status", accessorFn: (b) => LABEL[b.hasil.status].teks, cell: ({ row }) => <LabelStatus status={row.original.hasil.status} /> },
+    ],
+    [syarat],
+  );
+
+  const tabel = useReactTable({
+    data: baris,
+    columns: kolom,
+    state: { sorting },
+    getRowId: (b) => b.kunci,
+    onSortingChange: setSorting,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+  });
+  const terurut = tabel.getRowModel().rows.map((r) => r.original);
+
+  const instansiCocok = [...new Set(semua.map((b) => b.instansi))];
+  const jenisAda = [...new Set(semua.map((b) => b.jenis))];
+  // di tampilan kartu hanya yang masih lolos filter; dialog tetap bisa dibuka dari tabel
+  const terpilih = baris.find((b) => b.kunci === pilih);
+  const panelSamping = mode === "kartu" && layarLebar;
+
+  // Pelamar hanya boleh memilih satu formasi, jadi yang dihitung adalah posisi (instansi + jabatan), bukan kursi.
+  const bisa = semua.filter((b) => b.hasil.status === "memenuhi" || b.hasil.status === "cek");
+  const posisi = new Set(bisa.map((b) => `${b.instansi}|${b.jabatan}`)).size;
+  const penempatan = new Set(bisa.map((b) => `${b.instansi}|${b.jabatan}|${b.penempatan}`)).size;
+  const bisaDihitung = bisa.length > 0 || !semua.some((b) => b.hasil.status === "belum");
+
+  const angka = [
+    { label: "Kursi sesuai filter", nilai: total(baris).toLocaleString("id-ID"), ket: `dari ${total(semua).toLocaleString("id-ID")} kursi` },
+    {
+      label: "Posisi yang bisa Anda lamar",
+      nilai: bisaDihitung ? String(posisi) : "-",
+      ket: !bisaDihitung ? "isi profil untuk menghitung" : posisi === 0 ? "belum ada yang memenuhi" : `${penempatan} pilihan penempatan · pilih satu`,
+    },
+    { label: "Instansi cocok", nilai: String(instansiCocok.length), ket: `dari ${semuaInstansi.length} instansi` },
+  ];
+
+  const aturFilter = (k: keyof typeof FILTER_KOSONG) => (e: { target: { value: string } }) =>
+    setFilter((f) => ({ ...f, [k]: e.target.value }));
+
+  const perInstansi = semuaInstansi
+    .map((i) => ({ ...i, kursi: total(baris.filter((b) => b.instansi === i.instansi)), punya: semua.some((b) => b.instansi === i.instansi) }))
+    .sort((a, b) => b.kursi - a.kursi);
+  const terbesar = Math.max(1, ...perInstansi.map((i) => i.kursi));
+
+  const detail = (b: Baris) => (
+    <section className="text-sm">
+      <h3 className="mb-1 font-medium">Persaingan</h3>
+      <label className="flex items-center gap-2">
+        Jumlah pelamar
+        <InputPelamar nilai={b.pelamar} label="Jumlah pelamar" simpan={(v) => isiPelamar(b.kunci, v)} />
+      </label>
+      <p className="mt-1 text-ink-2">
+        {b.rasio === undefined ? "Isi jumlah pelamar untuk melihat rasio." : `Rasio ${teksRasio(b.rasio)} (pelamar per kursi). Bukan peluang lulus.`}
+      </p>
+    </section>
+  );
+
+  const urutanDipilih = URUTAN.find((u) => u.id === sorting[0]?.id && u.desc === sorting[0]?.desc)?.nilai ?? "";
+
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        {angka.map((a, i) => (
+          <div key={a.label} className={`kartu ${i === 2 ? "col-span-2 md:col-span-1" : ""}`}>
+            <p className="text-sm text-ink-2">{a.label}</p>
+            <p className="text-3xl font-bold text-accent">{a.nilai}</p>
+            <p className="text-xs text-ink-2">{a.ket}</p>
+          </div>
+        ))}
+      </div>
+
+      <FormProfil profil={profil} ubah={ubahProfil} />
+
+      <div className="flex flex-wrap justify-center gap-1" role="group" aria-label="Pilih instansi">
+        {["", ...instansiCocok].map((i) => (
+          <button
+            key={i}
+            type="button"
+            className={`pil ${filter.instansi === i ? "pil-aktif" : "border border-line bg-surface"}`}
+            aria-pressed={filter.instansi === i}
+            onClick={() => setFilter((f) => ({ ...f, instansi: i }))}
+          >
+            {i ? nama(i) : "Semua instansi"}
+          </button>
+        ))}
+      </div>
+
+      <div className="kartu grid grid-cols-2 items-end gap-3 md:grid-cols-[2fr_1fr_1fr_1fr_auto]">
+        <div className="col-span-2 md:col-span-1">
+          <Kolom label="Nama jabatan atau lokasi">
+            <input className="isian" type="search" placeholder="Cari…" value={filter.cari} onChange={aturFilter("cari")} />
+          </Kolom>
+        </div>
+        <Kolom label="Jenis formasi">
+          <select className="isian" value={filter.jenis} onChange={aturFilter("jenis")}>
+            <option value="">Semua</option>
+            {jenisAda.map((j) => (
+              <option key={j} value={j}>{judulJenis(j)}</option>
+            ))}
+          </select>
+        </Kolom>
+        <Kolom label="Status">
+          <select className="isian" value={filter.status} onChange={aturFilter("status")}>
+            <option value="">Semua</option>
+            {(Object.keys(LABEL) as Status[]).map((s) => (
+              <option key={s} value={s}>{LABEL[s].teks}</option>
+            ))}
+          </select>
+        </Kolom>
+        <Kolom label="Gaji max minimal">
+          <select className="isian" value={filter.gaji} onChange={aturFilter("gaji")}>
+            <option value="">Semua</option>
+            {[9, 11, 15, 18].map((g) => (
+              <option key={g} value={g * 1_000_000}>{g} juta</option>
+            ))}
+          </select>
+        </Kolom>
+        <button type="button" className="tombol" onClick={() => setFilter(FILTER_KOSONG)}>
+          Reset
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-ink-2">
+          <span className="mr-2 rounded-full bg-soft px-3 py-1 font-semibold text-accent">Total {baris.length} formasi</span>
+          {baris.length === semua.length ? "Menampilkan semua formasi" : "Sesuai filter"}
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            className="isian w-auto"
+            aria-label="Urutkan"
+            value={urutanDipilih}
+            onChange={(e) => {
+              const u = URUTAN.find((x) => x.nilai === e.target.value);
+              if (u) setSorting([{ id: u.id, desc: u.desc }]);
+            }}
+          >
+            {!urutanDipilih && <option value="">Urutan dari tabel</option>}
+            {URUTAN.map((u) => (
+              <option key={u.nilai} value={u.nilai}>{u.teks}</option>
+            ))}
+          </select>
+          <div className="flex rounded-full border border-line bg-surface p-0.5" role="group" aria-label="Bentuk tampilan">
+            {(["kartu", "tabel"] as const).map((m) => (
+              <button key={m} type="button" className={`pil capitalize ${mode === m ? "pil-aktif" : ""}`} aria-pressed={mode === m} onClick={() => { setMode(m); setPilih(null); }}>
+                {m}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {baris.length === 0 ? (
+        <p className="kartu text-center text-sm text-ink-2">Tidak ada formasi dengan filter ini. Tekan Reset.</p>
+      ) : mode === "kartu" ? (
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+          <ul className="grid gap-3 md:grid-cols-2 lg:max-h-[75vh] lg:grid-cols-1 lg:overflow-y-auto lg:p-0.5">
+            {terurut.map((b) => (
+              <li key={b.kunci}>
+                <button
+                  type="button"
+                  onClick={() => setPilih(b.kunci)}
+                  aria-pressed={pilih === b.kunci}
+                  className={`kartu grid h-full w-full cursor-pointer content-start gap-2 text-left hover:border-brand ${pilih === b.kunci ? "border-brand ring-2 ring-brand" : ""}`}
+                >
+                  <span className="flex items-start gap-3">
+                    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-soft text-xs font-bold text-accent">
+                      {HURUF[nama(b.instansi)] ?? nama(b.instansi).slice(0, 3).toUpperCase()}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold">{b.jabatan}</span>
+                      <span className="block text-sm text-ink-2">{b.instansi}</span>
+                    </span>
+                  </span>
+                  <span className="flex gap-1.5 text-sm text-ink-2">
+                    <svg aria-hidden viewBox="0 0 24 24" className="mt-0.5 size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
+                    </svg>
+                    {b.penempatan}
+                  </span>
+                  <span className="flex flex-wrap gap-1.5 text-xs font-semibold">
+                    <span className="rounded-md bg-soft px-2 py-0.5 text-accent">{judulJenis(b.jenis)}</span>
+                    <span className="rounded-md border border-line px-2 py-0.5">{b.jumlah} kebutuhan</span>
+                    <span className="rounded-md border border-line px-2 py-0.5">{rupiah(b.gajiMin)} - {rupiah(b.gajiMax)}</span>
+                    {b.rasio !== undefined && <span className="rounded-md border border-line px-2 py-0.5">{teksRasio(b.rasio)}</span>}
+                  </span>
+                  <LabelStatus status={b.hasil.status} />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="kartu hidden p-0 lg:block lg:max-h-[75vh] lg:overflow-y-auto">
+            {terpilih ? (
+              <IsiDetail key={terpilih.kunci} formasi={terpilih} hasil={terpilih.hasil} syarat={syarat[terpilih.instansi]}>
+                {detail(terpilih)}
+              </IsiDetail>
+            ) : (
+              <div className="grid min-h-72 place-content-center gap-1 p-6 text-center">
+                <p className="font-semibold">Pilih Formasi</p>
+                <p className="text-sm text-ink-2">Klik salah satu formasi untuk melihat detail lengkap di sini.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      ) : (
+        <div className="kartu overflow-x-auto p-0">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-soft">
+              {tabel.getHeaderGroups().map((g) => (
+                <tr key={g.id} className="border-b border-line">
+                  {g.headers.map((h) => {
+                    const arah = h.column.getIsSorted();
+                    return (
+                      <th key={h.id} className={`px-3 py-2.5 font-semibold ${tampil(h.column.id)}`} aria-sort={arah === "asc" ? "ascending" : arah === "desc" ? "descending" : "none"}>
+                        <button type="button" className="cursor-pointer whitespace-nowrap" onClick={h.column.getToggleSortingHandler()}>
+                          {flexRender(h.column.columnDef.header, h.getContext())}
+                          {arah === "asc" ? " ↑" : arah === "desc" ? " ↓" : ""}
+                        </button>
+                      </th>
+                    );
+                  })}
+                </tr>
+              ))}
+            </thead>
+            <tbody>
+              {tabel.getRowModel().rows.map((r) => (
+                <tr key={r.original.kunci} className="border-b border-line last:border-0 hover:bg-page">
+                  {r.getVisibleCells().map((c) => (
+                    <td key={c.id} className={`px-3 py-2 align-top ${c.column.id === "jabatan" ? "w-full md:w-auto" : ""} ${tampil(c.column.id)} ${["jumlah", "gajiMin", "gajiMax"].includes(c.column.id) ? "whitespace-nowrap tabular-nums" : ""}`}>
+                      {flexRender(c.column.columnDef.cell, c.getContext())}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <p className="text-xs text-ink-2">
+        Rasio keketatan dihitung dari jumlah pelamar yang Anda isikan sendiri (mis. dari pengumuman instansi atau BKN) dibagi kursi. Ini gambaran
+        persaingan, bukan peluang lulus. Isian hanya disimpan di browser ini.
+      </p>
+
+      <section className="kartu">
+        <h3 className="font-semibold">Kursi cocok per instansi</h3>
+        <p className="mb-3 text-xs text-ink-2">Mengikuti filter. Angka kedua adalah total kebutuhan instansi untuk semua jurusan.</p>
+        <ul className="grid gap-2">
+          {perInstansi.map((i) => (
+            <li key={i.instansi} className="grid grid-cols-[7rem_minmax(0,1fr)_7rem] items-center gap-2 text-sm md:grid-cols-[15rem_minmax(0,1fr)_9rem]" title={`${i.instansi}: ${i.kursi} dari ${i.totalKursi} kursi`}>
+              <span className="truncate">{nama(i.instansi)}</span>
+              <span className="h-3">
+                <span className="block h-full rounded-r bg-brand" style={{ width: `${(i.kursi / terbesar) * 100}%` }} />
+              </span>
+              <span className="text-right tabular-nums">
+                {i.punya ? i.kursi.toLocaleString("id-ID") : "tidak ada"}
+                <span className="text-ink-2"> / {i.totalKursi.toLocaleString("id-ID")}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {terpilih && !panelSamping && (
+        <PanelDetail key={terpilih.kunci} formasi={terpilih} hasil={terpilih.hasil} syarat={syarat[terpilih.instansi]} tutup={() => setPilih(null)}>
+          {detail(terpilih)}
+        </PanelDetail>
+      )}
+    </div>
+  );
+}

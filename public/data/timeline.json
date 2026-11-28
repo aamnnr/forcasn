@@ -1,0 +1,23 @@
+{
+  "event": "Seleksi CASN Nasional 2026",
+  "sumber": "halaman utama SSCASN",
+  "diambil": "2026-11-28",
+  "tahapan": [
+    { "nama": "Pengumuman Seleksi", "mulai": "2026-11-25", "akhir": "2026-12-09" },
+    { "nama": "Pendaftaran Seleksi", "mulai": "2026-11-27", "akhir": "2026-12-21" },
+    { "nama": "Seleksi Administrasi", "mulai": "2026-11-27", "akhir": "2027-01-04" },
+    { "nama": "Pengumuman Hasil Seleksi Administrasi", "mulai": "2027-01-05", "akhir": "2027-01-08" },
+    { "nama": "Masa sanggah", "mulai": "2027-01-09", "akhir": "2027-01-11" },
+    { "nama": "Pengumuman pasca masa sanggah", "mulai": "2027-01-14", "akhir": "2027-01-16" },
+    { "nama": "Pengumuman Daftar Peserta, Waktu dan Tempat Seleksi SKD CPNS", "mulai": "2027-01-27", "akhir": "2027-02-01" },
+    { "nama": "Pelaksanaan SKD CPNS", "mulai": "2027-02-02", "akhir": "2027-02-21" },
+    { "nama": "Pengumuman Hasil SKD CPNS", "mulai": "2027-03-01", "akhir": "2027-03-07" },
+    { "nama": "Pengumuman Daftar Peserta, Waktu dan Tempat SKB CPNS dengan CAT", "mulai": "2027-03-24", "akhir": "2027-03-29" },
+    { "nama": "Pelaksanaan SKB CPNS", "mulai": "2027-03-30", "akhir": "2027-04-06" },
+    { "nama": "Pelaksanaan SKB CPNS Non CAT", "mulai": "2027-04-03", "akhir": "2027-04-12" },
+    { "nama": "Pengumuman Hasil CPNS", "mulai": "2027-04-15", "akhir": "2027-04-20" },
+    { "nama": "Masa sanggah", "mulai": "2027-04-21", "akhir": "2027-04-23" },
+    { "nama": "Pengumuman pasca masa sanggah", "mulai": "2027-04-29", "akhir": "2027-05-02" },
+    { "nama": "Pengisian DRH NIP CPNS", "mulai": "2027-05-03", "akhir": "2027-05-17" }
+  ]
+}
