@@ -331,7 +331,7 @@ export function BagianFormasi({
                 >
                   <span className="flex items-start gap-3">
                     <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-soft text-xs font-bold text-accent">
-                      {HURUF[nama(b.instansi)] ?? nama(b.instansi).slice(0, 3).toUpperCase()}
+                      {HURUF[nama(b.instansi)] ?? nama(b.instansi).split(" ").filter((k) => /^[A-Z]/.test(k)).map((k) => k[0]).join("").slice(0, 4)}
                     </span>
                     <span className="min-w-0">
                       <span className="block font-semibold group-hover:text-accent">{b.jabatan}</span>
