@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-11-28T14:07:33.458Z",
+  "dicekPada": "2026-11-28T14:31:09.338Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -19,7 +19,7 @@
           "judul": "Pengumuman (PDF)",
           "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/42831bd0a1570ec06f14c3985ee3d08314e11fdcf84323737e6a097634f9cd4b.pdf",
           "status": "gagal",
-          "alasan": "UND_ERR_CONNECT_TIMEOUT"
+          "alasan": "ECONNRESET"
         }
       ]
     },

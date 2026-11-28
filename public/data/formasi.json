@@ -1,9 +1,13 @@
 {
-  "dicekPada": "2026-11-28T14:07:33.121Z",
+  "dicekPada": "2026-11-28T14:31:08.978Z",
   "sumber": "https://api-rekrutmen.bkn.go.id/portal/api/spf",
   "event": "Seleksi CASN Nasional 2026",
   "prodi": "S-1 TEKNIK KOMPUTER",
   "instansi": [
+    {
+      "instansi": "Badan Gizi Nasional",
+      "totalKursi": 1618
+    },
     {
       "instansi": "Badan Pemeriksa Keuangan",
       "totalKursi": 952
@@ -46,6 +50,123 @@
     }
   ],
   "formasi": [
+    {
+      "kunci": "Badan Gizi Nasional | Pranata Komputer Ahli Pertama | UMUM | Badan Gizi Nasional | Pusat Data dan Sistem Informasi",
+      "instansi": "Badan Gizi Nasional",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Badan Gizi Nasional | Pusat Data dan Sistem Informasi",
+      "jumlah": 18,
+      "gajiMin": 6903680,
+      "gajiMax": 8734850,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan teknologi informasi berbasis komputer yang meliputi tata kelola dan tata laksana teknologi informasi, infrastruktur teknologi informasi, serta sistem informasi dan multimedia di lingkungan Badan Gizi Nasional sesuai uraian kegiatan jenjang Ahli Pertama.",
+      "pendidikan": [
+        "D-IV INFORMATIKA",
+        "D-IV TEKNIK KOMPUTER",
+        "D-IV TEKNOLOGI INFORMASI",
+        "D-IV TEKNOLOGI REKAYASA PERANGKAT LUNAK",
+        "S-1 ILMU KOMPUTER",
+        "S-1 INFORMATIKA",
+        "S-1 SISTEM INFORMASI",
+        "S-1 TEKNIK KOMPUTER",
+        "S-1 TEKNOLOGI INFORMASI"
+      ],
+      "dokumen": [
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat Pernyataan Kesediaan Penempatan",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Badan Gizi Nasional | Pranata Komputer Ahli Pertama | UMUM | Badan Gizi Nasional | Sekretariat Utama | Biro Manajemen Kinerja",
+      "instansi": "Badan Gizi Nasional",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Badan Gizi Nasional | Sekretariat Utama | Biro Manajemen Kinerja",
+      "jumlah": 4,
+      "gajiMin": 6903680,
+      "gajiMax": 8734850,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan teknologi informasi berbasis komputer yang meliputi tata kelola dan tata laksana teknologi informasi, infrastruktur teknologi informasi, serta sistem informasi dan multimedia di lingkungan Badan Gizi Nasional sesuai uraian kegiatan jenjang Ahli Pertama.",
+      "pendidikan": [
+        "D-IV INFORMATIKA",
+        "D-IV TEKNIK KOMPUTER",
+        "D-IV TEKNOLOGI INFORMASI",
+        "D-IV TEKNOLOGI REKAYASA PERANGKAT LUNAK",
+        "S-1 ILMU KOMPUTER",
+        "S-1 INFORMATIKA",
+        "S-1 SISTEM INFORMASI",
+        "S-1 TEKNIK KOMPUTER",
+        "S-1 TEKNOLOGI INFORMASI"
+      ],
+      "dokumen": [
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat Pernyataan Kesediaan Penempatan",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Badan Gizi Nasional | Pranata Komputer Ahli Pertama | UMUM | Badan Gizi Nasional | Sekretariat Utama | Biro Sumber Daya Manusia dan Organisasi",
+      "instansi": "Badan Gizi Nasional",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Badan Gizi Nasional | Sekretariat Utama | Biro Sumber Daya Manusia dan Organisasi",
+      "jumlah": 4,
+      "gajiMin": 6903680,
+      "gajiMax": 8734850,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan teknologi informasi berbasis komputer yang meliputi tata kelola dan tata laksana teknologi informasi, infrastruktur teknologi informasi, serta sistem informasi dan multimedia di lingkungan Badan Gizi Nasional sesuai uraian kegiatan jenjang Ahli Pertama.",
+      "pendidikan": [
+        "D-IV INFORMATIKA",
+        "D-IV TEKNIK KOMPUTER",
+        "D-IV TEKNOLOGI INFORMASI",
+        "D-IV TEKNOLOGI REKAYASA PERANGKAT LUNAK",
+        "S-1 ILMU KOMPUTER",
+        "S-1 INFORMATIKA",
+        "S-1 SISTEM INFORMASI",
+        "S-1 TEKNIK KOMPUTER",
+        "S-1 TEKNOLOGI INFORMASI"
+      ],
+      "dokumen": [
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat Pernyataan Kesediaan Penempatan",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Badan Gizi Nasional | Sandiman Ahli Pertama | UMUM | Badan Gizi Nasional | Pusat Data dan Sistem Informasi",
+      "instansi": "Badan Gizi Nasional",
+      "jabatan": "Sandiman Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Badan Gizi Nasional | Pusat Data dan Sistem Informasi",
+      "jumlah": 1,
+      "gajiMin": 6903680,
+      "gajiMax": 8734850,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan pengamanan informasi, persandian, dan keamanan siber, termasuk penanganan gangguan serta insiden keamanan informasi di lingkungan Badan Gizi Nasional sesuai uraian kegiatan jenjang Ahli Pertama.",
+      "pendidikan": [
+        "D-IV INFORMATIKA",
+        "D-IV KEAMANAN SISTEM INFORMASI",
+        "D-IV TEKNIK KOMPUTER",
+        "D-IV TEKNOLOGI INFORMASI",
+        "S-1 ILMU KOMPUTER",
+        "S-1 INFORMATIKA",
+        "S-1 REKAYASA KEAMANAN SIBER",
+        "S-1 TEKNIK ELEKTRO",
+        "S-1 TEKNIK KOMPUTER",
+        "S-1 TEKNOLOGI INFORMASI"
+      ],
+      "dokumen": [
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat Pernyataan Kesediaan Penempatan",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
     {
       "kunci": "Badan Pemeriksa Keuangan | Pemeriksa Ahli Pertama | UMUM | Regional Jawa",
       "instansi": "Badan Pemeriksa Keuangan",
