@@ -1,6 +1,6 @@
 // Komponen pendukung: label status, formulir profil, panel detail.
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { PROFIL_KOSONG, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
+import { cakupan, PROFIL_KOSONG, rapikanProdi, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
 
 export const rupiah = (n: number | null) =>
   n === null ? "-" : `${(n / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt`;
@@ -186,6 +186,20 @@ export function IsiDetail({ formasi, hasil, syarat, children, aksi }: PropDetail
           ))}
         </ul>
       </section>
+      {formasi.pendidikan && (
+        <section>
+          <h3 className="mb-1 font-medium">
+            Pendidikan yang diterima <span className="text-sm font-normal text-ink-2">({cakupan(formasi.pendidikan)?.teks})</span>
+          </h3>
+          <ul className="flex flex-wrap gap-1.5 text-xs">
+            {formasi.pendidikan.map((p) => (
+              <li key={p} className={`rounded-md border px-2 py-0.5 ${p === "S-1 TEKNIK KOMPUTER" ? "border-brand bg-soft font-semibold text-accent" : "border-line"}`}>
+                {rapikanProdi(p)}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {children}
       {syarat && (
         <section>

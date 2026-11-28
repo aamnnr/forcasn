@@ -9,17 +9,18 @@ import {
 } from "@tanstack/react-table";
 import { useEffect, useMemo, useState } from "react";
 import { FormProfil, InputPelamar, IsiDetail, judulJenis, Kolom, LABEL, LabelStatus, PanelDetail, rupiah } from "./bagian.tsx";
-import { teksRasio, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
+import { cakupan, CAKUPAN, teksRasio, type Cakupan, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
 
 export type Baris = Formasi & { hasil: Hasil; pelamar: string; rasio: number | undefined };
 
-const FILTER_KOSONG = { cari: "", instansi: "", jenis: "", status: "", gaji: "" };
+const FILTER_KOSONG = { cari: "", instansi: "", jenis: "", status: "", gaji: "", prodi: "" };
 const DI_HP = ["jabatan", "jumlah", "status"];
 const tampil = (id: string) => (DI_HP.includes(id) ? "" : "hidden md:table-cell");
 
 const URUTAN: { nilai: string; teks: string; id: string; desc: boolean }[] = [
   { nilai: "jumlah-desc", teks: "Kursi terbanyak", id: "jumlah", desc: true },
   { nilai: "jumlah-asc", teks: "Kursi paling sedikit", id: "jumlah", desc: false },
+  { nilai: "prodi-asc", teks: "Prodi paling sedikit", id: "prodi", desc: false },
   { nilai: "gajiMax-desc", teks: "Gaji tertinggi", id: "gajiMax", desc: true },
   { nilai: "instansi-asc", teks: "Instansi A–Z", id: "instansi", desc: false },
   { nilai: "rasio-asc", teks: "Rasio paling longgar", id: "rasio", desc: false },
@@ -71,7 +72,8 @@ export function BagianFormasi({
         (!filter.instansi || b.instansi === filter.instansi) &&
         (!filter.jenis || b.jenis === filter.jenis) &&
         (!filter.status || b.hasil.status === filter.status) &&
-        (!filter.gaji || (b.gajiMax ?? 0) >= Number(filter.gaji)),
+        (!filter.gaji || (b.gajiMax ?? 0) >= Number(filter.gaji)) &&
+        (!filter.prodi || cakupan(b.pendidikan)?.kelompok === filter.prodi),
     );
   }, [semua, filter]);
 
@@ -95,6 +97,17 @@ export function BagianFormasi({
       },
       { accessorKey: "jenis", header: "Jenis", cell: ({ row }) => judulJenis(row.original.jenis) },
       { accessorKey: "jumlah", header: "Kursi", sortDescFirst: true },
+      {
+        id: "prodi",
+        header: "Prodi",
+        accessorFn: (b) => cakupan(b.pendidikan)?.jumlah,
+        sortUndefined: "last",
+        sortDescFirst: false,
+        cell: ({ row }) => {
+          const c = cakupan(row.original.pendidikan);
+          return !c ? "-" : <span className={c.kelompok === "khusus" ? "font-semibold text-accent" : ""}>{c.kelompok === "khusus" ? "Khusus" : c.jumlah}</span>;
+        },
+      },
       { accessorKey: "penempatan", header: "Penempatan" },
       { id: "gajiMin", header: "Gaji min", accessorFn: (b) => b.gajiMin ?? 0, cell: ({ row }) => rupiah(row.original.gajiMin), sortDescFirst: true },
       { id: "gajiMax", header: "Gaji max", accessorFn: (b) => b.gajiMax ?? 0, cell: ({ row }) => rupiah(row.original.gajiMax), sortDescFirst: true },
@@ -204,7 +217,7 @@ export function BagianFormasi({
         ))}
       </div>
 
-      <div className="kartu grid grid-cols-2 items-end gap-3 md:grid-cols-[2fr_1fr_1fr_1fr_auto]">
+      <div className="kartu grid grid-cols-2 items-end gap-3 md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr_1.2fr_auto]">
         <div className="col-span-2 md:col-span-1">
           <Kolom label="Nama jabatan atau lokasi">
             <input className="isian" type="search" placeholder="Cari…" value={filter.cari} onChange={aturFilter("cari")} />
@@ -231,6 +244,16 @@ export function BagianFormasi({
             <option value="">Semua</option>
             {[9, 11, 15, 18].map((g) => (
               <option key={g} value={g * 1_000_000}>{g} juta</option>
+            ))}
+          </select>
+        </Kolom>
+        <Kolom label="Pendidikan diterima">
+          <select className="isian" value={filter.prodi} onChange={aturFilter("prodi")}>
+            <option value="">Semua</option>
+            {(Object.keys(CAKUPAN) as Cakupan[]).map((k) => (
+              <option key={k} value={k}>
+                {CAKUPAN[k]} ({semua.filter((b) => cakupan(b.pendidikan)?.kelompok === k).length})
+              </option>
             ))}
           </select>
         </Kolom>
@@ -304,6 +327,11 @@ export function BagianFormasi({
                   </span>
                   <span className="flex flex-wrap gap-1.5 text-xs font-semibold">
                     <span className="rounded-md bg-soft px-2 py-0.5 text-accent">{judulJenis(b.jenis)}</span>
+                    {cakupan(b.pendidikan) && (
+                      <span className={`rounded-md px-2 py-0.5 ${cakupan(b.pendidikan)!.kelompok === "khusus" ? "bg-brand-tua text-white" : "border border-line"}`}>
+                        {cakupan(b.pendidikan)!.teks}
+                      </span>
+                    )}
                     <span className="rounded-md border border-line px-2 py-0.5">{b.jumlah} kebutuhan</span>
                     <span className="rounded-md border border-line px-2 py-0.5">{rupiah(b.gajiMin)} - {rupiah(b.gajiMax)}</span>
                     {b.rasio !== undefined && <span className="rounded-md border border-line px-2 py-0.5">{teksRasio(b.rasio)}</span>}
@@ -371,6 +399,11 @@ export function BagianFormasi({
           </table>
         </div>
       )}
+
+      <p className="text-xs text-ink-2">
+        Makin sedikit prodi yang diterima, makin sempit kelompok pesaingnya. Ini petunjuk saja: jumlah pelamar sebenarnya juga dipengaruhi
+        popularitas prodi, penempatan, dan gaji.
+      </p>
 
       <p className="text-xs text-ink-2">
         Rasio keketatan dihitung dari jumlah pelamar yang Anda isikan sendiri (mis. dari pengumuman instansi atau BKN) dibagi kursi. Ini gambaran

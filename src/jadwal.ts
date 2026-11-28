@@ -33,3 +33,18 @@ export function keteranganTahap(t: Tahap, hari: string): string {
   const sisa = jarakHari(hari, t.akhir);
   return sisa === 0 ? "hari terakhir" : `sisa ${sisa} hari`;
 }
+
+export type TahapSumber = { nama: string | null; urutan: number; tanggal_mulai: string; tanggal_akhir: string };
+
+/** Menggabungkan tahapan dari SSCASN dengan nama yang sudah ada, dicocokkan lewat tanggal. */
+export function gabungTahapan(sumber: TahapSumber[], ada: Tahap[]): Tahap[] {
+  const namaAda = new Map(ada.map((t) => [`${t.mulai}|${t.akhir}`, t.nama]));
+  return [...sumber]
+    .sort((a, b) => a.urutan - b.urutan)
+    .flatMap((t) => {
+      const mulai = t.tanggal_mulai?.slice(0, 10);
+      const akhir = t.tanggal_akhir?.slice(0, 10);
+      const nama = namaAda.get(`${mulai}|${akhir}`) ?? t.nama?.replace(/\s+/g, " ").trim();
+      return nama && mulai && akhir ? [{ nama, mulai, akhir }] : [];
+    });
+}

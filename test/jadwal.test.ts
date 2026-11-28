@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { keteranganTahap, rentang, statusTahap } from "../src/jadwal.ts";
+import { gabungTahapan, keteranganTahap, rentang, statusTahap } from "../src/jadwal.ts";
 
 const t = { nama: "x", mulai: "2026-11-27", akhir: "2026-12-21" };
 
@@ -22,4 +22,23 @@ test("keterangan sisa waktu", () => {
   assert.equal(keteranganTahap(t, "2026-11-28"), "sisa 23 hari");
   assert.equal(keteranganTahap(t, "2026-12-21"), "hari terakhir");
   assert.equal(keteranganTahap(t, "2026-12-24"), "berakhir 3 hari lalu");
+});
+
+test("tahapan SSCASN digabung dengan nama yang sudah ada", () => {
+  const s = (urutan: number, nama: string | null, mulai: string, akhir: string) => ({
+    urutan,
+    nama,
+    tanggal_mulai: `${mulai} 00:00:00`,
+    tanggal_akhir: `${akhir} 23:59:00`,
+  });
+  const ada = [{ nama: "Seleksi Administrasi", mulai: "2026-11-27", akhir: "2027-01-04" }];
+  const hasil = gabungTahapan(
+    [
+      s(3, "Hasil  Akhir", "2027-04-15", "2027-04-20"),
+      s(1, null, "2026-11-26", "2026-11-29"), // tanpa nama dan tak dikenal: dilewati
+      s(2, null, "2026-11-27", "2027-01-04"), // tanpa nama tetapi tanggalnya dikenal
+    ],
+    ada,
+  );
+  assert.deepEqual(hasil.map((t) => t.nama), ["Seleksi Administrasi", "Hasil Akhir"]);
 });

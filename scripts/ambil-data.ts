@@ -2,6 +2,7 @@
 // memvalidasi, lalu menulis public/data/formasi.json dan riwayat.json.
 // Jalankan: node scripts/ambil-data.ts
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { gabungTahapan, type Tahap } from "../src/jadwal.ts";
 
 const SUMBER = "https://api-rekrutmen.bkn.go.id/portal/api/spf";
 const EVENT = "Seleksi CASN Nasional 2026";
@@ -83,7 +84,9 @@ const formasi = nasional
     usiaMin: r.usia_min,
     usiaMax: r.usia_max,
     uraian: bersih(r.jobdesc),
-    dokumen: (r.persyaratan ?? []).map((p) => bersih(p.nama)),
+    pendidikan: daftarProdi(r.nama_pendidikan).filter(Boolean).sort(),
+    // diurutkan: server kadang menukar urutan, dan itu bukan perubahan syarat
+    dokumen: (r.persyaratan ?? []).map((p) => bersih(p.nama)).sort(),
   }))
   .sort((a, b) => a.kunci.localeCompare(b.kunci, "id"));
 
@@ -109,7 +112,9 @@ if (lama) {
     else {
       if (s.jumlah !== f.jumlah) perubahan.push(`Kursi ${s.jumlah} menjadi ${f.jumlah}: ${f.kunci}`);
       if (s.gajiMin !== f.gajiMin || s.gajiMax !== f.gajiMax) perubahan.push(`Penghasilan berubah: ${f.kunci}`);
-      if (JSON.stringify(s.dokumen) !== JSON.stringify(f.dokumen)) perubahan.push(`Dokumen syarat berubah: ${f.kunci}`);
+      if (JSON.stringify([...s.dokumen].sort()) !== JSON.stringify(f.dokumen)) perubahan.push(`Dokumen syarat berubah: ${f.kunci}`);
+      // data lama belum menyimpan pendidikan, jadi hanya dibandingkan bila sudah ada
+      if (s.pendidikan && JSON.stringify(s.pendidikan) !== JSON.stringify(f.pendidikan)) perubahan.push(`Pendidikan yang diterima berubah: ${f.kunci}`);
       sebelum.delete(f.kunci);
     }
   }
@@ -138,24 +143,26 @@ console.log(
   `OK: ${semua.length} baris diambil, ${formasi.length} cocok (${kursi} kursi), ${instansi.size} instansi, ${perubahan.length} perubahan.`,
 );
 
-// Timeline: jadwal Nasional saat ini ditulis langsung di halaman SSCASN, jadi timeline.json diisi manual.
-// Bila sumber data tahapan mulai memuat event ini, timeline.json diganti otomatis. Gagal di sini tidak
-// menggagalkan update formasi.
+// Timeline dari data tahapan SSCASN. Sebagian tahap tidak diberi nama di sana, sedangkan halaman
+// SSCASN menampilkan nama sendiri. Karena itu nama yang sudah ada dipertahankan bila tanggalnya sama,
+// dan tahap tanpa nama yang tidak dikenal dilewati. Gagal di sini tidak menggagalkan update formasi.
 try {
   const res = await fetch("https://api-rekrutmen.bkn.go.id/portal/api/tahapan", { signal: AbortSignal.timeout(60_000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const isi = (await res.json()) as {
     data?: { event_nama: string; rekrutmen_tahapan: { nama: string | null; urutan: number; tanggal_mulai: string; tanggal_akhir: string }[] }[];
   };
-  const tahapan = (isi.data?.find((e) => e.event_nama.trim() === EVENT)?.rekrutmen_tahapan ?? [])
-    .filter((t) => t.nama && t.tanggal_mulai && t.tanggal_akhir)
-    .sort((a, b) => a.urutan - b.urutan)
-    .map((t) => ({ nama: t.nama!, mulai: t.tanggal_mulai.slice(0, 10), akhir: t.tanggal_akhir.slice(0, 10) }));
-  if (tahapan.length >= 5) {
+  const lamaTimeline = await bacaJson<{ tahapan: Tahap[] }>("timeline.json", { tahapan: [] });
+  const tahapan = gabungTahapan(
+    isi.data?.find((e) => e.event_nama.trim() === EVENT)?.rekrutmen_tahapan ?? [],
+    lamaTimeline.tahapan,
+  );
+  // jangan menimpa dengan daftar yang jauh lebih pendek dari yang sudah ada
+  if (tahapan.length >= Math.max(5, lamaTimeline.tahapan.length - 2)) {
     await tulis("timeline.json", { event: EVENT, sumber: "data tahapan SSCASN", diambil: sekarang.slice(0, 10), tahapan });
     console.log(`Timeline diperbarui: ${tahapan.length} tahap.`);
   } else {
-    console.log("Timeline: event Nasional belum ada di data tahapan, memakai isian yang ada.");
+    console.log(`Timeline: data tahapan hanya ${tahapan.length} tahap bernama, memakai isian yang ada.`);
   }
 } catch (e) {
   console.warn(`Timeline tidak diperbarui: ${(e as Error).message}`);

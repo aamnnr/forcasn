@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { nilai, PROFIL_KOSONG, rasio, teksRasio, type Formasi, type Syarat } from "../src/cocok.ts";
+import { cakupan, nilai, PROFIL_KOSONG, rapikanProdi, rasio, teksRasio, type Formasi, type Syarat } from "../src/cocok.ts";
 
 const baca = (n: string) => JSON.parse(readFileSync(new URL(`../public/data/${n}`, import.meta.url), "utf8"));
 const syarat: Record<string, Syarat> = baca("syarat.json").instansi;
@@ -68,4 +68,13 @@ test("rasio keketatan hanya dari angka pelamar yang valid", () => {
   for (const buruk of [undefined, "", "0", "-5", "2,5", "abc"]) assert.equal(rasio(buruk, 10), undefined, String(buruk));
   assert.equal(teksRasio(25), "1 : 25");
   assert.equal(teksRasio(2.54), "1 : 2,5");
+});
+
+test("cakupan pendidikan", () => {
+  assert.equal(cakupan(undefined), undefined);
+  assert.equal(cakupan([]), undefined);
+  assert.deepEqual(cakupan(["a"]), { jumlah: 1, kelompok: "khusus", teks: "Khusus Teknik Komputer" });
+  assert.equal(cakupan(["a", "b"])?.kelompok, "sedikit");
+  assert.equal(cakupan(Array(6).fill("a"))?.kelompok, "banyak");
+  assert.equal(rapikanProdi("D-IV TEKNIK KOMPUTER DAN INFORMATIKA"), "D-IV Teknik Komputer dan Informatika");
 });

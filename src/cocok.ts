@@ -13,6 +13,7 @@ export type Formasi = {
   usiaMax: number | null;
   uraian: string;
   dokumen: string[];
+  pendidikan?: string[];
 };
 
 export type Syarat = {
@@ -138,3 +139,30 @@ export function rasio(pelamar: string | undefined, kursi: number): number | unde
 }
 
 export const teksRasio = (r: number) => `1 : ${r.toLocaleString("id-ID", { maximumFractionDigits: r < 10 ? 1 : 0 })}`;
+
+export type Cakupan = "khusus" | "sedikit" | "banyak";
+
+export const CAKUPAN: Record<Cakupan, string> = {
+  khusus: "Hanya Teknik Komputer",
+  sedikit: "2–5 prodi",
+  banyak: "Lebih dari 5 prodi",
+};
+
+/**
+ * Seberapa luas pendidikan yang diterima formasi. Makin banyak prodi, kandidatnya cenderung
+ * lebih banyak, tetapi ini bukan jumlah pelamar.
+ */
+export function cakupan(pendidikan: string[] | undefined): { jumlah: number; kelompok: Cakupan; teks: string } | undefined {
+  const jumlah = pendidikan?.length ?? 0;
+  if (jumlah === 0) return undefined;
+  const kelompok: Cakupan = jumlah === 1 ? "khusus" : jumlah <= 5 ? "sedikit" : "banyak";
+  return { jumlah, kelompok, teks: jumlah === 1 ? "Khusus Teknik Komputer" : `${jumlah} prodi diterima` };
+}
+
+/** "D-IV TEKNIK KOMPUTER" menjadi "D-IV Teknik Komputer": jenjang tetap kapital. */
+export const rapikanProdi = (s: string) =>
+  s
+    .split(" ")
+    .map((kata, i) => (i === 0 ? kata : kata.charAt(0) + kata.slice(1).toLowerCase()))
+    .join(" ")
+    .replace(/ Dan /g, " dan ");
