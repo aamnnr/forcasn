@@ -212,14 +212,22 @@ function Dashboard({ data, muatUlang }: { data: Data; muatUlang: () => Promise<b
   const cocokInstansi = [...new Set(semua.map((b) => b.instansi))];
   const jenisAda = [...new Set(semua.map((b) => b.jenis))];
   const terpilih = semua.find((b) => b.kunci === pilih);
-  const profilTerisi = semua.some((b) => b.hasil.status === "memenuhi" || b.hasil.status === "cek");
+  // Pelamar hanya boleh memilih satu formasi, jadi yang dihitung adalah posisi (instansi + jabatan), bukan kursi.
+  const bisa = semua.filter((b) => b.hasil.status === "memenuhi" || b.hasil.status === "cek");
+  const posisi = new Set(bisa.map((b) => `${b.instansi}|${b.jabatan}`)).size;
+  const penempatan = new Set(bisa.map((b) => `${b.instansi}|${b.jabatan}|${b.penempatan}`)).size;
+  const bisaDihitung = bisa.length > 0 || !semua.some((b) => b.hasil.status === "belum");
 
   const angkaUtama = [
     { label: "Kursi sesuai filter", nilai: total(baris).toLocaleString("id-ID"), ket: `dari ${total(semua).toLocaleString("id-ID")} kursi` },
     {
-      label: "Bisa Anda lamar",
-      nilai: profilTerisi ? total(semua.filter((b) => b.hasil.status === "memenuhi" || b.hasil.status === "cek")).toLocaleString("id-ID") : "-",
-      ket: profilTerisi ? "memenuhi atau perlu cek syarat" : "isi profil untuk menghitung",
+      label: "Posisi yang bisa Anda lamar",
+      nilai: bisaDihitung ? String(posisi) : "-",
+      ket: !bisaDihitung
+        ? "isi profil untuk menghitung"
+        : posisi === 0
+          ? "belum ada yang memenuhi"
+          : `${penempatan} pilihan penempatan · pilih satu`,
     },
     { label: "Instansi cocok", nilai: String(cocokInstansi.length), ket: `dari ${data.formasi.instansi.length} instansi` },
     {
