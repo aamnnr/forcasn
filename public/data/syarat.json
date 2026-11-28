@@ -1,10 +1,16 @@
 {
   "dibacaPada": "2026-11-28",
-  "pendaftaran": { "mulai": "2026-11-27", "tutup": "2026-12-21" },
+  "pendaftaran": {
+    "mulai": "2026-11-27",
+    "tutup": "2026-12-21"
+  },
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "singkatan": "BPK",
-      "ipkMin": { "umum": 3.0, "khusus": 3.0 },
+      "ipkMin": {
+        "umum": 3.0,
+        "khusus": 3.0
+      },
       "akreditasiMin": 1,
       "cekManual": [],
       "ringkasan": {
@@ -14,15 +20,55 @@
         "Fisik": "Sehat jasmani dan rohani",
         "Penempatan": "Seluruh Indonesia, per regional",
         "Ikatan dan sanksi": "Ijazah asli disimpan 5 tahun. Denda bila mundur setelah pemberkasan. Mundur setelah NIP juga dilarang daftar ASN periode berikutnya.",
-        "Dokumen khusus": "Surat pernyataan bermeterai, termasuk tidak mengajukan mutasi"
+        "Dokumen khusus": "Surat pernyataan bermeterai, termasuk tidak mengajukan mutasi",
+        "SKB": "CAT + non-CAT: psikologi lanjutan, psikiatri, wawancara"
       },
       "tautan": [
-        { "judul": "Pengumuman dan lampiran (PDF)", "url": "https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2026/11/1-S.Peng-Pengumuman-Tentang-Pengadaan-Calon-Pegawai-Negeri-Sipil-Pada-Pelaksana-Badan-Pemeriksa-Keuangan-TA-2026.pdf" }
+        {
+          "judul": "Pengumuman dan lampiran (PDF)",
+          "url": "https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2026/11/1-S.Peng-Pengumuman-Tentang-Pengadaan-Calon-Pegawai-Negeri-Sipil-Pada-Pelaksana-Badan-Pemeriksa-Keuangan-TA-2026.pdf"
+        }
+      ],
+      "skb": {
+        "jenis": "campuran",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "SKB CAT (kemampuan umum dan khusus)",
+            "bobot": 50
+          },
+          {
+            "nama": "Tes psikologi lanjutan",
+            "bobot": 25,
+            "gugur": true,
+            "ket": "nilai minimal 51"
+          },
+          {
+            "nama": "Tes psikiatri",
+            "bobot": 15,
+            "gugur": true,
+            "ket": "nilai minimal 51"
+          },
+          {
+            "nama": "Wawancara pengguna",
+            "bobot": 10
+          }
+        ]
+      },
+      "pantau": [
+        {
+          "judul": "Pengumuman dan lampiran (PDF)",
+          "url": "https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2026/11/1-S.Peng-Pengumuman-Tentang-Pengadaan-Calon-Pegawai-Negeri-Sipil-Pada-Pelaksana-Badan-Pemeriksa-Keuangan-TA-2026.pdf",
+          "sidik": "c75bffcc7aaf201a45bbfb7c0090db9afdd5341d7cb3277c0e30247b9790eb4f"
+        }
       ]
     },
     "Badan Pengawasan Keuangan dan Pembangunan": {
       "singkatan": "BPKP",
-      "ipkMin": { "umum": 3.0, "khusus": 3.0 },
+      "ipkMin": {
+        "umum": 3.0,
+        "khusus": 3.0
+      },
       "akreditasiMin": 1,
       "cekManual": [],
       "ringkasan": {
@@ -32,22 +78,55 @@
         "Fisik": "Tanpa syarat BMI, tinggi, atau batas minus mata",
         "Penempatan": "Seluruh Indonesia atau negara lain, unit ditentukan setelah diterima",
         "Ikatan dan sanksi": "Belum dicek (lampiran PDF belum dibaca)",
-        "Dokumen khusus": "Ikuti Lampiran III (belum dibaca)"
+        "Dokumen khusus": "Ikuti Lampiran III (belum dibaca)",
+        "SKB": "Belum diketahui"
       },
       "tautan": [
-        { "judul": "Halaman rekrutmen CPNS 2026", "url": "https://rekrutmen.bpkp.go.id/rekrutmen/cpns-2026" },
-        { "judul": "Pengumuman (PDF)", "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/42831bd0a1570ec06f14c3985ee3d08314e11fdcf84323737e6a097634f9cd4b.pdf" },
-        { "judul": "Lampiran I Rincian Jabatan", "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/f2565f03cc8e104f3ba99827bff10cea40adcc1c18b3dacfca94969367ee40e6.pdf" },
-        { "judul": "Lampiran II Alokasi Unit Kerja", "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/431c027dc0a02cd9bb05d6cc39f3166da785d33998f312d3dd07cc224fe1d954.pdf" },
-        { "judul": "Lampiran III Surat Pernyataan", "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/d31309e02d98ca1fba6cc3ad28e8425cc9b8979c6c6fb9672bb62ebf9a2c031e.pdf" }
+        {
+          "judul": "Halaman rekrutmen CPNS 2026",
+          "url": "https://rekrutmen.bpkp.go.id/rekrutmen/cpns-2026"
+        },
+        {
+          "judul": "Pengumuman (PDF)",
+          "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/42831bd0a1570ec06f14c3985ee3d08314e11fdcf84323737e6a097634f9cd4b.pdf"
+        },
+        {
+          "judul": "Lampiran I Rincian Jabatan",
+          "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/f2565f03cc8e104f3ba99827bff10cea40adcc1c18b3dacfca94969367ee40e6.pdf"
+        },
+        {
+          "judul": "Lampiran II Alokasi Unit Kerja",
+          "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/431c027dc0a02cd9bb05d6cc39f3166da785d33998f312d3dd07cc224fe1d954.pdf"
+        },
+        {
+          "judul": "Lampiran III Surat Pernyataan",
+          "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/d31309e02d98ca1fba6cc3ad28e8425cc9b8979c6c6fb9672bb62ebf9a2c031e.pdf"
+        }
+      ],
+      "skb": {
+        "jenis": null,
+        "komponen": [],
+        "catatan": "Rincian SKB belum dibaca. Cek pengumuman resmi BPKP."
+      },
+      "pantau": [
+        {
+          "judul": "Pengumuman (PDF)",
+          "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/42831bd0a1570ec06f14c3985ee3d08314e11fdcf84323737e6a097634f9cd4b.pdf"
+        }
       ]
     },
     "Kejaksaan Republik Indonesia": {
       "singkatan": "Kejaksaan RI",
-      "ipkMin": { "umum": 3.0, "khusus": 2.75 },
+      "ipkMin": {
+        "umum": 3.0,
+        "khusus": 2.75
+      },
       "akreditasiMin": 2,
       "toeflPbtMin": 450,
-      "tinggiMin": { "L": 160, "P": 155 },
+      "tinggiMin": {
+        "L": 160,
+        "P": 155
+      },
       "cekManual": [
         "Sertifikat bahasa Inggris harus masih berlaku dan dari lembaga resmi",
         "BMI 18,5 sampai 28, tidak buta warna, tidak bertato (pria juga tidak bertindik)"
@@ -59,15 +138,53 @@
         "Fisik": "Tinggi 160 cm pria / 155 cm wanita, BMI 18,5-28, tidak buta warna, tidak bertato, pria tidak bertindik",
         "Penempatan": "Kejaksaan Agung, Kejati, atau Kejari",
         "Ikatan dan sanksi": "Tidak pindah 5 tahun. Mundur setelah lulus/NIP dilarang daftar ASN 2 tahun anggaran.",
-        "Dokumen khusus": "Sertifikat bahasa Inggris dan surat dokter (tinggi, berat, BMI)"
+        "Dokumen khusus": "Sertifikat bahasa Inggris dan surat dokter (tinggi, berat, BMI)",
+        "SKB": "CAT + non-CAT: praktik kerja, wawancara, tes kesehatan"
       },
       "tautan": [
-        { "judul": "Pengumuman PENG-1/C/Cp.2/11/2026 (PDF)", "url": "https://rekrutmen.kejaksaan.go.id/media/pengumuman/2026/PENG-1_2026_Pengadaan_CPNS_2026_signed.pdf" }
+        {
+          "judul": "Pengumuman PENG-1/C/Cp.2/11/2026 (PDF)",
+          "url": "https://rekrutmen.kejaksaan.go.id/media/pengumuman/2026/PENG-1_2026_Pengadaan_CPNS_2026_signed.pdf"
+        }
+      ],
+      "skb": {
+        "jenis": "campuran",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "SKB CAT",
+            "bobot": 50
+          },
+          {
+            "nama": "Tes praktik kerja",
+            "bobot": 40,
+            "ket": "Sandiman: simulasi penanganan insiden keamanan informasi"
+          },
+          {
+            "nama": "Wawancara",
+            "bobot": 10
+          },
+          {
+            "nama": "Tes kesehatan (jasmani, jiwa, psikotes)",
+            "bobot": null,
+            "gugur": true
+          }
+        ]
+      },
+      "pantau": [
+        {
+          "judul": "Pengumuman PENG-1/C/Cp.2/11/2026 (PDF)",
+          "url": "https://rekrutmen.kejaksaan.go.id/media/pengumuman/2026/PENG-1_2026_Pengadaan_CPNS_2026_signed.pdf",
+          "sidik": "13b2e428fcf266e4a1c32aee436f92fd35603c784b2d5e3508d7889ef6cc73c3"
+        }
       ]
     },
     "Kementerian Hukum": {
       "singkatan": "Kemenkum",
-      "ipkMin": { "umum": 2.75, "khusus": 2.75 },
+      "ipkMin": {
+        "umum": 2.75,
+        "khusus": 2.75
+      },
       "akreditasiMin": 1,
       "cekManual": [],
       "ringkasan": {
@@ -77,11 +194,37 @@
         "Fisik": "Sehat jasmani dan rohani",
         "Penempatan": "Unit kerja Kemenkum di seluruh Indonesia",
         "Ikatan dan sanksi": "Mundur setelah lulus/NIP dilarang daftar CPNS 2 tahun anggaran",
-        "Dokumen khusus": "Surat lamaran dan pernyataan dari SSCASN, bermeterai"
+        "Dokumen khusus": "Surat lamaran dan pernyataan dari SSCASN, bermeterai",
+        "SKB": "Full CAT"
       },
       "tautan": [
-        { "judul": "Halaman pengumuman resmi", "url": "https://casn.kemenkum.go.id/pengumuman/pengumuman-seleksi-pengadaan-cpns-kementerian-hukum-t-a-2026" },
-        { "judul": "Pengumuman SEK.2-KP.02.01-326 (PDF)", "url": "https://casn.kemenkum.go.id/download/1" }
+        {
+          "judul": "Halaman pengumuman resmi",
+          "url": "https://casn.kemenkum.go.id/pengumuman/pengumuman-seleksi-pengadaan-cpns-kementerian-hukum-t-a-2026"
+        },
+        {
+          "judul": "Pengumuman SEK.2-KP.02.01-326 (PDF)",
+          "url": "https://casn.kemenkum.go.id/download/1"
+        }
+      ],
+      "skb": {
+        "jenis": "cat",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "SKB CAT BKN",
+            "bobot": 100,
+            "ket": "90 menit, 100 soal"
+          }
+        ],
+        "catatan": "Tidak menggugurkan, tetapi bila tidak hadir tidak ikut pemeringkatan."
+      },
+      "pantau": [
+        {
+          "judul": "Pengumuman SEK.2-KP.02.01-326 (PDF)",
+          "url": "https://casn.kemenkum.go.id/download/1",
+          "sidik": "bf9dfc9ecd285e2fbc8d0fa45c90df6fdabdec8458d6cfa0b48443875d66c317"
+        }
       ]
     }
   }

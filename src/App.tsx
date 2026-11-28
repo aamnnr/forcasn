@@ -3,6 +3,7 @@ import { TombolTema } from "./bagian.tsx";
 import { nilai, PROFIL_KOSONG, rasio, type Formasi, type Profil, type Syarat } from "./cocok.ts";
 import { BagianFormasi, type Baris } from "./formasi.tsx";
 import { rentang, statusTahap, type Timeline } from "./jadwal.ts";
+import { TEKS_PANTAU, type Pemantauan } from "./pantau.ts";
 import { BagianTimeline } from "./timeline.tsx";
 
 type Data = {
@@ -10,6 +11,7 @@ type Data = {
   syarat: { dibacaPada: string; pendaftaran: { mulai: string; tutup: string }; instansi: Record<string, Syarat> };
   riwayat: { waktu: string; perubahan: string[] }[];
   timeline: Timeline;
+  pantau: Pemantauan | null;
 };
 
 const KUNCI_PROFIL = "profil-cpns";
@@ -65,8 +67,17 @@ async function muatData(): Promise<Data> {
     if (!res.ok) throw new Error(`${nama}.json: HTTP ${res.status}`);
     return res.json();
   };
-  const [formasi, syarat, riwayat, timeline] = await Promise.all([ambil("formasi"), ambil("syarat"), ambil("riwayat"), ambil("timeline")]);
-  return { formasi, syarat, riwayat, timeline };
+  const [formasi, syarat, riwayat, timeline, pantau] = await Promise.all([
+    ambil("formasi"),
+    ambil("syarat"),
+    ambil("riwayat"),
+    ambil("timeline"),
+    ambil("pengumuman").catch(() => null), // pemantauan bersifat tambahan, halaman tetap jalan tanpanya
+  ]);
+  for (const [nama, s] of Object.entries((syarat as Data["syarat"]).instansi)) {
+    s.statusBerkas = (pantau as Pemantauan | null)?.instansi[nama]?.status;
+  }
+  return { formasi, syarat, riwayat, timeline, pantau };
 }
 
 export default function App() {
@@ -317,6 +328,29 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
               </table>
             </div>
             <p className="mt-2 text-center text-xs text-ink-2">Ringkasan dibaca {tanggal(data.syarat.dibacaPada)} dan diperbarui manual.</p>
+
+            {data.pantau && (
+              <div className="kartu mt-4">
+                <h3 className="font-semibold">Pemantauan file pengumuman</h3>
+                <p className="mb-2 text-xs text-ink-2">
+                  Dicek {waktuLengkap(data.pantau.dicekPada)}. Hanya file yang tercantum yang dibandingkan; revisi yang terbit sebagai file baru tidak
+                  terdeteksi.
+                </p>
+                <ul className="grid gap-1.5 text-sm">
+                  {Object.entries(data.pantau.instansi).map(([nama, p]) => (
+                    <li key={nama} className="flex flex-wrap items-baseline justify-between gap-x-3 border-b border-line pb-1.5 last:border-0">
+                      <a className="font-medium text-accent hover:underline" href={p.berkas[0]?.url} target="_blank" rel="noreferrer">
+                        {syarat[nama]?.singkatan ?? nama}
+                      </a>
+                      <span className={p.status === "sama" ? "text-good" : "font-medium text-warn"}>
+                        {p.status === "sama" ? "✓ " : "! "}
+                        {TEKS_PANTAU[p.status]}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="kartu mt-4">
               <h3 className="mb-2 font-semibold">Perubahan data</h3>

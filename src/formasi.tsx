@@ -9,11 +9,11 @@ import {
 } from "@tanstack/react-table";
 import { useEffect, useMemo, useState } from "react";
 import { FormProfil, InputPelamar, IsiDetail, judulJenis, Kolom, LABEL, LabelStatus, PanelDetail, rupiah } from "./bagian.tsx";
-import { cakupan, CAKUPAN, teksRasio, type Cakupan, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
+import { cakupan, CAKUPAN, jenisSkb, SKB, teksRasio, type Cakupan, type JenisSkb, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
 
 export type Baris = Formasi & { hasil: Hasil; pelamar: string; rasio: number | undefined };
 
-const FILTER_KOSONG = { cari: "", instansi: "", jenis: "", status: "", gaji: "", prodi: "" };
+const FILTER_KOSONG = { cari: "", instansi: "", jenis: "", status: "", gaji: "", prodi: "", skb: "" };
 const DI_HP = ["jabatan", "jumlah", "status"];
 const tampil = (id: string) => (DI_HP.includes(id) ? "" : "hidden md:table-cell");
 
@@ -73,7 +73,8 @@ export function BagianFormasi({
         (!filter.jenis || b.jenis === filter.jenis) &&
         (!filter.status || b.hasil.status === filter.status) &&
         (!filter.gaji || (b.gajiMax ?? 0) >= Number(filter.gaji)) &&
-        (!filter.prodi || cakupan(b.pendidikan)?.kelompok === filter.prodi),
+        (!filter.prodi || cakupan(b.pendidikan)?.kelompok === filter.prodi) &&
+        (!filter.skb || jenisSkb(syarat[b.instansi]) === filter.skb),
     );
   }, [semua, filter]);
 
@@ -111,6 +112,12 @@ export function BagianFormasi({
       { accessorKey: "penempatan", header: "Penempatan" },
       { id: "gajiMin", header: "Gaji min", accessorFn: (b) => b.gajiMin ?? 0, cell: ({ row }) => rupiah(row.original.gajiMin), sortDescFirst: true },
       { id: "gajiMax", header: "Gaji max", accessorFn: (b) => b.gajiMax ?? 0, cell: ({ row }) => rupiah(row.original.gajiMax), sortDescFirst: true },
+      {
+        id: "skb",
+        header: "SKB",
+        accessorFn: (b) => SKB[jenisSkb(syarat[b.instansi])],
+        cell: ({ row }) => <span className="whitespace-nowrap">{jenisSkb(syarat[row.original.instansi]) === "belum" ? "Belum diketahui" : SKB[jenisSkb(syarat[row.original.instansi])]}</span>,
+      },
       {
         id: "rasio",
         header: "Pelamar / rasio",
@@ -217,8 +224,8 @@ export function BagianFormasi({
         ))}
       </div>
 
-      <div className="kartu grid grid-cols-2 items-end gap-3 md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr_1.2fr_auto]">
-        <div className="col-span-2 md:col-span-1">
+      <div className="kartu grid grid-cols-2 items-end gap-3 md:grid-cols-3 lg:grid-cols-4">
+        <div className="col-span-2 md:col-span-1 lg:col-span-2">
           <Kolom label="Nama jabatan atau lokasi">
             <input className="isian" type="search" placeholder="Cari…" value={filter.cari} onChange={aturFilter("cari")} />
           </Kolom>
@@ -253,6 +260,16 @@ export function BagianFormasi({
             {(Object.keys(CAKUPAN) as Cakupan[]).map((k) => (
               <option key={k} value={k}>
                 {CAKUPAN[k]} ({semua.filter((b) => cakupan(b.pendidikan)?.kelompok === k).length})
+              </option>
+            ))}
+          </select>
+        </Kolom>
+        <Kolom label="Jenis SKB">
+          <select className="isian" value={filter.skb} onChange={aturFilter("skb")}>
+            <option value="">Semua</option>
+            {(Object.keys(SKB) as JenisSkb[]).map((k) => (
+              <option key={k} value={k}>
+                {SKB[k]} ({semua.filter((b) => jenisSkb(syarat[b.instansi]) === k).length})
               </option>
             ))}
           </select>
@@ -332,6 +349,9 @@ export function BagianFormasi({
                         {cakupan(b.pendidikan)!.teks}
                       </span>
                     )}
+                    <span className={`rounded-md border px-2 py-0.5 ${jenisSkb(syarat[b.instansi]) === "campuran" ? "border-warn text-warn" : "border-line"}`}>
+                      {SKB[jenisSkb(syarat[b.instansi])]}
+                    </span>
                     <span className="rounded-md border border-line px-2 py-0.5">{b.jumlah} kebutuhan</span>
                     <span className="rounded-md border border-line px-2 py-0.5">{rupiah(b.gajiMin)} - {rupiah(b.gajiMax)}</span>
                     {b.rasio !== undefined && <span className="rounded-md border border-line px-2 py-0.5">{teksRasio(b.rasio)}</span>}

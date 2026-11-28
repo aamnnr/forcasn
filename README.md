@@ -31,8 +31,9 @@ Sekali saja di GitHub: **Settings → Pages → Source: GitHub Actions** (repo p
 |---|---|---|
 | `public/data/formasi.json` | Sumber data halaman daftar formasi SSCASN | Otomatis |
 | `public/data/riwayat.json` | Selisih antar-pengambilan | Otomatis |
-| `public/data/syarat.json` | Ringkasan pengumuman instansi | **Manual** |
+| `public/data/syarat.json` | Ringkasan pengumuman instansi, termasuk jenis SKB | **Manual** |
+| `public/data/pengumuman.json` | Apakah file pengumuman berubah sejak diringkas | Otomatis |
 | `public/data/timeline.json` | Jadwal di halaman utama SSCASN | Manual, otomatis bila data tahapan SSCASN memuatnya |
 
-Bila ada instansi baru atau pengumuman direvisi, perbarui `syarat.json`.
+Bila ada instansi baru atau pengumuman direvisi, perbarui `syarat.json`, termasuk `pantau[].sidik` (SHA-256 file yang dibaca).
 Profil pengunjung hanya disimpan di `localStorage` browser masing-masing.

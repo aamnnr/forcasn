@@ -25,6 +25,8 @@ jobs:
           package-manager-cache: false
       - name: Ambil dan validasi data
         run: node scripts/ambil-data.ts
+      - name: Pantau file pengumuman
+        run: node scripts/cek-pengumuman.ts
       - name: Simpan bila berubah
         run: |
           git config user.name "github-actions[bot]"

@@ -1,6 +1,7 @@
 // Komponen pendukung: label status, formulir profil, panel detail.
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { cakupan, PROFIL_KOSONG, rapikanProdi, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
+import { TEKS_PANTAU } from "./pantau.ts";
+import { cakupan, jenisSkb, PROFIL_KOSONG, rapikanProdi, SKB, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
 
 export const rupiah = (n: number | null) =>
   n === null ? "-" : `${(n / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt`;
@@ -198,6 +199,30 @@ export function IsiDetail({ formasi, hasil, syarat, children, aksi }: PropDetail
               </li>
             ))}
           </ul>
+        </section>
+      )}
+      {syarat?.statusBerkas === "berubah" && (
+        <p className="rounded-lg border border-warn px-3 py-2 text-sm font-medium text-warn">! {TEKS_PANTAU.berubah}.</p>
+      )}
+      {syarat?.skb && (
+        <section className="text-sm">
+          <h3 className="mb-1 text-base font-medium">
+            Seleksi Kompetensi Bidang <span className="text-sm font-normal text-ink-2">({SKB[jenisSkb(syarat)]})</span>
+          </h3>
+          {syarat.skb.bobotAkhir && <p className="text-ink-2">Bobot SKB {syarat.skb.bobotAkhir}% dari nilai akhir.</p>}
+          <ul className="mt-1 grid gap-1">
+            {syarat.skb.komponen.map((k) => (
+              <li key={k.nama} className="flex items-baseline justify-between gap-3 border-b border-line pb-1 last:border-0">
+                <span>
+                  {k.nama}
+                  {k.gugur && <span className="ml-2 rounded border border-bad px-1.5 text-xs font-semibold text-bad">menggugurkan</span>}
+                  {k.ket && <span className="block text-xs text-ink-2">{k.ket}</span>}
+                </span>
+                {k.bobot !== null && <span className="font-semibold tabular-nums">{k.bobot}%</span>}
+              </li>
+            ))}
+          </ul>
+          {syarat.skb.catatan && <p className="mt-1 text-ink-2">{syarat.skb.catatan}</p>}
         </section>
       )}
       {children}

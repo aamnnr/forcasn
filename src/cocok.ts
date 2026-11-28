@@ -1,4 +1,5 @@
 // Penilaian kecocokan profil terhadap satu formasi. Murni, tanpa akses DOM.
+import type { StatusBerkas } from "./pantau.ts";
 
 export type Formasi = {
   kunci: string;
@@ -24,6 +25,9 @@ export type Syarat = {
   tinggiMin?: { L: number; P: number };
   cekManual: string[];
   ringkasan: Record<string, string>;
+  skb?: Skb;
+  /** diisi dari pengumuman.json saat halaman dimuat */
+  statusBerkas?: StatusBerkas;
   tautan: { judul: string; url: string }[];
 };
 
@@ -166,3 +170,15 @@ export const rapikanProdi = (s: string) =>
     .map((kata, i) => (i === 0 ? kata : kata.charAt(0) + kata.slice(1).toLowerCase()))
     .join(" ")
     .replace(/ Dan /g, " dan ");
+
+export type Skb = {
+  jenis: "cat" | "campuran" | null;
+  bobotAkhir?: number;
+  komponen: { nama: string; bobot: number | null; gugur?: boolean; ket?: string }[];
+  catatan?: string;
+};
+export type JenisSkb = "cat" | "campuran" | "belum";
+
+export const SKB: Record<JenisSkb, string> = { cat: "Full CAT", campuran: "CAT + non-CAT", belum: "SKB belum diketahui" };
+
+export const jenisSkb = (s: Syarat | undefined): JenisSkb => s?.skb?.jenis ?? "belum";

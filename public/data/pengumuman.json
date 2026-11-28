@@ -1,0 +1,46 @@
+{
+  "dicekPada": "2026-11-28T06:33:35.688Z",
+  "instansi": {
+    "Badan Pemeriksa Keuangan": {
+      "status": "sama",
+      "berkas": [
+        {
+          "judul": "Pengumuman dan lampiran (PDF)",
+          "url": "https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2026/11/1-S.Peng-Pengumuman-Tentang-Pengadaan-Calon-Pegawai-Negeri-Sipil-Pada-Pelaksana-Badan-Pemeriksa-Keuangan-TA-2026.pdf",
+          "status": "sama"
+        }
+      ]
+    },
+    "Badan Pengawasan Keuangan dan Pembangunan": {
+      "status": "gagal",
+      "berkas": [
+        {
+          "judul": "Pengumuman (PDF)",
+          "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/42831bd0a1570ec06f14c3985ee3d08314e11fdcf84323737e6a097634f9cd4b.pdf",
+          "status": "gagal",
+          "alasan": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+        }
+      ]
+    },
+    "Kejaksaan Republik Indonesia": {
+      "status": "sama",
+      "berkas": [
+        {
+          "judul": "Pengumuman PENG-1/C/Cp.2/11/2026 (PDF)",
+          "url": "https://rekrutmen.kejaksaan.go.id/media/pengumuman/2026/PENG-1_2026_Pengadaan_CPNS_2026_signed.pdf",
+          "status": "sama"
+        }
+      ]
+    },
+    "Kementerian Hukum": {
+      "status": "sama",
+      "berkas": [
+        {
+          "judul": "Pengumuman SEK.2-KP.02.01-326 (PDF)",
+          "url": "https://casn.kemenkum.go.id/download/1",
+          "status": "sama"
+        }
+      ]
+    }
+  }
+}

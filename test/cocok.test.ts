@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { cakupan, nilai, PROFIL_KOSONG, rapikanProdi, rasio, teksRasio, type Formasi, type Syarat } from "../src/cocok.ts";
+import { cakupan, jenisSkb, nilai, PROFIL_KOSONG, rapikanProdi, rasio, teksRasio, type Formasi, type Syarat } from "../src/cocok.ts";
 
 const baca = (n: string) => JSON.parse(readFileSync(new URL(`../public/data/${n}`, import.meta.url), "utf8"));
 const syarat: Record<string, Syarat> = baca("syarat.json").instansi;
@@ -77,4 +77,15 @@ test("cakupan pendidikan", () => {
   assert.equal(cakupan(["a", "b"])?.kelompok, "sedikit");
   assert.equal(cakupan(Array(6).fill("a"))?.kelompok, "banyak");
   assert.equal(rapikanProdi("D-IV TEKNIK KOMPUTER DAN INFORMATIKA"), "D-IV Teknik Komputer dan Informatika");
+});
+
+test("jenis SKB tiap instansi, dan bobot komponennya genap 100", () => {
+  assert.equal(jenisSkb(syarat["Kementerian Hukum"]), "cat");
+  assert.equal(jenisSkb(syarat["Badan Pemeriksa Keuangan"]), "campuran");
+  assert.equal(jenisSkb(syarat["Badan Pengawasan Keuangan dan Pembangunan"]), "belum");
+  assert.equal(jenisSkb(undefined), "belum");
+  for (const [nama, s] of Object.entries(syarat)) {
+    if (!s.skb?.jenis) continue;
+    assert.equal(s.skb.komponen.reduce((n, k) => n + (k.bobot ?? 0), 0), 100, nama);
+  }
 });
