@@ -22,9 +22,8 @@ Bila pengambilan gagal, job `update` merah dan data terakhir dipertahankan.
 
 ## Hosting
 
-Hubungkan repo ini ke hosting statis, mis. Cloudflare Pages:
-perintah build `npm run build`, folder keluaran `dist`, variabel `NODE_VERSION=24`.
-Setiap commit data baru akan menerbitkan ulang situs.
+GitHub Pages. Job `deploy` menerbitkan situs setiap kali workflow berjalan.
+Sekali saja di GitHub: **Settings → Pages → Source: GitHub Actions** (repo publik).
 
 ## Isi data
 
