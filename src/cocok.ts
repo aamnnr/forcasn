@@ -127,3 +127,14 @@ export function nilai(f: Formasi, p: Profil, s: Syarat | undefined, hariIni: str
   if (cek.length) return { status: "cek", alasan: cek };
   return { status: "memenuhi", alasan: ["IPK, usia, dan akreditasi sesuai syarat yang diringkas"] };
 }
+
+/**
+ * Pelamar per kursi. undefined bila jumlah pelamar belum diisi atau tidak masuk akal.
+ * Ini gambaran tingkat persaingan, bukan peluang lulus seseorang.
+ */
+export function rasio(pelamar: string | undefined, kursi: number): number | undefined {
+  const n = Number(pelamar ?? "");
+  return Number.isInteger(n) && n > 0 && kursi > 0 ? n / kursi : undefined;
+}
+
+export const teksRasio = (r: number) => `1 : ${r.toLocaleString("id-ID", { maximumFractionDigits: r < 10 ? 1 : 0 })}`;

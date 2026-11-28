@@ -7,13 +7,14 @@
   --ink-2: #52514e;
   --line: #e1e0d9;
   --accent: #2a78d6;
-  --good: #0ca30c;
-  --warn: #c98500;
+  --good: #0a7a0a;
+  --warn: #8a5a00;
   --bad: #d03b3b;
   color-scheme: light;
 }
+/* tanpa pilihan tersimpan, ikut tema perangkat; tombol tema menimpa lewat data-theme */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --page: #0d0d0d;
     --surface: #1a1a19;
     --ink: #ffffff;
@@ -25,6 +26,19 @@
     --bad: #ec6a6a;
     color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --page: #0d0d0d;
+  --surface: #1a1a19;
+  --ink: #ffffff;
+  --ink-2: #c3c2b7;
+  --line: #2c2c2a;
+  --accent: #3987e5;
+  --good: #2fbf2f;
+  --warn: #fab219;
+  --bad: #ec6a6a;
+  color-scheme: dark;
 }
 
 @theme inline {

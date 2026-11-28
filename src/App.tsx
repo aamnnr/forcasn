@@ -7,17 +7,18 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 import { useEffect, useMemo, useState } from "react";
-import { FormProfil, judulJenis, Kolom, LABEL, LabelStatus, PanelDetail, rupiah } from "./bagian.tsx";
-import { nilai, PROFIL_KOSONG, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
+import { FormProfil, InputPelamar, judulJenis, Kolom, LABEL, LabelStatus, PanelDetail, rupiah, TombolTema } from "./bagian.tsx";
+import { nilai, PROFIL_KOSONG, rasio, teksRasio, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
 
 type Data = {
   formasi: { dicekPada: string; sumber: string; instansi: { instansi: string; totalKursi: number }[]; formasi: Formasi[] };
   syarat: { dibacaPada: string; pendaftaran: { mulai: string; tutup: string }; instansi: Record<string, Syarat> };
   riwayat: { waktu: string; perubahan: string[] }[];
 };
-type Baris = Formasi & { hasil: Hasil };
+type Baris = Formasi & { hasil: Hasil; pelamar: string; rasio: number | undefined };
 
 const KUNCI_PROFIL = "profil-cpns";
+const KUNCI_PELAMAR = "pelamar-cpns";
 // Update manual dijalankan di GitHub: hanya akun yang punya akses tulis ke repo yang bisa.
 // Situs statis tidak boleh menyimpan token, jadi tidak bisa memicu workflow sendiri.
 const URL_WORKFLOW = "https://github.com/aamnnr/forcasn/actions/workflows/update-data.yml";
@@ -55,6 +56,14 @@ async function muatData(): Promise<Data> {
   };
   const [formasi, syarat, riwayat] = await Promise.all([ambil("formasi"), ambil("syarat"), ambil("riwayat")]);
   return { formasi, syarat, riwayat };
+}
+
+function bacaPelamar(): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem(KUNCI_PELAMAR) ?? "{}") ?? {};
+  } catch {
+    return {};
+  }
 }
 
 export default function App() {
@@ -145,13 +154,29 @@ function Dashboard({ data, muatUlang }: { data: Data; muatUlang: () => Promise<b
     }
   }, [profil]);
 
+  const [pelamar, setPelamar] = useState(bacaPelamar);
+  useEffect(() => {
+    try {
+      localStorage.setItem(KUNCI_PELAMAR, JSON.stringify(pelamar));
+    } catch {
+      /* penyimpanan diblokir: isian hanya bertahan selama halaman terbuka */
+    }
+  }, [pelamar]);
+  const isiPelamar = (kunci: string, nilaiBaru: string) => setPelamar((p) => ({ ...p, [kunci]: nilaiBaru }));
+
   const syarat = data.syarat.instansi;
   const nama = (i: string) => syarat[i]?.singkatan ?? i;
   const hariIni = hariWIB();
 
   const semua: Baris[] = useMemo(
-    () => data.formasi.formasi.map((f) => ({ ...f, hasil: nilai(f, profil, syarat[f.instansi], hariIni) })),
-    [data, profil, syarat, hariIni],
+    () =>
+      data.formasi.formasi.map((f) => ({
+        ...f,
+        hasil: nilai(f, profil, syarat[f.instansi], hariIni),
+        pelamar: pelamar[f.kunci] ?? "",
+        rasio: rasio(pelamar[f.kunci], f.jumlah),
+      })),
+    [data, profil, syarat, hariIni, pelamar],
   );
 
   const baris = useMemo(() => {
@@ -189,6 +214,20 @@ function Dashboard({ data, muatUlang }: { data: Data; muatUlang: () => Promise<b
       { accessorKey: "penempatan", header: "Penempatan" },
       { id: "gajiMin", header: "Gaji min", accessorFn: (b) => b.gajiMin ?? 0, cell: ({ row }) => rupiah(row.original.gajiMin), sortDescFirst: true },
       { id: "gajiMax", header: "Gaji max", accessorFn: (b) => b.gajiMax ?? 0, cell: ({ row }) => rupiah(row.original.gajiMax), sortDescFirst: true },
+      {
+        id: "rasio",
+        header: "Pelamar / rasio",
+        accessorFn: (b) => b.rasio,
+        // yang belum diisi selalu di bawah; klik pertama mengurutkan dari yang paling longgar
+        sortUndefined: "last",
+        sortDescFirst: false,
+        cell: ({ row }) => (
+          <>
+            <InputPelamar nilai={row.original.pelamar} label={`Jumlah pelamar ${row.original.jabatan}, ${judulJenis(row.original.jenis)}, ${row.original.penempatan}`} simpan={(v) => isiPelamar(row.original.kunci, v)} />
+            {row.original.rasio !== undefined && <p className="text-xs font-medium whitespace-nowrap">{teksRasio(row.original.rasio)}</p>}
+          </>
+        ),
+      },
       { id: "status", header: "Status", accessorFn: (b) => LABEL[b.hasil.status].teks, cell: ({ row }) => <LabelStatus status={row.original.hasil.status} /> },
     ],
     [syarat],
@@ -198,6 +237,7 @@ function Dashboard({ data, muatUlang }: { data: Data; muatUlang: () => Promise<b
     data: baris,
     columns: kolom,
     state: { sorting },
+    getRowId: (b) => b.kunci,
     onSortingChange: setSorting,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
@@ -243,7 +283,10 @@ function Dashboard({ data, muatUlang }: { data: Data; muatUlang: () => Promise<b
   return (
     <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-4 px-4 py-6">
       <header>
-        <h1 className="text-2xl font-semibold text-balance">Formasi CPNS 2026 untuk S-1 Teknik Komputer</h1>
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="min-w-0 text-2xl font-semibold text-balance">Formasi CPNS 2026 untuk S-1 Teknik Komputer</h1>
+          <TombolTema />
+        </div>
         <p className="mt-1 text-sm text-ink-2">
           Ringkasan syarat dibaca {tanggal(data.syarat.dibacaPada)}.
           Bukan situs resmi, selalu cocokkan dengan{" "}
@@ -310,6 +353,11 @@ function Dashboard({ data, muatUlang }: { data: Data; muatUlang: () => Promise<b
           Reset filter
         </button>
       </div>
+
+      <p className="-mb-2 text-xs text-ink-2">
+        Rasio keketatan dihitung dari jumlah pelamar yang Anda isikan sendiri (mis. dari pengumuman instansi atau BKN) dibagi kursi.
+        Ini gambaran persaingan, bukan peluang lulus. Isian hanya disimpan di browser ini.
+      </p>
 
       <section className="kartu overflow-x-auto p-0" aria-label="Daftar formasi">
         <table className="w-full text-left text-sm">
@@ -411,7 +459,18 @@ function Dashboard({ data, muatUlang }: { data: Data; muatUlang: () => Promise<b
       </section>
 
       {terpilih && (
-        <PanelDetail key={terpilih.kunci} formasi={terpilih} hasil={terpilih.hasil} syarat={syarat[terpilih.instansi]} tutup={() => setPilih(null)} />
+        <PanelDetail key={terpilih.kunci} formasi={terpilih} hasil={terpilih.hasil} syarat={syarat[terpilih.instansi]} tutup={() => setPilih(null)}>
+          <section className="text-sm">
+            <h3 className="mb-1 font-medium">Persaingan</h3>
+            <label className="flex items-center gap-2">
+              Jumlah pelamar
+              <InputPelamar nilai={terpilih.pelamar} label="Jumlah pelamar" simpan={(v) => isiPelamar(terpilih.kunci, v)} />
+            </label>
+            <p className="mt-1 text-ink-2">
+              {terpilih.rasio === undefined ? "Isi jumlah pelamar untuk melihat rasio." : `Rasio ${teksRasio(terpilih.rasio)} (pelamar per kursi). Bukan peluang lulus.`}
+            </p>
+          </section>
+        </PanelDetail>
       )}
     </div>
   );

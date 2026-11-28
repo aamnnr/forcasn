@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { nilai, PROFIL_KOSONG, type Formasi, type Syarat } from "../src/cocok.ts";
+import { nilai, PROFIL_KOSONG, rasio, teksRasio, type Formasi, type Syarat } from "../src/cocok.ts";
 
 const baca = (n: string) => JSON.parse(readFileSync(new URL(`../public/data/${n}`, import.meta.url), "utf8"));
 const syarat: Record<string, Syarat> = baca("syarat.json").instansi;
@@ -61,4 +61,11 @@ test("jalur khusus tertutup tanpa kriterianya", () => {
 test("batas usia 35 tahun tepat", () => {
   assert.equal(status("Kementerian Hukum", { tanggalLahir: "1991-11-28" }), "memenuhi");
   assert.equal(status("Kementerian Hukum", { tanggalLahir: "1991-11-27" }), "tidak");
+});
+
+test("rasio keketatan hanya dari angka pelamar yang valid", () => {
+  assert.equal(rasio("250", 10), 25);
+  for (const buruk of [undefined, "", "0", "-5", "2,5", "abc"]) assert.equal(rasio(buruk, 10), undefined, String(buruk));
+  assert.equal(teksRasio(25), "1 : 25");
+  assert.equal(teksRasio(2.54), "1 : 2,5");
 });

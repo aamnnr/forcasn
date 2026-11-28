@@ -1,5 +1,5 @@
 // Komponen pendukung: label status, formulir profil, panel detail.
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PROFIL_KOSONG, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
 
 export const rupiah = (n: number | null) =>
@@ -23,6 +23,55 @@ export function LabelStatus({ status }: { status: Status }) {
       </span>
       {l.teks}
     </span>
+  );
+}
+
+/** Isian disimpan saat kursor keluar atau Enter, supaya baris tidak berpindah urutan selagi diketik. */
+export function InputPelamar({ nilai, label, simpan }: { nilai: string; label: string; simpan: (v: string) => void }) {
+  const [draf, setDraf] = useState(nilai);
+  useEffect(() => setDraf(nilai), [nilai]);
+  return (
+    <input
+      className="isian max-w-24"
+      inputMode="numeric"
+      placeholder="pelamar"
+      aria-label={label}
+      value={draf}
+      onChange={(e) => setDraf(e.target.value.replace(/\D/g, ""))}
+      onBlur={() => draf !== nilai && simpan(draf)}
+      onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+    />
+  );
+}
+
+export function TombolTema() {
+  const [tema, setTema] = useState(
+    () => document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+  );
+  const ganti = () => {
+    const baru = tema === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = baru;
+    try {
+      localStorage.setItem("tema-cpns", baru);
+    } catch {
+      /* penyimpanan diblokir: pilihan tema tidak diingat */
+    }
+    setTema(baru);
+  };
+  const keterangan = tema === "dark" ? "Ganti ke tema terang" : "Ganti ke tema gelap";
+  return (
+    <button type="button" className="tombol grid size-9 shrink-0 place-items-center p-0" onClick={ganti} aria-label={keterangan} title={keterangan}>
+      <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {tema === "dark" ? (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </>
+        ) : (
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        )}
+      </svg>
+    </button>
   );
 }
 
@@ -109,11 +158,13 @@ export function PanelDetail({
   hasil,
   syarat,
   tutup,
+  children,
 }: {
   formasi: Formasi;
   hasil: Hasil;
   syarat: Syarat | undefined;
   tutup: () => void;
+  children?: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -158,6 +209,7 @@ export function PanelDetail({
             ))}
           </ul>
         </section>
+        {children}
         {syarat && (
           <section>
             <h3 className="mb-1 font-medium">Syarat instansi</h3>
