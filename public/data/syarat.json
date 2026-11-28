@@ -226,6 +226,56 @@
           "sidik": "bf9dfc9ecd285e2fbc8d0fa45c90df6fdabdec8458d6cfa0b48443875d66c317"
         }
       ]
+    },
+    "Kementerian Hak Asasi Manusia": {
+      "singkatan": "Kemenham",
+      "ipkMin": {
+        "umum": 2.75,
+        "khusus": 2.75
+      },
+      "akreditasiMin": 1,
+      "cekManual": [],
+      "ringkasan": {
+        "IPK minimal": "2,75",
+        "Akreditasi": "PT dan/atau prodi terakreditasi",
+        "Bahasa Inggris": "Tidak disebut di pengumuman",
+        "Fisik": "Sehat jasmani dan rohani; surat sehat dan bebas narkoba saat pengisian DRH",
+        "Penempatan": "Unit kerja Kemenham di seluruh Indonesia, dipilih saat mendaftar",
+        "Ikatan dan sanksi": "Mundur setelah lulus/NIP dilarang daftar ASN 2 tahun anggaran. Gaji dan tunjangan 80% selama CPNS.",
+        "Dokumen khusus": "Tangkapan layar akreditasi prodi dari BAN-PT",
+        "SKB": "CAT + non-CAT: praktik kerja, wawancara"
+      },
+      "skb": {
+        "jenis": "campuran",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "SKB CAT BKN (substansi jabatan)",
+            "bobot": 50
+          },
+          {
+            "nama": "Tes praktik kerja",
+            "bobot": 40
+          },
+          {
+            "nama": "Wawancara",
+            "bobot": 10
+          }
+        ]
+      },
+      "tautan": [
+        {
+          "judul": "Pengumuman SEK-1143.KP.02.01 Tahun 2026 (PDF)",
+          "url": "https://cdn3.kemenham.go.id/Pengumuman%20Pengadaan%20CPNS%20Kementerian%20HAM%20TA%202026.pdf"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman SEK-1143.KP.02.01 Tahun 2026 (PDF)",
+          "url": "https://cdn3.kemenham.go.id/Pengumuman%20Pengadaan%20CPNS%20Kementerian%20HAM%20TA%202026.pdf",
+          "sidik": "5ebdd66fc7b9a3e1bf85998ee368146e745cc086b94fbd9025012c1e5f00378c"
+        }
+      ]
     }
   }
 }

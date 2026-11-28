@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-11-28T08:53:36.168Z",
+  "dicekPada": "2026-11-28T14:03:10.448Z",
   "sumber": "https://api-rekrutmen.bkn.go.id/portal/api/spf",
   "event": "Seleksi CASN Nasional 2026",
   "prodi": "S-1 TEKNIK KOMPUTER",
@@ -21,8 +21,16 @@
       "totalKursi": 1660
     },
     {
+      "instansi": "Kementerian Hak Asasi Manusia",
+      "totalKursi": 1000
+    },
+    {
       "instansi": "Kementerian Hukum",
       "totalKursi": 1297
+    },
+    {
+      "instansi": "Kementerian Kelautan dan Perikanan",
+      "totalKursi": 2132
     },
     {
       "instansi": "Kementerian Koperasi",
@@ -262,6 +270,33 @@
         "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
         "Sertifikat asli TOEFL iBT, TOEFL PBT (Prediction), TOEFL CBT, IELTS, atau TOEIC yang masih berlaku, diterbitkan oleh lembaga resmi, dan ditandatangani oleh pejabat yang berwenang.",
         "Surat Keterangan Dokter yang memuat hasil pengukuran tinggi badan, berat badan, dan perhitungan Body Mass Index (BMI), yang ditandatangani oleh dokter yang berstatus Pegawai Negeri Sipil (PNS) dengan mencantumkan Nomor Induk Pegawai (NIP).",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Kementerian Hak Asasi Manusia | Pranata Komputer Ahli Pertama | UMUM | Kementerian Hak Asasi Manusia",
+      "instansi": "Kementerian Hak Asasi Manusia",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Kementerian Hak Asasi Manusia",
+      "jumlah": 6,
+      "gajiMin": 7380850,
+      "gajiMax": 9170350,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan pengelolaan, pengembangan, dan pemeliharaan sistem informasi, infrastruktur teknologi informasi, serta data.",
+      "pendidikan": [
+        "D-IV MANAJEMEN INFORMATIKA",
+        "S-1 ILMU KOMPUTER",
+        "S-1 INFORMATIKA",
+        "S-1 SISTEM INFORMASI",
+        "S-1 SISTEM KOMPUTER",
+        "S-1 TEKNIK INFORMATIKA",
+        "S-1 TEKNIK KOMPUTER",
+        "S-1 TEKNOLOGI INFORMASI"
+      ],
+      "dokumen": [
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
         "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
       ]
     },
@@ -577,6 +612,62 @@
         "S-1 ILMU KOMPUTER",
         "S-1 INFORMATIKA",
         "S-1 SISTEM INFORMASI",
+        "S-1 TEKNIK INFORMATIKA",
+        "S-1 TEKNIK KOMPUTER",
+        "S-1 TEKNOLOGI INFORMASI"
+      ],
+      "dokumen": [
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Kementerian Kelautan dan Perikanan | Pranata Komputer Ahli Pertama | UMUM | Kementerian Kelautan dan Perikanan | SEKRETARIAT JENDERAL | BIRO HUBUNGAN MASYARAKAT DAN KERJA SAMA LUAR NEGERI",
+      "instansi": "Kementerian Kelautan dan Perikanan",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Kementerian Kelautan dan Perikanan | SEKRETARIAT JENDERAL | BIRO HUBUNGAN MASYARAKAT DAN KERJA SAMA LUAR NEGERI",
+      "jumlah": 1,
+      "gajiMin": 8000000,
+      "gajiMax": 8500000,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan teknologi informasi berbasis komputer yang meliputi tata kelola dan tata laksana teknologi informasi, infrastruktur teknologi informasi, serta sistem informasi dan multimedia",
+      "pendidikan": [
+        "S-1 SISTEM INFORMASI",
+        "S-1 SISTEM KOMPUTER",
+        "S-1 TEKNIK INFORMATIKA",
+        "S-1 TEKNIK KOMPUTER",
+        "S-1 TEKNOLOGI INFORMASI"
+      ],
+      "dokumen": [
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat kelulusan dari PDDikti/BAN-PT/LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Kementerian Kelautan dan Perikanan | Pranata Komputer Ahli Pertama | UMUM | Kementerian Kelautan dan Perikanan | SEKRETARIAT JENDERAL | BIRO KEUANGAN DAN BARANG MILIK NEGARA | SUBBAGIAN TATA USAHA",
+      "instansi": "Kementerian Kelautan dan Perikanan",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Kementerian Kelautan dan Perikanan | SEKRETARIAT JENDERAL | BIRO KEUANGAN DAN BARANG MILIK NEGARA | SUBBAGIAN TATA USAHA",
+      "jumlah": 1,
+      "gajiMin": 8000000,
+      "gajiMax": 8500000,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan teknologi informasi berbasis komputer yang meliputi tata kelola dan tata laksana teknologi informasi, infrastruktur teknologi informasi, serta sistem informasi dan multimedia",
+      "pendidikan": [
+        "D-IV ILMU KOMPUTER",
+        "D-IV TEKNIK INFORMATIKA",
+        "D-IV TEKNOLOGI REKAYASA KOMPUTER",
+        "S-1 ILMU KOMPUTER",
+        "S-1 KECERDASAN BUATAN",
+        "S-1 REKAYASA PERANGKAT LUNAK",
+        "S-1 SAINS DATA",
+        "S-1 SISTEM DAN TEKNOLOGI INFORMASI",
+        "S-1 SISTEM INFORMASI",
+        "S-1 SISTEM KOMPUTER",
         "S-1 TEKNIK INFORMATIKA",
         "S-1 TEKNIK KOMPUTER",
         "S-1 TEKNOLOGI INFORMASI"
