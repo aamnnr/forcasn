@@ -1,13 +1,14 @@
 {
-  "dicekPada": "2026-11-28T06:33:35.688Z",
+  "dicekPada": "2026-11-28T06:36:25.052Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman dan lampiran (PDF)",
           "url": "https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2026/11/1-S.Peng-Pengumuman-Tentang-Pengadaan-Calon-Pegawai-Negeri-Sipil-Pada-Pelaksana-Badan-Pemeriksa-Keuangan-TA-2026.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "HTTP 403"
         }
       ]
     },
@@ -18,7 +19,7 @@
           "judul": "Pengumuman (PDF)",
           "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/42831bd0a1570ec06f14c3985ee3d08314e11fdcf84323737e6a097634f9cd4b.pdf",
           "status": "gagal",
-          "alasan": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+          "alasan": "ECONNRESET"
         }
       ]
     },
