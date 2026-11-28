@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-11-28T08:53:36.487Z",
+  "dicekPada": "2026-11-28T14:05:34.690Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -19,7 +19,7 @@
           "judul": "Pengumuman (PDF)",
           "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/42831bd0a1570ec06f14c3985ee3d08314e11fdcf84323737e6a097634f9cd4b.pdf",
           "status": "gagal",
-          "alasan": "UND_ERR_CONNECT_TIMEOUT"
+          "alasan": "ECONNRESET"
         }
       ]
     },
@@ -39,6 +39,16 @@
         {
           "judul": "Pengumuman SEK.2-KP.02.01-326 (PDF)",
           "url": "https://casn.kemenkum.go.id/download/1",
+          "status": "sama"
+        }
+      ]
+    },
+    "Kementerian Hak Asasi Manusia": {
+      "status": "sama",
+      "berkas": [
+        {
+          "judul": "Pengumuman SEK-1143.KP.02.01 Tahun 2026 (PDF)",
+          "url": "https://cdn3.kemenham.go.id/Pengumuman%20Pengadaan%20CPNS%20Kementerian%20HAM%20TA%202026.pdf",
           "status": "sama"
         }
       ]
