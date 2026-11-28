@@ -77,9 +77,9 @@
         "Bahasa Inggris": "Tidak disebut di halaman resmi",
         "Fisik": "Tanpa syarat BMI, tinggi, atau batas minus mata",
         "Penempatan": "Seluruh Indonesia atau negara lain, unit ditentukan setelah diterima",
-        "Ikatan dan sanksi": "Belum dicek (lampiran PDF belum dibaca)",
-        "Dokumen khusus": "Ikuti Lampiran III (belum dibaca)",
-        "SKB": "Belum diketahui"
+        "Ikatan dan sanksi": "Belum dicek (PDF pengumuman dan Lampiran III belum dibaca)",
+        "Dokumen khusus": "Surat lamaran dan surat pernyataan dari SSCASN, bermeterai",
+        "SKB": "CAT + non-CAT: psikotes (menggugurkan), wawancara"
       },
       "tautan": [
         {
@@ -104,9 +104,24 @@
         }
       ],
       "skb": {
-        "jenis": null,
-        "komponen": [],
-        "catatan": "Rincian SKB belum dibaca. Cek pengumuman resmi BPKP."
+        "jenis": "campuran",
+        "komponen": [
+          {
+            "nama": "SKB CAT BKN (kompetensi jabatan)",
+            "bobot": null
+          },
+          {
+            "nama": "Psikotes (non-CAT)",
+            "bobot": null,
+            "gugur": true,
+            "ket": "nilai minimal 61"
+          },
+          {
+            "nama": "Wawancara tertulis online (non-CAT)",
+            "bobot": null
+          }
+        ],
+        "catatan": "Psikotes dan wawancara di hari yang sama, 19 lokasi, bawa laptop sendiri. Bobot tiap tes tidak disebut di situs. Peserta SKB 3 kali kebutuhan."
       },
       "pantau": [
         {

@@ -82,10 +82,11 @@ test("cakupan pendidikan", () => {
 test("jenis SKB tiap instansi, dan bobot komponennya genap 100", () => {
   assert.equal(jenisSkb(syarat["Kementerian Hukum"]), "cat");
   assert.equal(jenisSkb(syarat["Badan Pemeriksa Keuangan"]), "campuran");
-  assert.equal(jenisSkb(syarat["Badan Pengawasan Keuangan dan Pembangunan"]), "belum");
+  assert.equal(jenisSkb(syarat["Badan Pengawasan Keuangan dan Pembangunan"]), "campuran");
   assert.equal(jenisSkb(undefined), "belum");
   for (const [nama, s] of Object.entries(syarat)) {
-    if (!s.skb?.jenis) continue;
+    // bila instansi tidak menyebut bobot, jumlahnya tidak bisa diperiksa
+    if (!s.skb?.jenis || s.skb.komponen.some((k) => k.bobot === null && !k.gugur)) continue;
     assert.equal(s.skb.komponen.reduce((n, k) => n + (k.bobot ?? 0), 0), 100, nama);
   }
 });
