@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-11-30T04:22:22.150Z",
+  "dicekPada": "2026-11-30T12:24:10.479Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -74,24 +74,22 @@
       ]
     },
     "Kementerian Keuangan": {
-      "status": "gagal",
+      "status": "sama",
       "berkas": [
         {
           "judul": "Pengumuman rekrutmen CPNS 2026 (PDF)",
           "url": "https://rekrutmen.kemenkeu.go.id/api/Pengumuman/DokumenPengumuman/fc64ddd7-7a0d-40a1-9f47-07e5f11396ef",
-          "status": "gagal",
-          "alasan": "UND_ERR_CONNECT_TIMEOUT"
+          "status": "sama"
         }
       ]
     },
     "Kementerian Luar Negeri": {
-      "status": "gagal",
+      "status": "sama",
       "berkas": [
         {
           "judul": "Pengumuman 00006/KP/11/2026/03 (PDF)",
           "url": "https://e-casn.kemlu.go.id/assets/lib/2026/00006-PENGUMUMAN%20PEMBUKAAN%20SELEKSI%20PENGADAAN%20CPNS%20KEMLU%20TA%202026-signed.pdf",
-          "status": "gagal",
-          "alasan": "UND_ERR_CONNECT_TIMEOUT"
+          "status": "sama"
         }
       ]
     }
