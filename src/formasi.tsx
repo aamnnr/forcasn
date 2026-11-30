@@ -31,6 +31,7 @@ const URUTAN: { nilai: string; teks: string; id: string; desc: boolean }[] = [
 const HURUF: Record<string, string> = {
   BPK: "BPK", BPKP: "BPKP", BGN: "BGN", KKP: "KKP", Polri: "POLRI", "Kejaksaan RI": "KJ", Kemenkum: "KH",
   Kemenham: "HAM", Kemenhut: "HUT", Kemenkeu: "KEU", Kemlu: "LU", Kemendukbangga: "KDB",
+  BPS: "BPS", Kementan: "TANI", Kemenimipas: "IMI",
 };
 
 function useLayarLebar() {

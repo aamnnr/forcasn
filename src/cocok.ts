@@ -20,7 +20,8 @@ export type Formasi = {
 
 export type Syarat = {
   singkatan: string;
-  ipkMin: { umum: number; khusus: number };
+  /** terbaik: batas untuk jalur cum laude; bila kosong memakai batas umum */
+  ipkMin: { umum: number; khusus: number; terbaik?: number };
   akreditasiMin: number;
   toeflPbtMin?: number;
   tinggiMin?: { L: number; P: number };
@@ -113,9 +114,8 @@ export function nilai(f: Formasi, p: Profil, s: Syarat | undefined, hariIni: str
     const diminta = syaratDariDokumen(f.dokumen);
     if (diminta.length) cek.push(`Dokumen khusus yang diminta: ${diminta.join(", ")}`);
   } else {
-    // Kejaksaan tidak mensyaratkan IPK untuk cum laude, instansi lain tetap memakai batasnya.
-    const min = papua || disabilitas ? s.ipkMin.khusus : s.ipkMin.umum;
-    if (ipk !== null && !(lulusanTerbaik && s.toeflPbtMin) && ipk < min) {
+    const min = papua || disabilitas ? s.ipkMin.khusus : lulusanTerbaik ? (s.ipkMin.terbaik ?? s.ipkMin.umum) : s.ipkMin.umum;
+    if (ipk !== null && ipk < min) {
       tolak.push(`IPK minimal ${min.toFixed(2).replace(".", ",")}`);
     }
     if (s.toeflPbtMin) {

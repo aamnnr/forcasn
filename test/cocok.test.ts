@@ -100,3 +100,14 @@ test("Kemlu mensyaratkan TOEFL 475", () => {
   const f = { ...cari("Kementerian Hukum"), instansi: "Kementerian Luar Negeri" };
   assert.equal(nilai(f, { ...contoh, toefl: "470" }, syarat[f.instansi], HARI).status, "tidak");
 });
+
+test("batas IPK cum laude bisa berbeda dari jalur umum", () => {
+  const terbaik = { cumlaude: true, akreditasiPT: "3", akreditasiProdi: "3" };
+  const kdb = "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional";
+  const f = { ...cari("Kementerian Hukum", "LULUSAN TERBAIK"), instansi: kdb };
+  assert.equal(nilai(f, { ...contoh, ...terbaik, ipk: "3,40" }, syarat[kdb], HARI).status, "tidak");
+  assert.equal(nilai(f, { ...contoh, ...terbaik, ipk: "3,60" }, syarat[kdb], HARI).status, "cek");
+  const kj = { ...cari("Kementerian Hukum", "LULUSAN TERBAIK"), instansi: "Kejaksaan Republik Indonesia" };
+  const hasil = nilai(kj, { ...contoh, ...terbaik, ipk: "2,00" }, syarat[kj.instansi], HARI);
+  assert.ok(!hasil.alasan.some((a) => a.startsWith("IPK")), hasil.alasan.join("; "));
+});
