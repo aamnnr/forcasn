@@ -6,6 +6,7 @@ import { BagianFormasi, type Baris } from "./formasi.tsx";
 import { rentang, statusTahap, type Timeline } from "./jadwal.ts";
 import { TEKS_PANTAU, type Pemantauan } from "./pantau.ts";
 import { BagianRiwayat } from "./riwayat-panel.tsx";
+import { TabelSyarat } from "./tabel-syarat.tsx";
 import { kunciBaruBerubah, type Riwayat } from "./riwayat.ts";
 import { BagianTimeline } from "./timeline.tsx";
 
@@ -279,9 +280,8 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
       }));
   }, [data, profil, syarat, hariIni, pelamar]);
   const instansiCocok = [...new Set(semua.map((b) => b.instansi))];
-  // instansi yang muncul di data tetapi pengumumannya belum diringkas di syarat.json
-  const belumDiringkas = instansiCocok.filter((i) => !syarat[i]);
-  const barisSyarat = Object.keys(instansiCocok.map((i) => syarat[i]).find(Boolean)?.ringkasan ?? {});
+  // instansi di data yang pengumumannya belum diringkas, atau baru diringkas sebagian
+  const belumDiringkas = instansiCocok.filter((i) => !syarat[i] || syarat[i].belumLengkap);
   const dokumenKhusus = (i: string) => syaratDariDokumen(semua.filter((b) => b.instansi === i).flatMap((b) => b.dokumen)).join(", ") || "Tidak ada yang dikenali";
 
   const { bagian, jauh } = usePosisi();
@@ -296,11 +296,11 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
             <PanelUpdate data={data} muatUlang={muatUlang} />
             {belumDiringkas.length > 0 && (
               <div className="kartu mt-3 border-warn" role="status">
-                <p className="text-sm font-semibold text-warn">! Instansi baru, pengumuman belum diringkas</p>
+                <p className="text-sm font-semibold text-warn">! Syarat belum lengkap, pengumuman belum terbaca</p>
                 <ul className="mt-1 grid gap-0.5 text-sm">
                   {belumDiringkas.map((i) => (
                     <li key={i}>
-                      <span className="font-medium">{i}</span>
+                      <span className="font-medium">{syarat[i]?.singkatan ?? i}</span>
                       <span className="text-ink-2"> · {semua.filter((b) => b.instansi === i).length} formasi · dokumen khusus: {dokumenKhusus(i)}</span>
                     </li>
                   ))}
@@ -326,36 +326,7 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
           </Bagian>
 
           <Bagian id="syarat" judul="Syarat Instansi">
-            <div className="kartu overflow-x-auto p-0">
-              <table className="w-full min-w-3xl text-left text-sm">
-                <thead className="bg-soft">
-                  <tr>
-                    <th className="px-3 py-2.5" />
-                    {instansiCocok.map((i) => (
-                      <th key={i} className="px-3 py-2.5 font-semibold">{syarat[i]?.singkatan ?? i}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {barisSyarat.map((k) => (
-                    <tr key={k} className="border-t border-line align-top transition-colors hover:bg-soft">
-                      <th className="px-3 py-2 font-medium text-ink-2">{k}</th>
-                      {instansiCocok.map((i) => (
-                        <td key={i} className="px-3 py-2">{syarat[i]?.ringkasan[k] ?? "Belum diringkas"}</td>
-                      ))}
-                    </tr>
-                  ))}
-                  <tr className="border-t border-line align-top transition-colors hover:bg-soft">
-                    <th className="px-3 py-2 font-medium text-ink-2">
-                      Dokumen khusus <span className="block text-xs font-normal">otomatis</span>
-                    </th>
-                    {instansiCocok.map((i) => (
-                      <td key={i} className="px-3 py-2">{dokumenKhusus(i)}</td>
-                    ))}
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <TabelSyarat instansi={instansiCocok} semua={semua} syarat={syarat} />
             <p className="mt-2 text-center text-xs text-ink-2">Ringkasan dibaca {tanggal(data.syarat.dibacaPada)} dan diperbarui manual.</p>
 
             {data.pantau && (

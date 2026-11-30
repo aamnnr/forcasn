@@ -35,5 +35,5 @@ Sekali saja di GitHub: **Settings → Pages → Source: GitHub Actions** (repo p
 | `public/data/pengumuman.json` | Apakah file pengumuman berubah sejak diringkas | Otomatis |
 | `public/data/timeline.json` | Jadwal di halaman utama SSCASN | Manual, otomatis bila data tahapan SSCASN memuatnya |
 
-Bila ada instansi baru atau pengumuman direvisi, perbarui `syarat.json`, termasuk `pantau[].sidik` (SHA-256 file yang dibaca).
+Bila ada instansi baru atau pengumuman direvisi, perbarui `syarat.json`, termasuk `pantau[].sidik` (SHA-256 file yang dibaca). Pakai `"belumLengkap": true` bila pengumumannya belum bisa dibaca; instansi itu tetap ditandai di halaman dan tidak pernah dinyatakan memenuhi.
 Profil pengunjung hanya disimpan di `localStorage` browser masing-masing.

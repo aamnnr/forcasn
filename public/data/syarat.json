@@ -1,5 +1,5 @@
 {
-  "dibacaPada": "2026-11-28",
+  "dibacaPada": "2026-11-30",
   "pendaftaran": {
     "mulai": "2026-11-27",
     "tutup": "2026-12-21"
@@ -289,6 +289,343 @@
           "judul": "Pengumuman SEK-1143.KP.02.01 Tahun 2026 (PDF)",
           "url": "https://cdn3.kemenham.go.id/Pengumuman%20Pengadaan%20CPNS%20Kementerian%20HAM%20TA%202026.pdf",
           "sidik": "5ebdd66fc7b9a3e1bf85998ee368146e745cc086b94fbd9025012c1e5f00378c"
+        }
+      ]
+    },
+    "Badan Gizi Nasional": {
+      "singkatan": "BGN",
+      "ipkMin": {
+        "umum": 3.0,
+        "khusus": 2.75
+      },
+      "akreditasiMin": 2,
+      "cekManual": [],
+      "ringkasan": {
+        "IPK minimal": "3,00 (disabilitas dan Papua 2,75)",
+        "Akreditasi": "PT dan prodi minimal B/Baik Sekali saat lulus",
+        "Bahasa Inggris": "Tidak disebut di pengumuman",
+        "Fisik": "Sehat jasmani dan rohani; surat sehat, bebas NAPZA, dan SKCK saat pengisian DRH",
+        "Penempatan": "Unit sesuai formasi yang dilamar, seluruh Indonesia",
+        "Ikatan dan sanksi": "Tidak pindah 5 tahun. Mundur setelah NIP disetujui kena sanksi sesuai peraturan.",
+        "Dokumen khusus": "Surat Pernyataan Kesediaan Penempatan (format di bgn.go.id), diketik dan bermeterai",
+        "SKB": "Full CAT"
+      },
+      "skb": {
+        "jenis": "cat",
+        "komponen": [
+          {
+            "nama": "SKB CAT BKN",
+            "bobot": 100,
+            "ket": "90 menit, 80 atau 100 soal"
+          }
+        ]
+      },
+      "tautan": [
+        {
+          "judul": "Halaman pengumuman resmi",
+          "url": "https://www.bgn.go.id/news/pengumuman/pengumuman-seleksi-cpns-badan-gizi-nasional-tahun-anggaran-2026"
+        },
+        {
+          "judul": "Pengumuman 001/PANSELNAS.BGN/XI/2026 (PDF)",
+          "url": "https://drive.google.com/file/d/15rhLSxg2MdqSynsw23b4m_PRjCuQHhyz/view"
+        },
+        {
+          "judul": "Format Surat Kesediaan Penempatan",
+          "url": "https://drive.google.com/file/d/1kDb4n_ZkALVU-IbIPegICkeD9uHYOC2a/view"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman 001/PANSELNAS.BGN/XI/2026 (PDF)",
+          "url": "https://drive.google.com/uc?export=download&id=15rhLSxg2MdqSynsw23b4m_PRjCuQHhyz",
+          "sidik": "f2e97ee97f3ec89f17c6388a11b208520b1e1fe60b8b1146fc177052a8ff4cbb"
+        }
+      ]
+    },
+    "Kementerian Kehutanan": {
+      "singkatan": "Kemenhut",
+      "ipkMin": {
+        "umum": 3.0,
+        "khusus": 3.0
+      },
+      "akreditasiMin": 1,
+      "cekManual": [],
+      "ringkasan": {
+        "IPK minimal": "3,00 untuk S-1",
+        "Akreditasi": "PT dan/atau prodi terakreditasi",
+        "Bahasa Inggris": "Tidak disebut di pengumuman",
+        "Fisik": "Sehat jasmani dan rohani. Syarat tinggi badan hanya untuk Polisi Kehutanan dan Manggala Agni.",
+        "Penempatan": "Seluruh Indonesia atau negara lain yang ditentukan instansi",
+        "Ikatan dan sanksi": "Mundur setelah lulus/NIP dilarang daftar ASN 2 tahun anggaran",
+        "Dokumen khusus": "Surat lamaran dan pernyataan dari SSCASN bermeterai, pas foto formal, transkrip",
+        "SKB": "Full CAT"
+      },
+      "skb": {
+        "jenis": "cat",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "SKB CAT BKN",
+            "bobot": 100
+          }
+        ],
+        "catatan": "Tes tambahan hanya disebut untuk jabatan bidang kehutanan; untuk Pranata Komputer dan Arsiparis tidak disebut."
+      },
+      "tautan": [
+        {
+          "judul": "Portal pengumuman CASN Kemenhut",
+          "url": "https://casn.kehutanan.go.id/pengumuman.html"
+        },
+        {
+          "judul": "Pengumuman PG.2/MENHUT-SETJEN/ROSDM/PEG.02/11/2026 (PDF)",
+          "url": "https://drive.google.com/file/d/1I1fNjdkKrQl8Hs0q2OzSr9_CaiVfAyhz/view"
+        },
+        {
+          "judul": "Lampiran pengumuman (PDF)",
+          "url": "https://drive.google.com/file/d/1oWU0_95r63Z-cK3gv5Hf_9cbAFV45FY2/view"
+        }
+      ]
+    },
+    "Kementerian Kelautan dan Perikanan": {
+      "singkatan": "KKP",
+      "ipkMin": {
+        "umum": 0,
+        "khusus": 0
+      },
+      "akreditasiMin": 1,
+      "cekManual": [
+        "Tidak bertato atau bekas tato; pria tidak bertindik"
+      ],
+      "ringkasan": {
+        "IPK minimal": "Tidak disebut di pengumuman",
+        "Akreditasi": "PT dan/atau prodi terakreditasi",
+        "Bahasa Inggris": "Tidak disyaratkan untuk Pranata Komputer",
+        "Fisik": "Sehat jasmani dan rohani. Tidak bertato atau bekas tato (pria dan wanita); pria tidak bertindik.",
+        "Penempatan": "Seluruh Indonesia atau negara lain yang ditentukan KKP",
+        "Ikatan dan sanksi": "Dilarang pindah instansi 5 tahun. Mundur setelah lulus/NIP dilarang daftar ASN 2 tahun anggaran.",
+        "Dokumen khusus": "Surat lamaran dari SSCASN bermeterai, transkrip, bukti akreditasi prodi",
+        "SKB": "CAT + non-CAT: potensi dan kepribadian, SJT, IQ"
+      },
+      "skb": {
+        "jenis": "campuran",
+        "komponen": [
+          {
+            "nama": "SKB CAT BKN",
+            "bobot": 50
+          },
+          {
+            "nama": "Tes potensi dan kepribadian karakter",
+            "bobot": 10
+          },
+          {
+            "nama": "Situational Judgement Test (SJT)",
+            "bobot": 20
+          },
+          {
+            "nama": "Tes IQ",
+            "bobot": 20
+          }
+        ],
+        "catatan": "Bobot untuk jabatan S-1/D-IV selain awak kapal."
+      },
+      "tautan": [
+        {
+          "judul": "Halaman pengumuman resmi",
+          "url": "https://sdmao.kkp.go.id/article/pengumuman/pengadaan-pegawai-negeri-sipil-di-lingkungan-kementerian-kelautan-dan-perikanan-tahun-anggaran-2026/detail/"
+        },
+        {
+          "judul": "Pengumuman B.1389/SJ/KP.310/XI/2026 (PDF)",
+          "url": "https://portal-repo.kkp.go.id/s/iSdYzTWWjiHWk2A/download/PENGUMUMAN%20PENGADAAN%20PEGAWAI%20NEGERI%20SIPIL%20DI%20LINGKUNGAN%20KEMENTERIAN%20KELAUTAN%20DAN%20PERIKANAN%20TAHUN%20ANGGARAN%202026.pdf"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman B.1389/SJ/KP.310/XI/2026 (PDF)",
+          "url": "https://portal-repo.kkp.go.id/s/iSdYzTWWjiHWk2A/download/PENGUMUMAN%20PENGADAAN%20PEGAWAI%20NEGERI%20SIPIL%20DI%20LINGKUNGAN%20KEMENTERIAN%20KELAUTAN%20DAN%20PERIKANAN%20TAHUN%20ANGGARAN%202026.pdf",
+          "sidik": "34f955951cac86f5c49cae2eeff9b2ca378763e2ea115da8cac4b5caaa674997"
+        }
+      ]
+    },
+    "Kementerian Keuangan": {
+      "singkatan": "Kemenkeu",
+      "ipkMin": {
+        "umum": 3.0,
+        "khusus": 2.65
+      },
+      "akreditasiMin": 1,
+      "cekManual": [],
+      "ringkasan": {
+        "IPK minimal": "3,00 (disabilitas dan Papua 2,65)",
+        "Akreditasi": "PT dan/atau prodi terakreditasi (cum laude: A/Unggul)",
+        "Bahasa Inggris": "Tidak disebut di pengumuman",
+        "Fisik": "Sehat jasmani dan rohani, bebas NAPZA, lulus tes kesehatan dan kebugaran",
+        "Penempatan": "Seluruh Indonesia atau negara lain yang ditentukan Kemenkeu",
+        "Ikatan dan sanksi": "Tidak pindah instansi 5 tahun. Mundur setelah NIP disetujui dilarang daftar ASN 2 tahun anggaran.",
+        "Dokumen khusus": "Surat lamaran dan pernyataan dari SSCASN bermeterai, transkrip, bukti akreditasi",
+        "SKB": "CAT + non-CAT: psikotes, tes kesehatan dan kebugaran (keduanya menggugurkan)"
+      },
+      "skb": {
+        "jenis": "campuran",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "SKB CAT BKN",
+            "bobot": 50
+          },
+          {
+            "nama": "Psikotes",
+            "bobot": 30,
+            "gugur": true
+          },
+          {
+            "nama": "Tes Kesehatan dan Kebugaran",
+            "bobot": 20,
+            "gugur": true
+          }
+        ],
+        "catatan": "Batas usia S-1 kebutuhan umum 28 tahun (disabilitas dan Papua 35)."
+      },
+      "tautan": [
+        {
+          "judul": "Situs rekrutmen Kemenkeu",
+          "url": "https://rekrutmen.kemenkeu.go.id/pengumuman/fc64ddd7-7a0d-40a1-9f47-07e5f11396ef"
+        },
+        {
+          "judul": "Pengumuman rekrutmen CPNS 2026 (PDF)",
+          "url": "https://rekrutmen.kemenkeu.go.id/api/Pengumuman/DokumenPengumuman/fc64ddd7-7a0d-40a1-9f47-07e5f11396ef"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman rekrutmen CPNS 2026 (PDF)",
+          "url": "https://rekrutmen.kemenkeu.go.id/api/Pengumuman/DokumenPengumuman/fc64ddd7-7a0d-40a1-9f47-07e5f11396ef",
+          "sidik": "f9ff0771d217e682d6ae499af4054364d4bda19d9c93a18cfefe8e3f37d7bf22"
+        }
+      ]
+    },
+    "Kementerian Luar Negeri": {
+      "singkatan": "Kemlu",
+      "ipkMin": {
+        "umum": 2.8,
+        "khusus": 2.8
+      },
+      "akreditasiMin": 1,
+      "toeflPbtMin": 475,
+      "cekManual": [
+        "Sertifikat bahasa Inggris harus masih berlaku"
+      ],
+      "ringkasan": {
+        "IPK minimal": "2,80",
+        "Akreditasi": "PT dan/atau prodi terakreditasi",
+        "Bahasa Inggris": "Wajib: TOEFL PBT/ITP/Prediction/EPT 475, iBT 53, CBT 153, TOEIC 510, atau IELTS 4,5",
+        "Fisik": "Sehat jasmani dan rohani; ada pemeriksaan fisik dan psikis",
+        "Penempatan": "Kantor pusat atau Perwakilan RI di luar negeri, termasuk negara berisiko",
+        "Ikatan dan sanksi": "Tidak pindah 5 tahun. Mundur setelah lulus/NIP dilarang daftar ASN 2 tahun anggaran.",
+        "Dokumen khusus": "Daftar Riwayat Hidup (format e-CASN Kemlu) dan sertifikat bahasa Inggris",
+        "SKB": "CAT + non-CAT: kesehatan, bahasa asing, esai dan wawancara"
+      },
+      "skb": {
+        "jenis": "campuran",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "Tes substansi jabatan (CAT BKN)",
+            "bobot": 50
+          },
+          {
+            "nama": "Tes kemampuan bahasa asing",
+            "bobot": 40,
+            "ket": "nilai 100 bila skor minimal 475, di bawahnya 0"
+          },
+          {
+            "nama": "Tes esai dan wawancara substansi",
+            "bobot": 10
+          },
+          {
+            "nama": "Pemeriksaan kesehatan fisik dan psikis",
+            "bobot": null,
+            "gugur": true
+          }
+        ]
+      },
+      "tautan": [
+        {
+          "judul": "Halaman pengumuman resmi",
+          "url": "https://e-casn.kemlu.go.id/pengumuman/detail/343243399"
+        },
+        {
+          "judul": "Pengumuman 00006/KP/11/2026/03 (PDF)",
+          "url": "https://e-casn.kemlu.go.id/assets/lib/2026/00006-PENGUMUMAN%20PEMBUKAAN%20SELEKSI%20PENGADAAN%20CPNS%20KEMLU%20TA%202026-signed.pdf"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman 00006/KP/11/2026/03 (PDF)",
+          "url": "https://e-casn.kemlu.go.id/assets/lib/2026/00006-PENGUMUMAN%20PEMBUKAAN%20SELEKSI%20PENGADAAN%20CPNS%20KEMLU%20TA%202026-signed.pdf",
+          "sidik": "fb6683cd901937f5376a8bdf5e90fceba4ad95dc8329a278b6593aa589e4c2cc"
+        }
+      ]
+    },
+    "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
+      "singkatan": "Kemendukbangga",
+      "ipkMin": {
+        "umum": 0,
+        "khusus": 0
+      },
+      "akreditasiMin": 1,
+      "toeflPbtMin": 450,
+      "belumLengkap": true,
+      "cekManual": [
+        "Sertifikat TOEFL ITP/Prediction atau IELTS harus terbit maksimal 2 tahun terakhir"
+      ],
+      "ringkasan": {
+        "IPK minimal": "Belum diketahui",
+        "Akreditasi": "Belum diketahui",
+        "Bahasa Inggris": "TOEFL ITP/Prediction 450 atau IELTS 5,0, maksimal 2 tahun (dari data SSCASN)",
+        "Fisik": "Belum diketahui",
+        "Penempatan": "Belum diketahui",
+        "Ikatan dan sanksi": "Belum diketahui",
+        "Dokumen khusus": "Sertifikat bahasa Inggris (dari data SSCASN)",
+        "SKB": "Belum diketahui"
+      },
+      "skb": {
+        "jenis": null,
+        "komponen": []
+      },
+      "tautan": [
+        {
+          "judul": "Situs Kemendukbangga (sedang sering gagal dibuka)",
+          "url": "https://www.kemendukbangga.go.id/penerimaan-casn"
+        }
+      ]
+    },
+    "Kepolisian Negara": {
+      "singkatan": "Polri",
+      "ipkMin": {
+        "umum": 0,
+        "khusus": 0
+      },
+      "akreditasiMin": 1,
+      "belumLengkap": true,
+      "cekManual": [],
+      "ringkasan": {
+        "IPK minimal": "Belum diketahui",
+        "Akreditasi": "Belum diketahui (cum laude: A/Unggul, dari data SSCASN)",
+        "Bahasa Inggris": "Belum diketahui",
+        "Fisik": "Belum diketahui",
+        "Penempatan": "Belum diketahui",
+        "Ikatan dan sanksi": "Belum diketahui",
+        "Dokumen khusus": "SKCK berkelakuan baik (dari data SSCASN)",
+        "SKB": "SKB dan pemeriksaan tambahan sesuai jabatan; jenis dan bobot belum diketahui"
+      },
+      "skb": {
+        "jenis": null,
+        "komponen": []
+      },
+      "tautan": [
+        {
+          "judul": "Siaran resmi Polri (menyebut PENG/33/XI/KEP./2026)",
+          "url": "https://mediahub.polri.go.id/in/image/detail/622840-peluang-berkarier-di-polri-750-formasi-cpns-2026-resmi-dibuka"
         }
       ]
     }

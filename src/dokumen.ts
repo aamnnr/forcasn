@@ -13,7 +13,10 @@ const POLA: [label: string, pola: RegExp][] = [
 // dokumen yang hanya berlaku untuk jalur khusus tidak dianggap syarat umum instansi
 const JALUR_KHUSUS = /disabilit|papua|cum ?laude|lulusan terbaik/i;
 
+// "dikecualikan bagi putra/putri Papua" tidak menjadikan sebuah dokumen khusus jalur Papua
+const PENGECUALIAN = /,?\s*(di)?kecuali(kan)?\b.*$/is;
+
 export function syaratDariDokumen(dokumen: string[]): string[] {
-  const umum = dokumen.filter((d) => !JALUR_KHUSUS.test(d));
+  const umum = dokumen.filter((d) => !JALUR_KHUSUS.test(d.replace(PENGECUALIAN, "")));
   return POLA.filter(([, pola]) => umum.some((d) => pola.test(d))).map(([label]) => label);
 }

@@ -28,7 +28,10 @@ const URUTAN: { nilai: string; teks: string; id: string; desc: boolean }[] = [
 ];
 
 // huruf pengganti lambang; lambang resmi instansi sengaja tidak dipakai
-const HURUF: Record<string, string> = { BPK: "BPK", BPKP: "BPKP", "Kejaksaan RI": "KJ", Kemenkum: "KH", "Kepolisian Negara": "POLRI", Kemenham: "HAM", "Kementerian Kelautan dan Perikanan": "KKP" };
+const HURUF: Record<string, string> = {
+  BPK: "BPK", BPKP: "BPKP", BGN: "BGN", KKP: "KKP", Polri: "POLRI", "Kejaksaan RI": "KJ", Kemenkum: "KH",
+  Kemenham: "HAM", Kemenhut: "HUT", Kemenkeu: "KEU", Kemlu: "LU", Kemendukbangga: "KDB",
+};
 
 function useLayarLebar() {
   const [lebar, setLebar] = useState(() => matchMedia("(min-width: 1024px)").matches);

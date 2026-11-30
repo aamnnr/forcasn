@@ -90,3 +90,13 @@ test("jenis SKB tiap instansi, dan bobot komponennya genap 100", () => {
     assert.equal(s.skb.komponen.reduce((n, k) => n + (k.bobot ?? 0), 0), 100, nama);
   }
 });
+
+test("ringkasan yang belum lengkap tidak pernah dinyatakan memenuhi", () => {
+  const f = { ...cari("Kementerian Hukum"), instansi: "Kepolisian Negara" };
+  assert.equal(nilai(f, contoh, syarat["Kepolisian Negara"], HARI).status, "cek");
+});
+
+test("Kemlu mensyaratkan TOEFL 475", () => {
+  const f = { ...cari("Kementerian Hukum"), instansi: "Kementerian Luar Negeri" };
+  assert.equal(nilai(f, { ...contoh, toefl: "470" }, syarat[f.instansi], HARI).status, "tidak");
+});

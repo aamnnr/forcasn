@@ -25,3 +25,8 @@ test("dokumen jalur khusus dan dokumen umum biasa tidak ditandai", () => {
     [],
   );
 });
+
+test("pengecualian untuk Papua tidak membuang syarat umum", () => {
+  const d = "Sertifikat TOEFL paling rendah 450, dikecualikan bagi pelamar kebutuhan khusus putra/putri Papua";
+  assert.deepEqual(syaratDariDokumen([d]), ["Sertifikat bahasa Inggris"]);
+});

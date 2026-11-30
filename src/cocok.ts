@@ -27,6 +27,8 @@ export type Syarat = {
   cekManual: string[];
   ringkasan: Record<string, string>;
   skb?: Skb;
+  /** pengumumannya belum bisa dibaca; isinya baru sebagian */
+  belumLengkap?: boolean;
   /** diisi dari pengumuman.json saat halaman dimuat */
   statusBerkas?: StatusBerkas;
   tautan: { judul: string; url: string }[];
@@ -128,6 +130,7 @@ export function nilai(f: Formasi, p: Profil, s: Syarat | undefined, hariIni: str
       else if (tinggi < s.tinggiMin[jk]) tolak.push(`Tinggi minimal ${s.tinggiMin[jk]} cm`);
     }
     cek.push(...s.cekManual);
+    if (s.belumLengkap) cek.push("Pengumuman resminya belum terbaca: IPK, akreditasi, dan SKB belum dipastikan");
   }
 
   if (tolak.length) return { status: "tidak", alasan: tolak };
