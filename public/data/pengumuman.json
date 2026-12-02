@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-12-02T03:40:18.035Z",
+  "dicekPada": "2026-12-02T04:32:19.543Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -124,6 +124,85 @@
           "url": "https://casn.pertanian.go.id/berkas/01a229d1-adaa-7c41-9d0c-3d29e7ffad16/pengumuman-cpns-kementan-tahun-2026.pdf",
           "status": "gagal",
           "alasan": "HTTP 403"
+        }
+      ]
+    },
+    "Badan Intelijen Negara": {
+      "status": "gagal",
+      "berkas": [
+        {
+          "judul": "Pengumuman PENG-01/PANSEL CPNS/XI/2026 (PDF)",
+          "url": "https://www.bin.go.id/Dokumen/DownloadFile?ID=ff356f73-0556-425d-9365-e5df6fe56d44&Extension=.pdf&FileName=ff356f73-0556-425d-9365-e5df6fe56d44",
+          "status": "gagal",
+          "alasan": "balasan bukan file PDF"
+        }
+      ]
+    },
+    "Badan Siber dan Sandi Negara": {
+      "status": "gagal",
+      "berkas": [
+        {
+          "judul": "Pengumuman PENG.102/BSSN/SU/KP.02.01/11/2026 (PDF)",
+          "url": "https://www.bssn.go.id/media/uploads/2026/11/PUM-Seleksi-Pengadaan-CPNS-BSSN-TA-2026_revisi-BKN.pdf",
+          "status": "gagal",
+          "alasan": "HTTP 403"
+        }
+      ]
+    },
+    "Kementerian Agama": {
+      "status": "sama",
+      "berkas": [
+        {
+          "judul": "Pengumuman 1/SJ/KP.00.1/Peng/11/2026 (PDF)",
+          "url": "https://cms2025.kemenag.go.id/storage/files/Pengumuman%20tentang%20Pengadaan%20Calon%20Pegawai%20Negeri%20Sipil%20Kementerian%20Agama%20Tahun%20Anggaran%202026.pdf",
+          "status": "sama"
+        }
+      ]
+    },
+    "Kementerian Kesehatan": {
+      "status": "sama",
+      "berkas": [
+        {
+          "judul": "Pengumuman KP.01.02/A/19423/2026 (PDF)",
+          "url": "https://casn.kemkes.go.id/documents26/cpns/Pengumuman_Pengadaan_CPNS_2026.pdf",
+          "status": "sama"
+        },
+        {
+          "judul": "Lampiran 2: persyaratan kualifikasi pendidikan dan STR (PDF)",
+          "url": "https://casn.kemkes.go.id/documents26/cpns/Lampiran_2_SE_Persyaratan_Kualdik_dan_STR_CPNS_2026.pdf",
+          "status": "sama"
+        }
+      ]
+    },
+    "Kementerian Koperasi": {
+      "status": "gagal",
+      "berkas": [
+        {
+          "judul": "Pengumuman 12/Pum/SM.KOP/2026 (PDF)",
+          "url": "https://berkas.kop.go.id/Pengumuman_Seleksi_CalonPNS_2026.pdf",
+          "status": "gagal",
+          "alasan": "HTTP 403"
+        }
+      ]
+    },
+    "Kementerian Pendidikan Dasar dan Menengah": {
+      "status": "gagal",
+      "berkas": [
+        {
+          "judul": "Pengumuman 26289/B/MDM.A/KP.01.01/2026 (PDF)",
+          "url": "https://casn.kemendikdasmen.go.id/download/pdf/casn2026/Pengumuman%20Pengadaan%20CPNS%20TA%202026_lamp2.pdf",
+          "status": "gagal",
+          "alasan": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+        }
+      ]
+    },
+    "Mahkamah Agung RI": {
+      "status": "sama",
+      "berkas": [
+        {
+          "judul": "Pengumuman 34/SEK/PENG.KP1.1.2/XI/2026 (PDF)",
+          "url": "https://www.mahkamahagung.go.id/media/15386",
+          "status": "sama"
         }
       ]
     }
