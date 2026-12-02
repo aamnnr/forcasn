@@ -11,7 +11,7 @@
   "instansi": {
     "Badan Pusat Statistik": {
       "singkatan": "BPS",
-      "status": "sebagian",
+      "status": "lengkap",
       "dasarHukum": [
         {
           "judul": "Perpres 99/2018 — Tukin pegawai BPS",
@@ -146,7 +146,7 @@
     },
     "Kementerian Imigrasi dan Pemasyarakatan": {
       "singkatan": "Imipas",
-      "status": "sebagian",
+      "status": "lengkap",
       "dasarHukum": [
         {
           "judul": "Perpres 30/2025 — Tukin pegawai Imipas",
@@ -422,7 +422,7 @@
     },
     "Kementerian Hak Asasi Manusia": {
       "singkatan": "Kemenham",
-      "status": "sebagian",
+      "status": "lengkap",
       "dasarHukum": [
         {
           "judul": "Perpres 29/2025 — Tukin pegawai Kemenham",
@@ -589,7 +589,7 @@
     },
     "Kementerian Luar Negeri": {
       "singkatan": "Kemenlu",
-      "status": "sebagian",
+      "status": "lengkap",
       "dasarHukum": [
         {
           "judul": "Perpres 124/2018 — Tukin pegawai Kemenlu",

@@ -79,6 +79,10 @@ test("tukin.json yang dipakai situs berbentuk benar", () => {
       assert.ok(Number.isInteger(t.kelas) && t.kelas >= 1 && t.kelas <= 30, `${nama}: kelas ${t.kelas}`);
       assert.ok(Number.isFinite(t.nominal) && t.nominal > 0, `${nama}: nominal kelas ${t.kelas}`);
     }
+    assert.ok(
+      i.status === undefined || ["lengkap", "sebagian", "belum"].includes(i.status),
+      `${nama}: status cakupan`,
+    );
     for (const [jabatan, f] of Object.entries(i.formasi ?? {})) {
       assert.ok(f.kelas === null || (Number.isInteger(f.kelas) && f.kelas >= 1 && f.kelas <= 30), `${nama}/${jabatan}: kelas`);
       assert.ok(["terverifikasi", "perkiraan"].includes(f.status), `${nama}/${jabatan}: status`);
@@ -86,5 +90,18 @@ test("tukin.json yang dipakai situs berbentuk benar", () => {
         assert.ok(kelas.includes(f.kelas), `${nama}/${jabatan}: kelas ${f.kelas} tidak ada di tabel`);
       }
     }
+  }
+});
+
+test("setiap instansi yang membuka formasi punya data tukin", () => {
+  const isi: Tukin = JSON.parse(readFileSync(new URL("../public/data/tukin.json", import.meta.url), "utf8"));
+  const { formasi } = JSON.parse(
+    readFileSync(new URL("../public/data/formasi.json", import.meta.url), "utf8"),
+  ) as { formasi: { instansi: string }[] };
+  const instansi = new Set(formasi.map((b) => b.instansi));
+  for (const nama of instansi) {
+    const i = isi.instansi[nama];
+    assert.ok(i, `${nama}: tidak ada di tukin.json`);
+    assert.ok(i.tabel.length > 0, `${nama}: tabel tukin kosong`);
   }
 });

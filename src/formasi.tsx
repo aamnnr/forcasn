@@ -86,6 +86,20 @@ function BagianTukinInstansi({ tukin }: { tukin: Tukin }) {
             <summary className="cursor-pointer text-sm font-medium">
               {i.singkatan ?? instansi}
               <span className="ml-1 font-normal text-ink-2">· {i.tabel.length} kelas</span>
+              {i.status && (
+                <span
+                  className="ml-2 rounded-md border border-line px-1.5 py-0.5 text-[10px] font-normal text-ink-2"
+                  title={
+                    i.status === "lengkap"
+                      ? "Semua formasi instansi ini sudah dipetakan dan kelas jabatannya terverifikasi"
+                      : i.status === "sebagian"
+                        ? "Sebagian formasi belum dipetakan atau kelas jabatannya masih perkiraan"
+                        : "Data tukin instansi ini belum dibaca"
+                  }
+                >
+                  {i.status}
+                </span>
+              )}
             </summary>
             <table className="mt-2 w-full text-left text-xs tabular-nums">
               <thead>
