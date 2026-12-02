@@ -9,6 +9,7 @@ import { BagianRiwayat } from "./riwayat-panel.tsx";
 import { TabelSyarat } from "./tabel-syarat.tsx";
 import { kunciBaruBerubah, type Riwayat } from "./riwayat.ts";
 import { BagianTimeline } from "./timeline.tsx";
+import type { Tukin } from "./tukin.ts";
 
 type Data = {
   formasi: { dicekPada: string; sumber: string; instansi: { instansi: string; totalKursi: number }[]; formasi: Formasi[] };
@@ -16,6 +17,7 @@ type Data = {
   riwayat: Riwayat;
   timeline: Timeline;
   pantau: Pemantauan | null;
+  tukin: Tukin | null;
 };
 
 const KUNCI_PROFIL = "profil-cpns";
@@ -71,17 +73,18 @@ async function muatData(): Promise<Data> {
     if (!res.ok) throw new Error(`${nama}.json: HTTP ${res.status}`);
     return res.json();
   };
-  const [formasi, syarat, riwayat, timeline, pantau] = await Promise.all([
+  const [formasi, syarat, riwayat, timeline, pantau, tukin] = await Promise.all([
     ambil("formasi"),
     ambil("syarat"),
     ambil("riwayat"),
     ambil("timeline"),
     ambil("pengumuman").catch(() => null), // pemantauan bersifat tambahan, halaman tetap jalan tanpanya
+    ambil("tukin").catch(() => null), // data tukin manual, belum tentu sudah ada
   ]);
   for (const [nama, s] of Object.entries((syarat as Data["syarat"]).instansi)) {
     s.statusBerkas = (pantau as Pemantauan | null)?.instansi[nama]?.status;
   }
-  return { formasi, syarat, riwayat, timeline, pantau };
+  return { formasi, syarat, riwayat, timeline, pantau, tukin };
 }
 
 export default function App() {
@@ -318,6 +321,7 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
             <BagianFormasi
               semua={semua}
               syarat={syarat}
+              tukin={data.tukin}
               semuaInstansi={data.formasi.instansi}
               profil={profil}
               ubahProfil={setProfil}

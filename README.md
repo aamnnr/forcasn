@@ -32,8 +32,12 @@ Sekali saja di GitHub: **Settings → Pages → Source: GitHub Actions** (repo p
 | `public/data/formasi.json` | Sumber data halaman daftar formasi SSCASN | Otomatis |
 | `public/data/riwayat.json` | Selisih antar-pengambilan | Otomatis |
 | `public/data/syarat.json` | Ringkasan pengumuman instansi, termasuk jenis SKB | **Manual** |
+| `public/data/tukin.json` | Perpres tukin dan kelas jabatan tiap instansi | **Manual** |
 | `public/data/pengumuman.json` | Apakah file pengumuman berubah sejak diringkas | Otomatis |
 | `public/data/timeline.json` | Jadwal di halaman utama SSCASN | Manual, otomatis bila data tahapan SSCASN memuatnya |
 
 Bila ada instansi baru atau pengumuman direvisi, perbarui `syarat.json`, termasuk `pantau[].sidik` (SHA-256 file yang dibaca). Pakai `"belumLengkap": true` bila pengumumannya belum bisa dibaca; instansi itu tetap ditandai di halaman dan tidak pernah dinyatakan memenuhi.
+
+`tukin.json` diisi hanya dari Perpres/Peraturan tukin atau dokumen kelas jabatan resmi. Simpan nominal PNS 100%; halaman menghitung CPNS 80%. Nama jabatan tidak perlu persis sama dengan SSCASN — pencocokan mengabaikan huruf besar dan spasi. Pakai `status: "terverifikasi"` bila kelas jabatan disebut dokumen instansi itu sendiri, dan `"perkiraan"` bila kelas diambil dari dokumen resmi instansi lain. Jangan menambahkan tukin ke `gajiMin`/`gajiMax`: keduanya adalah penghasilan SSCASN yang sudah mencakup tunjangan. Formasi yang kelas jabatannya belum dipetakan menampilkan `—`; tidak ada angka yang ditebak.
+
 Profil pengunjung hanya disimpan di `localStorage` browser masing-masing.

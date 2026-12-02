@@ -4,9 +4,15 @@ import { syaratDariDokumen } from "./dokumen.ts";
 import { TEKS_PANTAU } from "./pantau.ts";
 import { rapikanLokasi } from "./riwayat.ts";
 import { cakupan, JENIS_JABATAN, jenisJabatan, jenisSkb, jenjangJabatan, PROFIL_KOSONG, rapikanProdi, SKB, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
+import { tukinFormasi, type Tukin } from "./tukin.ts";
 
-export const rupiah = (n: number | null) =>
-  n === null ? "-" : `${(n / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt`;
+export const angkaJt = (n: number) => (n / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 1 });
+
+export const rupiah = (n: number | null) => (n === null ? "-" : `${angkaJt(n)} jt`);
+
+/** "6,3–8,7 jt": rentang lebih ringkas daripada menulis "jt" dua kali. */
+export const rentangRupiah = (a: number | null, b: number | null) =>
+  a === null || b === null ? "-" : `${angkaJt(a)}–${angkaJt(b)} jt`;
 
 export const judulJenis = (s: string) => s.toLowerCase().replace(/(^|[\s/])\w/g, (c) => c.toUpperCase());
 
@@ -168,13 +174,14 @@ export function FormProfil({ profil, ubah }: { profil: Profil; ubah: (p: Profil)
   );
 }
 
-type PropDetail = { formasi: Formasi; hasil: Hasil; syarat: Syarat | undefined; children?: ReactNode };
+type PropDetail = { formasi: Formasi; hasil: Hasil; syarat: Syarat | undefined; tukin?: Tukin | null; children?: ReactNode };
 
-export function IsiDetail({ formasi, hasil, syarat, children, aksi }: PropDetail & { aksi?: ReactNode }) {
+export function IsiDetail({ formasi, hasil, syarat, tukin, children, aksi }: PropDetail & { aksi?: ReactNode }) {
   const jenis = jenisJabatan(formasi.kodeJabatan, formasi.jabatan);
   const jenjang = jenjangJabatan(formasi.jabatan);
   const labelJabatan =
     jenis === "lainnya" ? JENIS_JABATAN.lainnya : `${JENIS_JABATAN[jenis]}${jenjang ? ` (${jenjang})` : ""}`;
+  const t = tukinFormasi(tukin, formasi.instansi, formasi.jabatan);
   return (
     <div className="grid gap-4 p-5">
       <div className="flex items-start justify-between gap-3">
@@ -190,7 +197,7 @@ export function IsiDetail({ formasi, hasil, syarat, children, aksi }: PropDetail
           ["Jenis jabatan", labelJabatan],
           ["Jumlah kebutuhan", `${formasi.jumlah} kursi`],
           ["Penempatan", rapikanLokasi(formasi.penempatan)],
-          ["Penghasilan", `${rupiah(formasi.gajiMin)} - ${rupiah(formasi.gajiMax)}`],
+          ["Penghasilan (SSCASN)", rentangRupiah(formasi.gajiMin, formasi.gajiMax)],
         ].map(([k, v]) => (
           <div key={k}>
             <dt className="text-ink-2">{k}</dt>
@@ -198,6 +205,39 @@ export function IsiDetail({ formasi, hasil, syarat, children, aksi }: PropDetail
           </div>
         ))}
       </dl>
+      <section className="text-sm">
+        <h3 className="mb-1 font-medium">
+          Tukin <span className="text-sm font-normal text-ink-2">(komponen, bukan tambahan)</span>
+        </h3>
+        {t.jenis === "nominal" ? (
+          <>
+            <p>
+              <span className="font-semibold">{rupiah(t.cpns)}</span> untuk CPNS (80%)
+              <span className="text-ink-2"> · PNS {rupiah(t.pns)} · kelas jabatan {t.kelas}</span>
+            </p>
+            {t.status === "perkiraan" && (
+              <p className="text-xs font-medium text-warn">Kelas jabatan masih perkiraan, belum ada dokumen resmi yang menyebutkannya.</p>
+            )}
+            {t.dasar && <p className="text-xs text-ink-2">{t.dasar}</p>}
+          </>
+        ) : (
+          <p className="text-ink-2">Belum tersedia. Kelas jabatan formasi ini belum dipetakan dari dokumen resmi instansi.</p>
+        )}
+        {t.sumber.length > 0 && (
+          <ul className="mt-1 grid gap-0.5 text-xs">
+            {t.sumber.map((s) => (
+              <li key={s.url}>
+                <a className="text-accent underline" href={s.url} target="_blank" rel="noreferrer">
+                  {s.judul}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="mt-1 text-xs text-ink-2">
+          Penghasilan SSCASN sudah mencakup tunjangan, jadi jangan dijumlahkan dengan tukin. Realisasi tukin mengikuti capaian kinerja bulanan.
+        </p>
+      </section>
       <section>
         <LabelStatus status={hasil.status} />
         <ul className="mt-1 list-disc pl-5 text-sm">

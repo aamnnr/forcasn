@@ -1,0 +1,219 @@
+{
+  "dibacaPada": "2026-12-02",
+  "catatan": [
+    "Nominal adalah tukin PNS 100% per bulan sebelum pajak dan potongan.",
+    "CPNS menerima 80% dari nominal kelas jabatannya.",
+    "Tukin dibayar berdasarkan capaian kinerja bulanan, sehingga realisasi bisa lebih rendah.",
+    "Penghasilan SSCASN sudah mencakup tunjangan; jangan menjumlahkan tukin ke penghasilan.",
+    "Status terverifikasi berarti kelas jabatan disebut dokumen resmi instansi itu sendiri; perkiraan berarti kelas diambil dari dokumen resmi instansi lain dan belum dikonfirmasi untuk instansi ini.",
+    "Angka hanya diisi bila ada Perpres/Peraturan tukin atau dokumen kelas jabatan resmi."
+  ],
+  "instansi": {
+    "Badan Pusat Statistik": {
+      "singkatan": "BPS",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 99/2018 — Tukin pegawai BPS",
+          "url": "https://peraturan.bpk.go.id/Details/97807/perpres-no-99-tahun-2018"
+        },
+        {
+          "judul": "Perban BPS 5/2026 — Jabatan dan kelas jabatan",
+          "url": "https://peraturan.bpk.go.id/Download/422287/no-5-tahun-2026.pdf"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2531250 },
+        { "kelas": 2, "nominal": 2708250 },
+        { "kelas": 3, "nominal": 2898000 },
+        { "kelas": 4, "nominal": 2985000 },
+        { "kelas": 5, "nominal": 3134250 },
+        { "kelas": 6, "nominal": 3510400 },
+        { "kelas": 7, "nominal": 3915950 },
+        { "kelas": 8, "nominal": 4595150 },
+        { "kelas": 9, "nominal": 5079200 },
+        { "kelas": 10, "nominal": 5979200 },
+        { "kelas": 11, "nominal": 8757600 },
+        { "kelas": 12, "nominal": 9896000 },
+        { "kelas": 13, "nominal": 10936000 },
+        { "kelas": 14, "nominal": 17064000 },
+        { "kelas": 15, "nominal": 19280000 },
+        { "kelas": 16, "nominal": 27577500 },
+        { "kelas": 17, "nominal": 33240000 }
+      ],
+      "formasi": {
+        "Pranata Komputer Ahli Pertama": {
+          "kelas": 8,
+          "status": "terverifikasi",
+          "dasar": "Perban BPS 5/2026, daftar jabatan fungsional"
+        }
+      }
+    },
+    "Kementerian Pendidikan Dasar dan Menengah": {
+      "singkatan": "Kemendikdasmen",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 18/2025 — Tukin pegawai Kemendikdasmen",
+          "url": "https://www.peraturan.go.id/id/perpres-no-18-tahun-2025"
+        },
+        {
+          "judul": "Kepmendikdasmen 128/2026 — Kelas jabatan",
+          "url": "https://osdm.kemendikdasmen.go.id/files/1778631204472-Salinan-Kepmendikdasmen-Nomor-128-TAHUN-2026-CAP.pdf"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2531250 },
+        { "kelas": 2, "nominal": 2708250 },
+        { "kelas": 3, "nominal": 2898000 },
+        { "kelas": 4, "nominal": 2985000 },
+        { "kelas": 5, "nominal": 3134250 },
+        { "kelas": 6, "nominal": 3510400 },
+        { "kelas": 7, "nominal": 3915950 },
+        { "kelas": 8, "nominal": 4595150 },
+        { "kelas": 9, "nominal": 5079200 },
+        { "kelas": 10, "nominal": 5979200 },
+        { "kelas": 11, "nominal": 8757600 },
+        { "kelas": 12, "nominal": 9896000 },
+        { "kelas": 13, "nominal": 10936000 },
+        { "kelas": 14, "nominal": 17064000 },
+        { "kelas": 15, "nominal": 19280000 },
+        { "kelas": 16, "nominal": 27577500 },
+        { "kelas": 17, "nominal": 33240000 }
+      ],
+      "formasi": {
+        "Pranata Komputer Ahli Pertama": {
+          "kelas": 8,
+          "status": "terverifikasi",
+          "dasar": "Kepmendikdasmen 128/2026"
+        },
+        "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI": {
+          "kelas": 7,
+          "status": "perkiraan",
+          "dasar": "Kelas jabatan pelaksana 7 mengikuti daftar jabatan pelaksana; dokumen Kemendikdasmen khusus jabatan ini belum ditemukan."
+        }
+      }
+    },
+    "Kementerian Hukum": {
+      "singkatan": "Kemenkum",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Permenkum 38/2025 — Jabatan dan kelas jabatan",
+          "url": "https://peraturan.go.id/id/permenkum-no-38-tahun-2025"
+        },
+        {
+          "judul": "Permenkum 39/2025 — Kelas jabatan dan besaran tukin",
+          "url": "https://peraturan.bpk.go.id/Download/414643/Permenkum%20Nomor%2039%20Tahun%202025.pdf"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2531250 },
+        { "kelas": 2, "nominal": 2708250 },
+        { "kelas": 3, "nominal": 2898000 },
+        { "kelas": 4, "nominal": 2985000 },
+        { "kelas": 5, "nominal": 3134250 },
+        { "kelas": 6, "nominal": 3510400 },
+        { "kelas": 7, "nominal": 3915950 },
+        { "kelas": 8, "nominal": 4595150 },
+        { "kelas": 9, "nominal": 5079200 },
+        { "kelas": 10, "nominal": 5979200 },
+        { "kelas": 11, "nominal": 8757600 },
+        { "kelas": 12, "nominal": 9896000 },
+        { "kelas": 13, "nominal": 10936000 },
+        { "kelas": 14, "nominal": 17064000 },
+        { "kelas": 15, "nominal": 19280000 },
+        { "kelas": 16, "nominal": 27577500 },
+        { "kelas": 17, "nominal": 33240000 }
+      ],
+      "formasi": {
+        "Pranata Komputer Ahli Pertama": {
+          "kelas": 8,
+          "status": "terverifikasi",
+          "dasar": "Permenkum 38/2025; nominal kelas 8 pada Permenkum 39/2025"
+        }
+      }
+    },
+    "Kementerian Imigrasi dan Pemasyarakatan": {
+      "singkatan": "Imipas",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 30/2025 — Tukin pegawai Imipas",
+          "url": "https://peraturan.bpk.go.id/Download/401570/Perpres%20Nomor%2030%20Tahun%202025.pdf"
+        },
+        {
+          "judul": "Permen Imipas 3/2026 — Jabatan dan kelas jabatan",
+          "url": "https://peraturan.bpk.go.id/Download/416310/Permen_Nomor3_Tahun2026.pdf"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2531250 },
+        { "kelas": 2, "nominal": 2708250 },
+        { "kelas": 3, "nominal": 2898000 },
+        { "kelas": 4, "nominal": 2985000 },
+        { "kelas": 5, "nominal": 3134250 },
+        { "kelas": 6, "nominal": 3510400 },
+        { "kelas": 7, "nominal": 3915950 },
+        { "kelas": 8, "nominal": 4595150 },
+        { "kelas": 9, "nominal": 5079200 },
+        { "kelas": 10, "nominal": 5979200 },
+        { "kelas": 11, "nominal": 8757600 },
+        { "kelas": 12, "nominal": 9896000 },
+        { "kelas": 13, "nominal": 10936000 },
+        { "kelas": 14, "nominal": 17064000 },
+        { "kelas": 15, "nominal": 19280000 },
+        { "kelas": 16, "nominal": 27577500 },
+        { "kelas": 17, "nominal": 33240000 }
+      ],
+      "formasi": {
+        "Analis Keimigrasian Ahli Pertama": {
+          "kelas": 8,
+          "status": "terverifikasi",
+          "dasar": "Permen Imipas 3/2026"
+        }
+      }
+    },
+    "Kementerian Kehutanan": {
+      "singkatan": "Kemenhut",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Permenhut 5/2026 — Tata cara pemberian tukin",
+          "url": "https://peraturan.bpk.go.id/Details/350456/permenhut-no-5-tahun-2026"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2531250 },
+        { "kelas": 2, "nominal": 2708250 },
+        { "kelas": 3, "nominal": 2898000 },
+        { "kelas": 4, "nominal": 2985000 },
+        { "kelas": 5, "nominal": 3134250 },
+        { "kelas": 6, "nominal": 3510400 },
+        { "kelas": 7, "nominal": 3915950 },
+        { "kelas": 8, "nominal": 4595150 },
+        { "kelas": 9, "nominal": 5079200 },
+        { "kelas": 10, "nominal": 5979200 },
+        { "kelas": 11, "nominal": 8757600 },
+        { "kelas": 12, "nominal": 9896000 },
+        { "kelas": 13, "nominal": 10936000 },
+        { "kelas": 14, "nominal": 17064000 },
+        { "kelas": 15, "nominal": 19280000 },
+        { "kelas": 16, "nominal": 27577500 },
+        { "kelas": 17, "nominal": 33240000 }
+      ],
+      "formasi": {
+        "Arsiparis Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas 8 konsisten di beberapa daftar kelas jabatan K/L; dokumen kelas jabatan Kemenhut belum ditemukan."
+        },
+        "Pranata Komputer Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas 8 konsisten di beberapa daftar kelas jabatan K/L; dokumen kelas jabatan Kemenhut belum ditemukan."
+        }
+      }
+    }
+  }
+}

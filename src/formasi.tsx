@@ -8,9 +8,10 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 import { useEffect, useMemo, useState } from "react";
-import { FormProfil, InputPelamar, IsiDetail, judulJenis, Kolom, LABEL, LabelJabatan, LabelStatus, PanelDetail, rupiah } from "./bagian.tsx";
+import { FormProfil, InputPelamar, IsiDetail, judulJenis, Kolom, LABEL, LabelJabatan, LabelStatus, PanelDetail, rentangRupiah, rupiah } from "./bagian.tsx";
 import { rapikanLokasi } from "./riwayat.ts";
 import { cakupan, CAKUPAN, JENIS_JABATAN, jenisJabatan, jenisSkb, SKB, teksRasio, type Cakupan, type JenisJabatan, type JenisSkb, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
+import { tukinCpns, tukinFormasi, type NilaiTukin, type Tukin } from "./tukin.ts";
 
 export type Baris = Formasi & { hasil: Hasil; pelamar: string; rasio: number | undefined; baruBerubah: "baru" | "berubah" | undefined };
 
@@ -22,7 +23,8 @@ const URUTAN: { nilai: string; teks: string; id: string; desc: boolean }[] = [
   { nilai: "jumlah-desc", teks: "Kursi terbanyak", id: "jumlah", desc: true },
   { nilai: "jumlah-asc", teks: "Kursi paling sedikit", id: "jumlah", desc: false },
   { nilai: "prodi-asc", teks: "Prodi paling sedikit", id: "prodi", desc: false },
-  { nilai: "gajiMax-desc", teks: "Gaji tertinggi", id: "gajiMax", desc: true },
+  { nilai: "penghasilan-desc", teks: "Penghasilan tertinggi", id: "penghasilan", desc: true },
+  { nilai: "tukin-desc", teks: "Tukin tertinggi", id: "tukin", desc: true },
   { nilai: "instansi-asc", teks: "Instansi A–Z", id: "instansi", desc: false },
   { nilai: "rasio-asc", teks: "Rasio paling longgar", id: "rasio", desc: false },
 ];
@@ -47,9 +49,84 @@ function useLayarLebar() {
 
 const total = (daftar: Baris[]) => daftar.reduce((n, b) => n + b.jumlah, 0);
 
+function BadgeTukin({ nilai }: { nilai: NilaiTukin }) {
+  if (nilai.jenis === "belum") return null;
+  return <span className="rounded-md border border-line px-2 py-0.5">Tukin {rupiah(nilai.cpns)}</span>;
+}
+
+function SelTukin({ nilai }: { nilai: NilaiTukin }) {
+  if (nilai.jenis === "belum") {
+    return <span className="text-ink-2" title="Kelas jabatan formasi ini belum dipetakan">—</span>;
+  }
+  return (
+    <span className="whitespace-nowrap" title={`Tukin PNS ${rupiah(nilai.pns)} · kelas ${nilai.kelas} · ${nilai.status}`}>
+      {rupiah(nilai.cpns)}
+      {nilai.status === "perkiraan" && (
+        <span className="ml-0.5 align-super text-[10px] text-warn" title="Kelas jabatan masih perkiraan">*</span>
+      )}
+    </span>
+  );
+}
+
+function BagianTukinInstansi({ tukin }: { tukin: Tukin }) {
+  const daftar = Object.entries(tukin.instansi).filter(([, i]) => i.tabel.length > 0);
+  if (daftar.length === 0) return null;
+  return (
+    <details className="kartu">
+      <summary className="-m-2 rounded-lg p-2 font-semibold transition-colors hover:bg-soft hover:text-accent">
+        Tabel tukin per instansi
+        <span className="ml-2 text-sm font-normal text-ink-2">klik untuk buka</span>
+      </summary>
+      <p className="mt-2 text-xs text-ink-2">
+        Nominal tukin PNS 100% per bulan sebelum pajak. CPNS menerima 80%. Sumber: Perpres tukin masing-masing instansi.
+      </p>
+      <div className="mt-2 grid gap-2">
+        {daftar.map(([instansi, i]) => (
+          <details key={instansi} className="rounded-lg border border-line px-3 py-2">
+            <summary className="cursor-pointer text-sm font-medium">
+              {i.singkatan ?? instansi}
+              <span className="ml-1 font-normal text-ink-2">· {i.tabel.length} kelas</span>
+            </summary>
+            <table className="mt-2 w-full text-left text-xs tabular-nums">
+              <thead>
+                <tr className="text-ink-2">
+                  <th className="py-1 pr-3 font-medium">Kelas</th>
+                  <th className="py-1 pr-3 font-medium">PNS</th>
+                  <th className="py-1 font-medium">CPNS 80%</th>
+                </tr>
+              </thead>
+              <tbody>
+                {i.tabel.map((r) => (
+                  <tr key={r.kelas} className="border-t border-line">
+                    <td className="py-1 pr-3">{r.kelas}</td>
+                    <td className="py-1 pr-3">{rupiah(r.nominal)}</td>
+                    <td className="py-1">{rupiah(tukinCpns(r.nominal))}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {i.dasarHukum.length > 0 && (
+              <ul className="mt-1 grid gap-0.5 text-xs">
+                {i.dasarHukum.map((s) => (
+                  <li key={s.url}>
+                    <a className="text-accent underline" href={s.url} target="_blank" rel="noreferrer">
+                      {s.judul}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </details>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 export function BagianFormasi({
   semua,
   syarat,
+  tukin,
   semuaInstansi,
   profil,
   ubahProfil,
@@ -57,6 +134,7 @@ export function BagianFormasi({
 }: {
   semua: Baris[];
   syarat: Record<string, Syarat>;
+  tukin: Tukin | null;
   semuaInstansi: { instansi: string; totalKursi: number }[];
   profil: Profil;
   ubahProfil: (p: Profil) => void;
@@ -99,7 +177,7 @@ export function BagianFormasi({
             {row.original.baruBerubah && <span className="ml-2 rounded-md bg-date px-1.5 py-0.5 text-[10px] font-semibold whitespace-nowrap text-surface">{row.original.baruBerubah === "baru" ? "Baru ditambahkan" : "Baru berubah"}</span>}
             {/* di layar kecil kolom lain disembunyikan, ringkasannya ditaruh di sini */}
             <p className="text-xs text-ink-2 md:hidden">
-              {nama(row.original.instansi)} · {judulJenis(row.original.jenis)} · {rapikanLokasi(row.original.penempatan)} · {rupiah(row.original.gajiMin)} - {rupiah(row.original.gajiMax)}
+              {nama(row.original.instansi)} · {judulJenis(row.original.jenis)} · {rapikanLokasi(row.original.penempatan)} · {rentangRupiah(row.original.gajiMin, row.original.gajiMax)}
             </p>
           </>
         ),
@@ -118,8 +196,18 @@ export function BagianFormasi({
         },
       },
       { id: "penempatan", header: "Penempatan", accessorFn: (b) => rapikanLokasi(b.penempatan) },
-      { id: "gajiMin", header: "Gaji min", accessorFn: (b) => b.gajiMin ?? 0, cell: ({ row }) => rupiah(row.original.gajiMin), sortDescFirst: true },
-      { id: "gajiMax", header: "Gaji max", accessorFn: (b) => b.gajiMax ?? 0, cell: ({ row }) => rupiah(row.original.gajiMax), sortDescFirst: true },
+      { id: "penghasilan", header: "Penghasilan", accessorFn: (b) => b.gajiMax ?? 0, cell: ({ row }) => <span className="whitespace-nowrap">{rentangRupiah(row.original.gajiMin, row.original.gajiMax)}</span>, sortDescFirst: true },
+      {
+        id: "tukin",
+        header: "Tukin CPNS",
+        accessorFn: (b) => {
+          const t = tukinFormasi(tukin, b.instansi, b.jabatan);
+          return t.jenis === "nominal" ? t.cpns : undefined;
+        },
+        sortUndefined: "last",
+        sortDescFirst: true,
+        cell: ({ row }) => <SelTukin nilai={tukinFormasi(tukin, row.original.instansi, row.original.jabatan)} />,
+      },
       {
         id: "skb",
         header: "SKB",
@@ -142,7 +230,7 @@ export function BagianFormasi({
       },
       { id: "status", header: "Status", accessorFn: (b) => LABEL[b.hasil.status].teks, cell: ({ row }) => <LabelStatus status={row.original.hasil.status} /> },
     ],
-    [syarat],
+    [syarat, tukin],
   );
 
   const tabel = useReactTable({
@@ -263,7 +351,7 @@ export function BagianFormasi({
             ))}
           </select>
         </Kolom>
-        <Kolom label="Gaji max minimal">
+        <Kolom label="Penghasilan max minimal">
           <select className="isian" value={filter.gaji} onChange={aturFilter("gaji")}>
             <option value="">Semua</option>
             {[9, 11, 15, 18].map((g) => (
@@ -376,7 +464,8 @@ export function BagianFormasi({
                       {SKB[jenisSkb(syarat[b.instansi])]}
                     </span>
                     <span className="rounded-md border border-line px-2 py-0.5">{b.jumlah} kebutuhan</span>
-                    <span className="rounded-md border border-line px-2 py-0.5">{rupiah(b.gajiMin)} - {rupiah(b.gajiMax)}</span>
+                    <span className="rounded-md border border-line px-2 py-0.5">{rentangRupiah(b.gajiMin, b.gajiMax)}</span>
+                    <BadgeTukin nilai={tukinFormasi(tukin, b.instansi, b.jabatan)} />
                     {b.rasio !== undefined && <span className="rounded-md border border-line px-2 py-0.5">{teksRasio(b.rasio)}</span>}
                   </span>
                   <span className="flex items-center justify-between gap-2">
@@ -391,7 +480,7 @@ export function BagianFormasi({
           </ul>
           <div className="kartu hidden p-0 lg:block lg:max-h-[75vh] lg:overflow-y-auto">
             {terpilih ? (
-              <IsiDetail key={terpilih.kunci} formasi={terpilih} hasil={terpilih.hasil} syarat={syarat[terpilih.instansi]}>
+              <IsiDetail key={terpilih.kunci} formasi={terpilih} hasil={terpilih.hasil} syarat={syarat[terpilih.instansi]} tukin={tukin}>
                 {detail(terpilih)}
               </IsiDetail>
             ) : (
@@ -432,7 +521,7 @@ export function BagianFormasi({
                   onClick={(e) => !(e.target as HTMLElement).closest("input, button, a") && setPilih(r.original.kunci)}
                 >
                   {r.getVisibleCells().map((c) => (
-                    <td key={c.id} className={`px-3 py-2 align-top ${c.column.id === "jabatan" ? "w-full md:w-auto" : ""} ${tampil(c.column.id)} ${["jumlah", "gajiMin", "gajiMax"].includes(c.column.id) ? "whitespace-nowrap tabular-nums" : ""}`}>
+                    <td key={c.id} className={`px-3 py-2 align-top ${c.column.id === "jabatan" ? "w-full md:w-auto" : ""} ${tampil(c.column.id)} ${["jumlah", "penghasilan", "tukin"].includes(c.column.id) ? "whitespace-nowrap tabular-nums" : ""}`}>
                       {flexRender(c.column.columnDef.cell, c.getContext())}
                     </td>
                   ))}
@@ -444,8 +533,14 @@ export function BagianFormasi({
       )}
 
       <p className="text-xs text-ink-2">
+        Tukin CPNS adalah 80% dari tukin PNS kelas jabatannya. Tanda <span className="font-semibold">*</span> berarti kelas jabatannya
+        masih perkiraan; <span className="font-semibold">—</span> berarti kelas jabatan formasi itu belum dipetakan dari dokumen resmi.
+        Tukin bukan tambahan: penghasilan SSCASN sudah mencakup tunjangan, dan realisasi tukin mengikuti capaian kinerja bulanan.
+      </p>
+
+      <p className="text-xs text-ink-2">
         Makin sedikit prodi yang diterima, makin sempit kelompok pesaingnya. Ini petunjuk saja: jumlah pelamar sebenarnya juga dipengaruhi
-        popularitas prodi, penempatan, dan gaji.
+        popularitas prodi, penempatan, dan penghasilan.
       </p>
 
       <p className="text-xs text-ink-2">
@@ -481,8 +576,10 @@ export function BagianFormasi({
         </ul>
       </section>
 
+      {tukin && <BagianTukinInstansi tukin={tukin} />}
+
       {terpilih && !panelSamping && (
-        <PanelDetail key={terpilih.kunci} formasi={terpilih} hasil={terpilih.hasil} syarat={syarat[terpilih.instansi]} tutup={() => setPilih(null)}>
+        <PanelDetail key={terpilih.kunci} formasi={terpilih} hasil={terpilih.hasil} syarat={syarat[terpilih.instansi]} tukin={tukin} tutup={() => setPilih(null)}>
           {detail(terpilih)}
         </PanelDetail>
       )}
