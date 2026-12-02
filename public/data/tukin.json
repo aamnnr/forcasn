@@ -6,7 +6,8 @@
     "Tukin dibayar berdasarkan capaian kinerja bulanan, sehingga realisasi bisa lebih rendah.",
     "Penghasilan SSCASN sudah mencakup tunjangan; jangan menjumlahkan tukin ke penghasilan.",
     "Status terverifikasi berarti kelas jabatan disebut dokumen resmi instansi itu sendiri; perkiraan berarti kelas diambil dari dokumen resmi instansi lain dan belum dikonfirmasi untuk instansi ini.",
-    "Angka hanya diisi bila ada Perpres/Peraturan tukin atau dokumen kelas jabatan resmi."
+    "Angka hanya diisi bila ada Perpres/Peraturan tukin atau dokumen kelas jabatan resmi.",
+    "Tautan peraturan.go.id untuk Perpres 74/2025 dan 29/2025 belum tersedia; dasar hukumnya dikutip lewat peraturan pelaksana resmi instansi."
   ],
   "instansi": {
     "Badan Pusat Statistik": {
@@ -230,12 +231,12 @@
       "status": "sebagian",
       "dasarHukum": [
         {
-          "judul": "Perpres 74/2025 — Tukin pegawai BGN",
-          "url": "https://peraturan.go.id/id/perpres-no-74-tahun-2025"
+          "judul": "Peraturan BGN 4/2025 — Tata cara pemberian tukin (dasar: Perpres 74/2025)",
+          "url": "https://peraturan.bpk.go.id/Download/390902/perbagi-no-4-tahun-2025.pdf"
         },
         {
-          "judul": "Peraturan BGN 4/2025 — Tata cara pemberian tukin",
-          "url": "https://peraturan.bpk.go.id/Download/390902/perbagi-no-4-tahun-2025.pdf"
+          "judul": "Peraturan BGN 12/2026 — Perubahan tata cara pemberian tukin",
+          "url": "https://peraturan.bpk.go.id/Details/358823/peraturan-bgn-no-12-tahun-2026-tata-cara-pemberian-tunjangan-kinerja-pegawai-di"
         }
       ],
       "tabel": [
@@ -425,15 +426,11 @@
       "status": "lengkap",
       "dasarHukum": [
         {
-          "judul": "Perpres 29/2025 — Tukin pegawai Kemenham",
-          "url": "https://peraturan.go.id/id/perpres-no-29-tahun-2025"
-        },
-        {
           "judul": "Permenham 2/2026 — Jabatan dan kelas jabatan",
           "url": "https://peraturan.go.id/id/permenham-no-2-tahun-2026"
         },
         {
-          "judul": "Permenham 8/2025 — Tata cara pemberian tukin",
+          "judul": "Permenham 8/2025 — Pelaksanaan pemberian tukin (dasar: Perpres 29/2025)",
           "url": "https://peraturan.go.id/id/permenham-no-8-tahun-2025"
         }
       ],
