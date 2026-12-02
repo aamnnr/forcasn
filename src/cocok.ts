@@ -6,6 +6,8 @@ export type Formasi = {
   kunci: string;
   instansi: string;
   jabatan: string;
+  /** kode SSCASN: JF = jabatan fungsional, JP = jabatan pelaksana */
+  kodeJabatan?: string;
   jenis: string;
   penempatan: string;
   jumlah: number;
@@ -176,6 +178,35 @@ export const rapikanProdi = (s: string) =>
     .map((kata, i) => (i === 0 ? kata : kata.charAt(0) + kata.slice(1).toLowerCase()))
     .join(" ")
     .replace(/ Dan /g, " dan ");
+
+export type JenisJabatan = "fungsional" | "pelaksana" | "lainnya";
+
+export const JENIS_JABATAN: Record<JenisJabatan, string> = {
+  fungsional: "Fungsional",
+  pelaksana: "Pelaksana",
+  lainnya: "Jenis belum diketahui",
+};
+
+const JENJANG = /\b(Ahli Pertama|Ahli Muda|Ahli Madya|Ahli Utama|Terampil|Mahir|Penyelia)\b/i;
+
+/**
+ * Jenis jabatan dari kode SSCASN: prefix JF = fungsional, JP = pelaksana.
+ * Bila kode kosong, nama dipakai sebagai cadangan. Nama yang tidak bisa dipastikan
+ * dibiarkan "lainnya" daripada ditebak.
+ */
+export function jenisJabatan(kode: string | undefined, nama = ""): JenisJabatan {
+  const k = (kode ?? "").trim().toUpperCase();
+  if (k.startsWith("JF")) return "fungsional";
+  if (k.startsWith("JP")) return "pelaksana";
+  const n = nama.trim();
+  if (JENJANG.test(n)) return "fungsional";
+  // jabatan pelaksana di SSCASN ditulis seluruhnya kapital tanpa jenjang
+  if (/[A-Z]/.test(n) && n === n.toUpperCase()) return "pelaksana";
+  return "lainnya";
+}
+
+/** "Pranata Komputer Ahli Pertama" menjadi "Ahli Pertama"; kosong bila tidak berjenjang. */
+export const jenjangJabatan = (nama: string) => nama.match(JENJANG)?.[1];
 
 export type Skb = {
   jenis: "cat" | "campuran" | null;

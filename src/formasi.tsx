@@ -8,13 +8,13 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 import { useEffect, useMemo, useState } from "react";
-import { FormProfil, InputPelamar, IsiDetail, judulJenis, Kolom, LABEL, LabelStatus, PanelDetail, rupiah } from "./bagian.tsx";
+import { FormProfil, InputPelamar, IsiDetail, judulJenis, Kolom, LABEL, LabelJabatan, LabelStatus, PanelDetail, rupiah } from "./bagian.tsx";
 import { rapikanLokasi } from "./riwayat.ts";
-import { cakupan, CAKUPAN, jenisSkb, SKB, teksRasio, type Cakupan, type JenisSkb, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
+import { cakupan, CAKUPAN, JENIS_JABATAN, jenisJabatan, jenisSkb, SKB, teksRasio, type Cakupan, type JenisJabatan, type JenisSkb, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
 
 export type Baris = Formasi & { hasil: Hasil; pelamar: string; rasio: number | undefined; baruBerubah: "baru" | "berubah" | undefined };
 
-const FILTER_KOSONG = { cari: "", instansi: "", jenis: "", status: "", gaji: "", prodi: "", skb: "" };
+const FILTER_KOSONG = { cari: "", instansi: "", jenis: "", jabatan: "", status: "", gaji: "", prodi: "", skb: "" };
 const DI_HP = ["jabatan", "jumlah", "status"];
 const tampil = (id: string) => (DI_HP.includes(id) ? "" : "hidden md:table-cell");
 
@@ -76,6 +76,7 @@ export function BagianFormasi({
         (!q || `${b.instansi} ${nama(b.instansi)} ${b.jabatan} ${b.penempatan}`.toLowerCase().includes(q)) &&
         (!filter.instansi || b.instansi === filter.instansi) &&
         (!filter.jenis || b.jenis === filter.jenis) &&
+        (!filter.jabatan || jenisJabatan(b.kodeJabatan, b.jabatan) === filter.jabatan) &&
         (!filter.status || b.hasil.status === filter.status) &&
         (!filter.gaji || (b.gajiMax ?? 0) >= Number(filter.gaji)) &&
         (!filter.prodi || cakupan(b.pendidikan)?.kelompok === filter.prodi) &&
@@ -94,6 +95,7 @@ export function BagianFormasi({
             <button type="button" className="cursor-pointer text-left font-medium text-accent underline-offset-2 hover:underline" onClick={() => setPilih(row.original.kunci)}>
               {row.original.jabatan}
             </button>
+            <LabelJabatan kode={row.original.kodeJabatan} nama={row.original.jabatan} kelas="ml-2 align-middle text-[10px]" />
             {row.original.baruBerubah && <span className="ml-2 rounded-md bg-date px-1.5 py-0.5 text-[10px] font-semibold whitespace-nowrap text-surface">{row.original.baruBerubah === "baru" ? "Baru ditambahkan" : "Baru berubah"}</span>}
             {/* di layar kecil kolom lain disembunyikan, ringkasannya ditaruh di sini */}
             <p className="text-xs text-ink-2 md:hidden">
@@ -244,6 +246,15 @@ export function BagianFormasi({
             ))}
           </select>
         </Kolom>
+        <Kolom label="Jenis jabatan">
+          <select className="isian" value={filter.jabatan} onChange={aturFilter("jabatan")}>
+            <option value="">Semua</option>
+            {(Object.keys(JENIS_JABATAN) as JenisJabatan[]).map((k) => {
+              const n = semua.filter((b) => jenisJabatan(b.kodeJabatan, b.jabatan) === k).length;
+              return n > 0 && <option key={k} value={k}>{JENIS_JABATAN[k]} ({n})</option>;
+            })}
+          </select>
+        </Kolom>
         <Kolom label="Status">
           <select className="isian" value={filter.status} onChange={aturFilter("status")}>
             <option value="">Semua</option>
@@ -355,6 +366,7 @@ export function BagianFormasi({
                       </span>
                     )}
                     <span className="rounded-md bg-soft px-2 py-0.5 text-accent">{judulJenis(b.jenis)}</span>
+                    <LabelJabatan kode={b.kodeJabatan} nama={b.jabatan} kelas="text-xs" />
                     {cakupan(b.pendidikan) && (
                       <span className={`rounded-md px-2 py-0.5 ${cakupan(b.pendidikan)!.kelompok === "khusus" ? "bg-brand-tua text-white" : "border border-line"}`}>
                         {cakupan(b.pendidikan)!.teks}

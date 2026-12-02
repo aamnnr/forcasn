@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { cakupan, jenisSkb, nilai, PROFIL_KOSONG, rapikanProdi, rasio, teksRasio, type Formasi, type Syarat } from "../src/cocok.ts";
+import { cakupan, jenisJabatan, jenisSkb, jenjangJabatan, nilai, PROFIL_KOSONG, rapikanProdi, rasio, teksRasio, type Formasi, type Syarat } from "../src/cocok.ts";
 
 const baca = (n: string) => JSON.parse(readFileSync(new URL(`../public/data/${n}`, import.meta.url), "utf8"));
 const syarat: Record<string, Syarat> = baca("syarat.json").instansi;
@@ -77,6 +77,17 @@ test("cakupan pendidikan", () => {
   assert.equal(cakupan(["a", "b"])?.kelompok, "sedikit");
   assert.equal(cakupan(Array(6).fill("a"))?.kelompok, "banyak");
   assert.equal(rapikanProdi("D-IV TEKNIK KOMPUTER DAN INFORMATIKA"), "D-IV Teknik Komputer dan Informatika");
+});
+
+test("jenis jabatan dari kode SSCASN dan cadangan nama", () => {
+  assert.equal(jenisJabatan("JF0010504", "Pranata Komputer Ahli Pertama"), "fungsional");
+  assert.equal(jenisJabatan("JP4291044", "PENELAAH TEKNIS KEBIJAKAN"), "pelaksana");
+  // kode kosong: nama dipakai sebagai cadangan
+  assert.equal(jenisJabatan(undefined, "Auditor Ahli Pertama"), "fungsional");
+  assert.equal(jenisJabatan(undefined, "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI"), "pelaksana");
+  assert.equal(jenisJabatan(undefined, "Nama Jabatan Baru"), "lainnya");
+  assert.equal(jenjangJabatan("Pranata Komputer Ahli Pertama"), "Ahli Pertama");
+  assert.equal(jenjangJabatan("PENELAAH TEKNIS KEBIJAKAN"), undefined);
 });
 
 test("jenis SKB tiap instansi, dan bobot komponennya genap 100", () => {

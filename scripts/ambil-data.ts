@@ -13,6 +13,8 @@ type Mentah = {
   instansi: string;
   nama_event: string;
   nama_jabatan: string;
+  // prefix JF = jabatan fungsional, JP = jabatan pelaksana
+  jabatan_kode?: string | null;
   jenis_formasi: string;
   nama_pendidikan: string | null;
   lokasi_formasi: string;
@@ -109,6 +111,7 @@ const formasi = nasional
     kunci: [r.instansi, r.nama_jabatan, r.jenis_formasi, r.lokasi_formasi].join(" | "),
     instansi: r.instansi,
     jabatan: r.nama_jabatan,
+    kodeJabatan: r.jabatan_kode ?? undefined,
     jenis: r.jenis_formasi,
     penempatan: r.lokasi_formasi,
     jumlah: r.jumlah,

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { syaratDariDokumen } from "./dokumen.ts";
 import { TEKS_PANTAU } from "./pantau.ts";
 import { rapikanLokasi } from "./riwayat.ts";
-import { cakupan, jenisSkb, PROFIL_KOSONG, rapikanProdi, SKB, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
+import { cakupan, JENIS_JABATAN, jenisJabatan, jenisSkb, jenjangJabatan, PROFIL_KOSONG, rapikanProdi, SKB, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
 
 export const rupiah = (n: number | null) =>
   n === null ? "-" : `${(n / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt`;
@@ -25,6 +25,18 @@ export function LabelStatus({ status }: { status: Status }) {
         {l.tanda}
       </span>
       {l.teks}
+    </span>
+  );
+}
+
+/** Badge jenis jabatan: fungsional berjenjang, pelaksana tanpa jenjang. */
+export function LabelJabatan({ kode, nama, kelas = "" }: { kode?: string; nama: string; kelas?: string }) {
+  const jenis = jenisJabatan(kode, nama);
+  const warna =
+    jenis === "fungsional" ? "border-brand text-accent" : jenis === "pelaksana" ? "border-line text-ink-2" : "border-warn text-warn";
+  return (
+    <span className={`inline-flex items-center rounded-md border px-1.5 py-0.5 font-semibold whitespace-nowrap ${warna} ${kelas}`}>
+      {JENIS_JABATAN[jenis]}
     </span>
   );
 }
@@ -159,6 +171,10 @@ export function FormProfil({ profil, ubah }: { profil: Profil; ubah: (p: Profil)
 type PropDetail = { formasi: Formasi; hasil: Hasil; syarat: Syarat | undefined; children?: ReactNode };
 
 export function IsiDetail({ formasi, hasil, syarat, children, aksi }: PropDetail & { aksi?: ReactNode }) {
+  const jenis = jenisJabatan(formasi.kodeJabatan, formasi.jabatan);
+  const jenjang = jenjangJabatan(formasi.jabatan);
+  const labelJabatan =
+    jenis === "lainnya" ? JENIS_JABATAN.lainnya : `${JENIS_JABATAN[jenis]}${jenjang ? ` (${jenjang})` : ""}`;
   return (
     <div className="grid gap-4 p-5">
       <div className="flex items-start justify-between gap-3">
@@ -171,6 +187,7 @@ export function IsiDetail({ formasi, hasil, syarat, children, aksi }: PropDetail
       <dl className="grid grid-cols-2 gap-3 text-sm">
         {[
           ["Jenis formasi", judulJenis(formasi.jenis)],
+          ["Jenis jabatan", labelJabatan],
           ["Jumlah kebutuhan", `${formasi.jumlah} kursi`],
           ["Penempatan", rapikanLokasi(formasi.penempatan)],
           ["Penghasilan", `${rupiah(formasi.gajiMin)} - ${rupiah(formasi.gajiMax)}`],
