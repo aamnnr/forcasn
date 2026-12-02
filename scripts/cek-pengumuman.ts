@@ -4,10 +4,23 @@
 // Sertifikat TLS tetap diperiksa; situs yang sertifikatnya bermasalah dicatat sebagai gagal.
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
+import { rootCertificates, setDefaultCACertificates } from "node:tls";
 import { gabungStatus, statusBerkas, type Pemantauan } from "../src/pantau.ts";
 
 const DIR = new URL("../public/data/", import.meta.url);
 type Berkas = { judul: string; url: string; sidik?: string };
+
+// Sebagian situs instansi memblokir permintaan tanpa User-Agent peramban.
+const PERAMBAN = {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  Accept: "application/pdf,*/*",
+};
+
+// casn.kemendikdasmen.go.id tidak mengirim sertifikat antara DigiCert, sehingga rantai TLS
+// gagal diverifikasi. Sertifikat antara publik itu ditambahkan sebagai CA tambahan; sertifikat
+// situs tetap diverifikasi terhadap rantai tersebut.
+const antara = await readFile(new URL("./sertifikat/digicert-global-g2.pem", import.meta.url), "utf8");
+if (typeof setDefaultCACertificates === "function") setDefaultCACertificates([...rootCertificates, antara]);
 
 const syarat = JSON.parse(await readFile(new URL("syarat.json", DIR), "utf8")) as {
   instansi: Record<string, { pantau?: Berkas[] }>;
@@ -15,7 +28,7 @@ const syarat = JSON.parse(await readFile(new URL("syarat.json", DIR), "utf8")) a
 
 async function sidik(url: string): Promise<{ sidik?: string; alasan?: string }> {
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+    const res = await fetch(url, { headers: PERAMBAN, signal: AbortSignal.timeout(60_000) });
     if (!res.ok) return { alasan: `HTTP ${res.status}` };
     const isi = Buffer.from(await res.arrayBuffer());
     // halaman galat sering dikirim dengan status 200; hanya PDF sungguhan yang dibandingkan
