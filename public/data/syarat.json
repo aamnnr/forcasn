@@ -1,5 +1,5 @@
 {
-  "dibacaPada": "2026-11-30",
+  "dibacaPada": "2026-12-02",
   "pendaftaran": {
     "mulai": "2026-11-27",
     "tutup": "2026-12-21"
@@ -766,6 +766,420 @@
         {
           "judul": "Situs Kemenimipas (gagal dibuka, 504)",
           "url": "https://kemenimipas.go.id/"
+        }
+      ]
+    },
+    "Badan Intelijen Negara": {
+      "singkatan": "BIN",
+      "ipkMin": {
+        "umum": 3.3,
+        "khusus": 3.3
+      },
+      "akreditasiMin": 1,
+      "tinggiMin": {
+        "L": 160,
+        "P": 155
+      },
+      "cekManual": [
+        "IPK 3,50 bila lulusan PTS selain Akreditasi Unggul"
+      ],
+      "ringkasan": {
+        "IPK minimal": "3,30 skala 4,00 untuk lulusan PTN/PTS Akreditasi Unggul; 3,50 untuk PTS selain Unggul. SLTA/sederajat: rata-rata ijazah minimal 90.",
+        "Akreditasi": "PT dan/atau prodi terakreditasi BAN-PT/LAMPTKes pada saat kelulusan.",
+        "Bahasa Inggris": "Tidak ada skor TOEFL/IELTS; formasi tertentu dapat mensyaratkan kemampuan bahasa Inggris di lampiran.",
+        "Fisik": "Sehat jasmani dan rohani, tidak buta warna, kacamata maksimal +1,0/-1,0; tinggi pria minimal 160 cm dan wanita minimal 155 cm dengan berat badan ideal; tidak bertato/tindik kecuali ketentuan agama/adat; BPJS Kesehatan aktif.",
+        "Penempatan": "Seluruh wilayah NKRI atau negara lain yang ditentukan BIN.",
+        "Ikatan dan sanksi": "Belum pernah menikah dan bersedia tidak menikah selama berstatus CPNS. Denda mundur: Rp50 juta bila lulus lalu mundur, Rp100 juta setelah diangkat CPNS, Rp200 juta setelah Diklat Intelijen.",
+        "Dokumen khusus": "Surat lamaran bermeterai Rp10.000, KTP, pas foto formal 4x6 latar merah, ijazah dan transkrip asli, bukti akreditasi PDDIKTI/BAN-PT, surat keterangan belum menikah dari lurah/kades; SKCK disampaikan saat lulus akhir.",
+        "SKB": "SKB 60%: Tes Psikologi 70%, Tes Kesehatan 25%, Tes Kesegaran Jasmani 5%; ditambah Tes Pendalaman Mental Ideologi (MS/TMS) dan pemeriksaan bakat/minat. Psikologi, kesehatan, dan jasmani bersifat menggugurkan."
+      },
+      "skb": {
+        "jenis": "campuran",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "Tes Psikologi (digital, tertulis, wawancara)",
+            "bobot": 70,
+            "gugur": true,
+            "ket": "nilai 55-64 dipertimbangkan; 1-54 tidak disarankan dan gugur"
+          },
+          {
+            "nama": "Tes Kesehatan (fisik dan jiwa)",
+            "bobot": 25,
+            "gugur": true,
+            "ket": "Status Kesehatan 4 (nilai 1-54) gugur"
+          },
+          {
+            "nama": "Tes Kesegaran Jasmani (garjas A dan B)",
+            "bobot": 5,
+            "gugur": true,
+            "ket": "nilai 40 atau kurang gugur"
+          },
+          {
+            "nama": "Tes Pendalaman Mental Ideologi",
+            "bobot": null,
+            "gugur": true,
+            "ket": "kualitatif Memenuhi Syarat (MS) / Tidak Memenuhi Syarat (TMS)"
+          },
+          {
+            "nama": "Pemeriksaan bakat dan minat",
+            "bobot": null,
+            "gugur": false,
+            "ket": "tidak menggugurkan, hanya bahan pertimbangan"
+          }
+        ],
+        "catatan": "SKB dilaksanakan terpusat di Jakarta."
+      },
+      "tautan": [
+        {
+          "judul": "Pengumuman PENG-01/PANSEL CPNS/XI/2026 (PDF)",
+          "url": "https://www.bin.go.id/Dokumen/DownloadFile?ID=ff356f73-0556-425d-9365-e5df6fe56d44&Extension=.pdf&FileName=ff356f73-0556-425d-9365-e5df6fe56d44"
+        },
+        {
+          "judul": "Berita resmi BIN tentang seleksi CPNS 2026",
+          "url": "https://www.bin.go.id/News/SingleContent/BCEC8FB4-AF6B-4810-8FEC-017B24692C1F"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman PENG-01/PANSEL CPNS/XI/2026 (PDF)",
+          "url": "https://www.bin.go.id/Dokumen/DownloadFile?ID=ff356f73-0556-425d-9365-e5df6fe56d44&Extension=.pdf&FileName=ff356f73-0556-425d-9365-e5df6fe56d44",
+          "sidik": "f4c51e71d5e915e7f14f7f3725a8ddcc220f17fc689571848d03ea65e3746f38"
+        }
+      ]
+    },
+    "Badan Siber dan Sandi Negara": {
+      "singkatan": "BSSN",
+      "ipkMin": {
+        "umum": 0,
+        "khusus": 0
+      },
+      "akreditasiMin": 1,
+      "cekManual": [
+        "Nilai rapor Matematika dan Bahasa Inggris minimal 80,00 semester I-VI (khusus SLTA/sederajat)",
+        "Tidak buta warna parsial maupun total"
+      ],
+      "ringkasan": {
+        "IPK minimal": "Tidak disyaratkan IPK. Untuk SLTA/sederajat: nilai rapor Matematika dan Bahasa Inggris (teori/pengetahuan) masing-masing minimal 80,00 skala 100 semester I-VI.",
+        "Akreditasi": "Tidak disebut syarat akreditasi perguruan tinggi; formasi umum BSSN 2026 untuk lulusan SLTA/sederajat.",
+        "Bahasa Inggris": "Nilai rapor Bahasa Inggris minimal 80,00; tidak ada skor TOEFL/IELTS.",
+        "Fisik": "Sehat jasmani dan rohani; tidak buta warna parsial/total; tidak menggunakan narkotika/psikotropika; bersedia piket 24/7 termasuk hari libur dan hari besar.",
+        "Penempatan": "Seluruh unit organisasi/satuan kerja BSSN di wilayah NKRI atau negara lain yang ditentukan instansi.",
+        "Ikatan dan sanksi": "Bersedia mengabdi pada BSSN dan tidak mengajukan pindah dengan alasan pribadi paling singkat 5 tahun sejak diangkat PNS.",
+        "Dokumen khusus": "Surat lamaran bermeterai, transkrip nilai asli, rapor asli semester I-VI (Matematika dan Bahasa Inggris minimal 80), Surat Keterangan Tidak Buta Warna; penyandang disabilitas: surat dokter dan video singkat.",
+        "SKB": "SKB 60%: CAT BKN (substansi jabatan) 50% dan Seleksi Potensi 50%; Seleksi Kesehatan serta Seleksi Penelitian Personel (Litpers) bersifat menggugurkan."
+      },
+      "skb": {
+        "jenis": "campuran",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "Substansi Jabatan (CAT BKN)",
+            "bobot": 50
+          },
+          {
+            "nama": "Seleksi Potensi",
+            "bobot": 50
+          },
+          {
+            "nama": "Seleksi Kesehatan",
+            "bobot": null,
+            "gugur": true
+          },
+          {
+            "nama": "Seleksi Penelitian Personel (Litpers)",
+            "bobot": null,
+            "gugur": true,
+            "ket": "penelusuran rekam jejak"
+          }
+        ]
+      },
+      "tautan": [
+        {
+          "judul": "Pengumuman PENG.102/BSSN/SU/KP.02.01/11/2026 (PDF)",
+          "url": "https://www.bssn.go.id/media/uploads/2026/11/PUM-Seleksi-Pengadaan-CPNS-BSSN-TA-2026_revisi-BKN.pdf"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman PENG.102/BSSN/SU/KP.02.01/11/2026 (PDF)",
+          "url": "https://www.bssn.go.id/media/uploads/2026/11/PUM-Seleksi-Pengadaan-CPNS-BSSN-TA-2026_revisi-BKN.pdf",
+          "sidik": "1d5531ee51e7b819a69a4d8f9a971a762b48e3fcd538f08070c4d3815db9404c"
+        }
+      ]
+    },
+    "Kementerian Agama": {
+      "singkatan": "Kemenag",
+      "ipkMin": {
+        "umum": 0,
+        "khusus": 0
+      },
+      "akreditasiMin": 1,
+      "cekManual": [
+        "Formasi di UIII wajib IELTS 7.0 / TOEFL iBT 94 / TOEFL ITP 600 / PTE Academic 65"
+      ],
+      "ringkasan": {
+        "IPK minimal": "Tidak ada batas IPK dalam pengumuman; syarat utamanya ijazah dan akreditasi PT/prodi.",
+        "Akreditasi": "PT dan/atau prodi terakreditasi BAN-PT/LAM pada saat kelulusan, dibuktikan dengan tanggal kelulusan di ijazah.",
+        "Bahasa Inggris": "Umumnya tidak disyaratkan. Khusus formasi di Universitas Islam Internasional Indonesia (UIII): IELTS 7.0 / TOEFL iBT 94 / TOEFL ITP 600 / PTE Academic 65.",
+        "Fisik": "Sehat jasmani dan rohani sesuai persyaratan jabatan yang dilamar.",
+        "Penempatan": "Seluruh wilayah NKRI atau negara lain yang ditentukan instansi; unit kerja dan lokasi tercantum pada lampiran formasi.",
+        "Ikatan dan sanksi": "Tidak mengajukan pindah antar unit kerja maupun instansi pemerintah lain dengan alasan pribadi paling singkat 5 tahun sejak diangkat CPNS.",
+        "Dokumen khusus": "Surat lamaran dan pernyataan dari SSCASN bermeterai/e-meterai Rp10.000, transkrip nilai asli, bukti akreditasi BAN-PT, penyetaraan ijazah luar negeri; UIII: sertifikat bahasa; disabilitas: surat dokter dan video; Putra/Putri Papua: akta kelahiran dan surat kepala desa/kepala suku.",
+        "SKB": "SKB 60%: CAT BKN 50%, Praktik dan Sikap Kerja Berwawasan Moderasi Beragama 40%, Wawancara Moderasi Beragama 10%."
+      },
+      "skb": {
+        "jenis": "campuran",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "CAT BKN",
+            "bobot": 50
+          },
+          {
+            "nama": "Praktik dan Sikap Kerja Berwawasan Moderasi Beragama",
+            "bobot": 40
+          },
+          {
+            "nama": "Wawancara Moderasi Beragama",
+            "bobot": 10
+          }
+        ]
+      },
+      "tautan": [
+        {
+          "judul": "Pengumuman 1/SJ/KP.00.1/Peng/11/2026 (PDF)",
+          "url": "https://cms2025.kemenag.go.id/storage/files/Pengumuman%20tentang%20Pengadaan%20Calon%20Pegawai%20Negeri%20Sipil%20Kementerian%20Agama%20Tahun%20Anggaran%202026.pdf"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman 1/SJ/KP.00.1/Peng/11/2026 (PDF)",
+          "url": "https://cms2025.kemenag.go.id/storage/files/Pengumuman%20tentang%20Pengadaan%20Calon%20Pegawai%20Negeri%20Sipil%20Kementerian%20Agama%20Tahun%20Anggaran%202026.pdf",
+          "sidik": "118f3ec2e72ff2f89868ea44fcdfd4b3ab22e5b893c6a10bb37e42c210c94ffe"
+        }
+      ]
+    },
+    "Kementerian Kesehatan": {
+      "singkatan": "Kemkes",
+      "ipkMin": {
+        "umum": 0,
+        "khusus": 0
+      },
+      "akreditasiMin": 1,
+      "cekManual": [
+        "Tidak merokok, termasuk rokok elektrik",
+        "Media sosial wajib publik selama proses seleksi"
+      ],
+      "ringkasan": {
+        "IPK minimal": "Tidak ada batas IPK dalam pengumuman; yang disyaratkan adalah transkrip nilai dan akreditasi PT/prodi.",
+        "Akreditasi": "PT dan/atau prodi terakreditasi BAN-PT/Pusdiknakes/LAMPTKes pada saat kelulusan.",
+        "Bahasa Inggris": "Tidak disyaratkan skor TOEFL/IELTS.",
+        "Fisik": "Sehat jasmani dan rohani; tidak merokok (konvensional maupun elektrik); tidak menggunakan NAPZA; tidak terlibat ujaran kebencian, hoax, radikalisme, pornografi, atau pelecehan; media sosial wajib publik selama seleksi.",
+        "Penempatan": "Seluruh wilayah NKRI atau negara lain yang ditentukan; bersedia dipindahkan sewaktu-waktu sesuai kebutuhan organisasi.",
+        "Ikatan dan sanksi": "Tidak mengajukan pindah unit kerja atau instansi lain dengan alasan pribadi selama 5 tahun sejak diangkat CPNS.",
+        "Dokumen khusus": "Transkrip nilai asli, surat lamaran SSCASN bermeterai Rp10.000, STR sesuai jabatan yang mensyaratkan (bukan internsip), penyetaraan ijazah/surat pengganti ijazah bila perlu; disabilitas: surat dokter dan video 2-3 menit.",
+        "SKB": "Tenaga medis: CAT BKN 65% + portofolio 25% + wawancara 10%. Tenaga kesehatan: CAT BKN 100%. Portofolio dan wawancara tidak menggugurkan."
+      },
+      "skb": {
+        "jenis": "campuran",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "CAT BKN (tenaga medis)",
+            "bobot": 65
+          },
+          {
+            "nama": "Portofolio (tenaga medis)",
+            "bobot": 25,
+            "gugur": false
+          },
+          {
+            "nama": "Wawancara (tenaga medis)",
+            "bobot": 10,
+            "gugur": false
+          }
+        ],
+        "catatan": "Komposisi di atas untuk jabatan tenaga medis. Tenaga kesehatan hanya mengikuti CAT BKN dengan bobot 100%."
+      },
+      "tautan": [
+        {
+          "judul": "Pengumuman KP.01.02/A/19423/2026 (PDF)",
+          "url": "https://casn.kemkes.go.id/documents26/cpns/Pengumuman_Pengadaan_CPNS_2026.pdf"
+        },
+        {
+          "judul": "Lampiran 2: persyaratan kualifikasi pendidikan dan STR (PDF)",
+          "url": "https://casn.kemkes.go.id/documents26/cpns/Lampiran_2_SE_Persyaratan_Kualdik_dan_STR_CPNS_2026.pdf"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman KP.01.02/A/19423/2026 (PDF)",
+          "url": "https://casn.kemkes.go.id/documents26/cpns/Pengumuman_Pengadaan_CPNS_2026.pdf",
+          "sidik": "ca60dc317f271b2685ef4ae025c88f63f278b969dc7c7282b1e29bbf25f16c18"
+        },
+        {
+          "judul": "Lampiran 2: persyaratan kualifikasi pendidikan dan STR (PDF)",
+          "url": "https://casn.kemkes.go.id/documents26/cpns/Lampiran_2_SE_Persyaratan_Kualdik_dan_STR_CPNS_2026.pdf",
+          "sidik": "07526317be1f42cc8d3f369055bb74ba202cfeeaaf598baa54c7a3e0ee3c545e"
+        }
+      ]
+    },
+    "Kementerian Koperasi": {
+      "singkatan": "Kemenkop",
+      "ipkMin": {
+        "umum": 2.75,
+        "khusus": 2.75
+      },
+      "akreditasiMin": 1,
+      "cekManual": [
+        "Formasi cum laude: PT dan prodi terakreditasi A/Unggul",
+        "Mundur setelah lulus kena sanksi tidak boleh mendaftar CPNS periode berikutnya"
+      ],
+      "ringkasan": {
+        "IPK minimal": "2,75 skala 4,00 untuk lulusan S-1/D-IV/D-III.",
+        "Akreditasi": "PT dan/atau prodi terakreditasi BAN-PT. Formasi putra/putri terbaik (cum laude): PT dan prodi terakreditasi A/Unggul.",
+        "Bahasa Inggris": "Tidak disyaratkan skor TOEFL/IELTS.",
+        "Fisik": "Sehat jasmani dan rohani sesuai persyaratan jabatan.",
+        "Penempatan": "Seluruh wilayah NKRI atau negara lain yang ditentukan instansi.",
+        "Ikatan dan sanksi": "Tidak boleh mengundurkan diri atau pindah instansi dengan alasan apa pun sebelum masa kerja minimal 5 tahun. Peserta yang mundur setelah lulus kena sanksi tidak boleh mendaftar CPNS periode berikutnya.",
+        "Dokumen khusus": "Surat lamaran diketik ditujukan kepada Menteri Koperasi, e-meterai Rp10.000, tanda tangan tinta hitam; KTP elektronik/KK; transkrip nilai asli berwarna; cum laude: bukti predikat dan akreditasi A; disabilitas: surat dokter dan video; Papua: akta kelahiran dan surat kepala desa/kepala suku.",
+        "SKB": "Full CAT BKN; bobot SKD 40% dan SKB 60%."
+      },
+      "skb": {
+        "jenis": "cat",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "SKB CAT BKN",
+            "bobot": 100
+          }
+        ]
+      },
+      "tautan": [
+        {
+          "judul": "Pengumuman 12/Pum/SM.KOP/2026 (PDF)",
+          "url": "https://berkas.kop.go.id/Pengumuman_Seleksi_CalonPNS_2026.pdf"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman 12/Pum/SM.KOP/2026 (PDF)",
+          "url": "https://berkas.kop.go.id/Pengumuman_Seleksi_CalonPNS_2026.pdf",
+          "sidik": "2e980dfbd75241e67aa71d61e81d8a87ae065cc4f35a2d212f533085b30081bd"
+        }
+      ]
+    },
+    "Kementerian Pendidikan Dasar dan Menengah": {
+      "singkatan": "Kemendikdasmen",
+      "ipkMin": {
+        "umum": 3,
+        "khusus": 3
+      },
+      "akreditasiMin": 1,
+      "cekManual": [
+        "JF guru: IPK minimal 3,25 dan wajib sertifikat pendidik linier",
+        "Guru non-ASN di satuan pendidikan masyarakat wajib surat izin ketua yayasan"
+      ],
+      "ringkasan": {
+        "IPK minimal": "3,00 skala 4,00 untuk kebutuhan selain JF guru; 3,25 untuk JF guru.",
+        "Akreditasi": "PT dan/atau prodi terakreditasi BAN-PT/LAM pada saat kelulusan.",
+        "Bahasa Inggris": "JF guru wajib kemampuan bahasa Inggris aktif dan diujikan pada SKB tambahan (skor 310-677). Non-guru tidak disyaratkan skor TOEFL/IELTS.",
+        "Fisik": "Sehat jasmani dan rohani; tidak menggunakan atau memiliki ketergantungan NAPZA; tidak terlibat organisasi kemasyarakatan yang dilarang pemerintah.",
+        "Penempatan": "Seluruh wilayah NKRI atau negara lain yang ditentukan; formasi Sekolah Nasional Terintegrasi ditempatkan sesuai regional yang dipilih.",
+        "Ikatan dan sanksi": "Bersedia mengabdi dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat 5 tahun sejak diangkat CPNS.",
+        "Dokumen khusus": "Surat lamaran dan pernyataan SSCASN bermeterai Rp10.000 (isi tidak boleh diubah), transkrip nilai dan bukti akreditasi digabung dalam 1 file, surat izin ketua yayasan bagi guru non-ASN, STR untuk JF Asisten Apoteker Terampil; disabilitas: surat dokter dan tautan video.",
+        "SKB": "Non-guru: full CAT BKN. JF guru: CAT BKN 50% + praktik mengajar 35% + kemampuan bahasa Inggris 15%; tidak mengikuti salah satu subtes dinyatakan gugur."
+      },
+      "skb": {
+        "jenis": "campuran",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "SKB CAT BKN",
+            "bobot": 50
+          },
+          {
+            "nama": "Praktik mengajar (JF guru)",
+            "bobot": 35,
+            "gugur": false,
+            "ket": "skor 1,00-4,00; tidak menggugurkan"
+          },
+          {
+            "nama": "Kemampuan Bahasa Inggris (JF guru)",
+            "bobot": 15,
+            "gugur": false,
+            "ket": "skor 310-677; tidak menggugurkan"
+          }
+        ],
+        "catatan": "Komponen tambahan hanya untuk JF guru; jabatan lain full CAT BKN."
+      },
+      "tautan": [
+        {
+          "judul": "Pengumuman 26289/B/MDM.A/KP.01.01/2026 (PDF)",
+          "url": "https://casn.kemendikdasmen.go.id/download/pdf/casn2026/Pengumuman%20Pengadaan%20CPNS%20TA%202026_lamp2.pdf"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman 26289/B/MDM.A/KP.01.01/2026 (PDF)",
+          "url": "https://casn.kemendikdasmen.go.id/download/pdf/casn2026/Pengumuman%20Pengadaan%20CPNS%20TA%202026_lamp2.pdf",
+          "sidik": "1472eceb5e4185453298ca8412d94fbf7d607bcb841787cc3f2f27a592bdbf3e"
+        }
+      ]
+    },
+    "Mahkamah Agung RI": {
+      "singkatan": "MA",
+      "ipkMin": {
+        "umum": 2.75,
+        "khusus": 2.75
+      },
+      "akreditasiMin": 1,
+      "toeflPbtMin": 450,
+      "cekManual": [
+        "Calon hakim: IPK minimal 3,00 dan TOEFL PBT 475 / iBT 50 / IELTS 5.0",
+        "Sertifikat bahasa Inggris terbit maksimal 2 tahun sebelum pendaftaran"
+      ],
+      "ringkasan": {
+        "IPK minimal": "2,75 skala 4,00 untuk D-III/S-1 jabatan umum; 3,00 untuk Analis Perkara Peradilan/Calon Hakim. SLTA/sederajat: rata-rata transkrip minimal 7,0 skala 10,0.",
+        "Akreditasi": "PT dan/atau prodi terakreditasi, dibuktikan dengan bukti akreditasi pada saat kelulusan.",
+        "Bahasa Inggris": "TOEFL PBT/ITP 450, iBT 45, atau IELTS 5.0 untuk jabatan selain Pengadministrasi Perkantoran/Petugas Pengamanan Persidangan; Calon Hakim: PBT 475, iBT 50, IELTS 5.0. Sertifikat maksimal 2 tahun.",
+        "Fisik": "Sehat jasmani dan rohani. Tinggi minimal pria 165 cm dan wanita 158 cm hanya untuk Pengadministrasi Perkantoran/Petugas Pengamanan Persidangan.",
+        "Penempatan": "Satuan kerja Mahkamah Agung dan badan peradilan di seluruh wilayah NKRI.",
+        "Ikatan dan sanksi": "Tidak mengajukan mutasi dari satuan kerja sampai masa kerja 5 tahun sebagai PNS. Jabatan tertentu: belum/tidak pernah menikah dan tidak mengajukan penyesuaian pendidikan/tugas belajar 5 tahun.",
+        "Dokumen khusus": "Transkrip nilai asli, bukti akreditasi, sertifikat TOEFL/IELTS, STR Perawat Terampil, surat keterangan belum menikah dan sertifikat bela diri (jabatan tertentu); disabilitas: surat dokter dan video; Papua: akta kelahiran dan surat kepala desa/kepala suku.",
+        "SKB": "Calon Hakim: CAT BKN 50% + potensi akademik 25% + psikotes 15% + wawancara 10% (Peradilan Agama: wawancara dan baca kitab kuning). Pengadministrasi/Petugas Pengamanan: CAT 50% + kesamaptaan 30% (menggugurkan) + psikotes 10% + wawancara 10%. Jabatan lain: CAT 50% + potensi akademik 40% + wawancara 10%."
+      },
+      "skb": {
+        "jenis": "campuran",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "CAT BKN (jabatan lain)",
+            "bobot": 50
+          },
+          {
+            "nama": "Potensi Akademik muatan MA dan Peradilan (jabatan lain)",
+            "bobot": 40
+          },
+          {
+            "nama": "Wawancara (jabatan lain)",
+            "bobot": 10
+          }
+        ],
+        "catatan": "Komposisi di atas untuk jabatan selain Calon Hakim dan Pengadministrasi/Petugas Pengamanan. Calon Hakim: CAT 50% + potensi akademik 25% + psikotes 15% + wawancara 10%. Pengadministrasi/Petugas Pengamanan: CAT 50% + kesamaptaan 30% (menggugurkan) + psikotes 10% + wawancara 10%."
+      },
+      "tautan": [
+        {
+          "judul": "Pengumuman 34/SEK/PENG.KP1.1.2/XI/2026 (PDF)",
+          "url": "https://www.mahkamahagung.go.id/media/15386"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman 34/SEK/PENG.KP1.1.2/XI/2026 (PDF)",
+          "url": "https://www.mahkamahagung.go.id/media/15386",
+          "sidik": "9758c767791f02405af11c9b3a403d755e48ee3ccc6ded0ba419c9547eef1165"
         }
       ]
     }
