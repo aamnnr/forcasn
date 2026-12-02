@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-11-30T13:05:47.991Z",
+  "dicekPada": "2026-12-02T03:40:18.035Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -54,34 +54,33 @@
       ]
     },
     "Badan Gizi Nasional": {
-      "status": "gagal",
+      "status": "sama",
       "berkas": [
         {
           "judul": "Pengumuman 001/PANSELNAS.BGN/XI/2026 (PDF)",
           "url": "https://drive.google.com/uc?export=download&id=15rhLSxg2MdqSynsw23b4m_PRjCuQHhyz",
-          "status": "gagal",
-          "alasan": "balasan bukan file PDF"
+          "status": "sama"
         }
       ]
     },
     "Kementerian Kelautan dan Perikanan": {
-      "status": "gagal",
+      "status": "sama",
       "berkas": [
         {
           "judul": "Pengumuman B.1389/SJ/KP.310/XI/2026 (PDF)",
           "url": "https://portal-repo.kkp.go.id/s/iSdYzTWWjiHWk2A/download/PENGUMUMAN%20PENGADAAN%20PEGAWAI%20NEGERI%20SIPIL%20DI%20LINGKUNGAN%20KEMENTERIAN%20KELAUTAN%20DAN%20PERIKANAN%20TAHUN%20ANGGARAN%202026.pdf",
-          "status": "gagal",
-          "alasan": "EAI_AGAIN"
+          "status": "sama"
         }
       ]
     },
     "Kementerian Keuangan": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman rekrutmen CPNS 2026 (PDF)",
           "url": "https://rekrutmen.kemenkeu.go.id/api/Pengumuman/DokumenPengumuman/fc64ddd7-7a0d-40a1-9f47-07e5f11396ef",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "UND_ERR_CONNECT_TIMEOUT"
         }
       ]
     },
