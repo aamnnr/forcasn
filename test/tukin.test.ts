@@ -76,11 +76,11 @@ test("tukin.json yang dipakai situs berbentuk benar", () => {
     assert.deepEqual(kelas, [...kelas].sort((a, b) => a - b), `${nama}: kelas harus urut`);
     assert.equal(new Set(kelas).size, kelas.length, `${nama}: kelas ganda`);
     for (const t of i.tabel) {
-      assert.ok(Number.isInteger(t.kelas) && t.kelas >= 1 && t.kelas <= 17, `${nama}: kelas ${t.kelas}`);
+      assert.ok(Number.isInteger(t.kelas) && t.kelas >= 1 && t.kelas <= 30, `${nama}: kelas ${t.kelas}`);
       assert.ok(Number.isFinite(t.nominal) && t.nominal > 0, `${nama}: nominal kelas ${t.kelas}`);
     }
     for (const [jabatan, f] of Object.entries(i.formasi ?? {})) {
-      assert.ok(f.kelas === null || (Number.isInteger(f.kelas) && f.kelas >= 1 && f.kelas <= 17), `${nama}/${jabatan}: kelas`);
+      assert.ok(f.kelas === null || (Number.isInteger(f.kelas) && f.kelas >= 1 && f.kelas <= 30), `${nama}/${jabatan}: kelas`);
       assert.ok(["terverifikasi", "perkiraan"].includes(f.status), `${nama}/${jabatan}: status`);
       if (f.nominal === undefined && f.kelas !== null) {
         assert.ok(kelas.includes(f.kelas), `${nama}/${jabatan}: kelas ${f.kelas} tidak ada di tabel`);

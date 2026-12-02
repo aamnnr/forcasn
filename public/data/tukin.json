@@ -91,6 +91,16 @@
           "kelas": 7,
           "status": "perkiraan",
           "dasar": "Kelas jabatan pelaksana 7 mengikuti daftar jabatan pelaksana; dokumen Kemendikdasmen khusus jabatan ini belum ditemukan."
+        },
+        "PENELAAH TEKNIS KEBIJAKAN": {
+          "kelas": 7,
+          "status": "perkiraan",
+          "dasar": "KepmenPANRB 656/2023 — Tabel Konversi Nomenklatur Jabatan Pelaksana (Penelaah Teknis Kebijakan = 7)."
+        },
+        "Pengembang Teknologi Pembelajaran Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas 8 lazim untuk Pengembang Teknologi Pembelajaran Ahli Pertama; dokumen Kemendikdasmen khusus jabatan ini belum ditemukan."
         }
       }
     },
@@ -212,6 +222,491 @@
           "kelas": 8,
           "status": "perkiraan",
           "dasar": "Kelas 8 konsisten di beberapa daftar kelas jabatan K/L; dokumen kelas jabatan Kemenhut belum ditemukan."
+        }
+      }
+    },
+    "Badan Gizi Nasional": {
+      "singkatan": "BGN",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 74/2025 — Tukin pegawai BGN",
+          "url": "https://peraturan.go.id/id/perpres-no-74-tahun-2025"
+        },
+        {
+          "judul": "Peraturan BGN 4/2025 — Tata cara pemberian tukin",
+          "url": "https://peraturan.bpk.go.id/Download/390902/perbagi-no-4-tahun-2025.pdf"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2531250 },
+        { "kelas": 2, "nominal": 2708250 },
+        { "kelas": 3, "nominal": 2898000 },
+        { "kelas": 4, "nominal": 2985000 },
+        { "kelas": 5, "nominal": 3134250 },
+        { "kelas": 6, "nominal": 3510400 },
+        { "kelas": 7, "nominal": 3915950 },
+        { "kelas": 8, "nominal": 4595150 },
+        { "kelas": 9, "nominal": 5079200 },
+        { "kelas": 10, "nominal": 5979200 },
+        { "kelas": 11, "nominal": 8757600 },
+        { "kelas": 12, "nominal": 9896000 },
+        { "kelas": 13, "nominal": 10936000 },
+        { "kelas": 14, "nominal": 17064000 },
+        { "kelas": 15, "nominal": 19280000 },
+        { "kelas": 16, "nominal": 27577500 },
+        { "kelas": 17, "nominal": 33240000 }
+      ],
+      "formasi": {
+        "Pranata Komputer Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas 8 konsisten di beberapa daftar kelas jabatan K/L; dokumen kelas jabatan instansi ini belum ditemukan."
+        },
+        "Sandiman Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas 8 konsisten di beberapa daftar kelas jabatan K/L; dokumen kelas jabatan instansi ini belum ditemukan."
+        }
+      }
+    },
+    "Badan Intelijen Negara": {
+      "singkatan": "BIN",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 203/2024 — Tukin pegawai BIN",
+          "url": "https://peraturan.go.id/id/perpres-no-203-tahun-2024"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2575000 },
+        { "kelas": 2, "nominal": 3154000 },
+        { "kelas": 3, "nominal": 3980000 },
+        { "kelas": 4, "nominal": 4179000 },
+        { "kelas": 5, "nominal": 4607000 },
+        { "kelas": 6, "nominal": 4837000 },
+        { "kelas": 7, "nominal": 5079000 },
+        { "kelas": 8, "nominal": 6349000 },
+        { "kelas": 9, "nominal": 7474000 },
+        { "kelas": 10, "nominal": 8458000 },
+        { "kelas": 11, "nominal": 10947000 },
+        { "kelas": 12, "nominal": 12370000 },
+        { "kelas": 13, "nominal": 13670000 },
+        { "kelas": 14, "nominal": 21330000 },
+        { "kelas": 15, "nominal": 24100000 },
+        { "kelas": 16, "nominal": 32540000 },
+        { "kelas": 17, "nominal": 41550000 }
+      ],
+      "formasi": {
+        "PENELAAH TEKNIS INTELIJEN": {
+          "kelas": 7,
+          "status": "perkiraan",
+          "dasar": "KepmenPANRB 656/2023 — Tabel Konversi Nomenklatur Jabatan Pelaksana (Penelaah Teknis Intelijen = 7)."
+        }
+      }
+    },
+    "Badan Pemeriksa Keuangan": {
+      "singkatan": "BPK",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 188/2014 — Tukin pegawai BPK",
+          "url": "https://peraturan.go.id/id/perpres-no-188-tahun-2014"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 1540000 },
+        { "kelas": 2, "nominal": 1947000 },
+        { "kelas": 3, "nominal": 2354000 },
+        { "kelas": 4, "nominal": 2849000 },
+        { "kelas": 5, "nominal": 4807000 },
+        { "kelas": 6, "nominal": 5764000 },
+        { "kelas": 7, "nominal": 6633000 },
+        { "kelas": 8, "nominal": 7523000 },
+        { "kelas": 9, "nominal": 9360000 },
+        { "kelas": 10, "nominal": 10760000 },
+        { "kelas": 11, "nominal": 12370000 },
+        { "kelas": 12, "nominal": 16000000 },
+        { "kelas": 13, "nominal": 20010000 },
+        { "kelas": 14, "nominal": 22295000 },
+        { "kelas": 15, "nominal": 29286000 },
+        { "kelas": 16, "nominal": 36870000 },
+        { "kelas": 17, "nominal": 41550000 }
+      ],
+      "formasi": {
+        "Pemeriksa Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas setara Auditor Ahli Pertama (8); daftar kelas jabatan BPK belum ditemukan."
+        },
+        "Pranata Komputer Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas 8 konsisten di beberapa daftar kelas jabatan K/L; dokumen kelas jabatan instansi ini belum ditemukan."
+        }
+      }
+    },
+    "Badan Pengawasan Keuangan dan Pembangunan": {
+      "singkatan": "BPKP",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Peraturan BPKP 7/2023 — Tukin pegawai BPKP",
+          "url": "https://peraturan.go.id/id/peraturan-bpkp-no-7-tahun-2023"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2575000 },
+        { "kelas": 2, "nominal": 3154000 },
+        { "kelas": 3, "nominal": 3980000 },
+        { "kelas": 4, "nominal": 4179000 },
+        { "kelas": 5, "nominal": 4607000 },
+        { "kelas": 6, "nominal": 4837000 },
+        { "kelas": 7, "nominal": 5079000 },
+        { "kelas": 8, "nominal": 6349000 },
+        { "kelas": 9, "nominal": 7474000 },
+        { "kelas": 10, "nominal": 8458000 },
+        { "kelas": 11, "nominal": 10947000 },
+        { "kelas": 12, "nominal": 12370000 },
+        { "kelas": 13, "nominal": 13670000 },
+        { "kelas": 14, "nominal": 21330000 },
+        { "kelas": 15, "nominal": 24100000 },
+        { "kelas": 16, "nominal": 32540000 },
+        { "kelas": 17, "nominal": 41550000 }
+      ],
+      "formasi": {
+        "Auditor Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas 8 lazim untuk Auditor Ahli Pertama; dokumen kelas jabatan BPKP belum ditemukan."
+        }
+      }
+    },
+    "Kejaksaan Republik Indonesia": {
+      "singkatan": "Kejaksaan",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 29/2020 — Tukin pegawai Kejaksaan",
+          "url": "https://peraturan.go.id/id/perpres-no-29-tahun-2020"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2531250 },
+        { "kelas": 2, "nominal": 2708250 },
+        { "kelas": 3, "nominal": 2898000 },
+        { "kelas": 4, "nominal": 2985000 },
+        { "kelas": 5, "nominal": 3134250 },
+        { "kelas": 6, "nominal": 3510400 },
+        { "kelas": 7, "nominal": 3915950 },
+        { "kelas": 8, "nominal": 4595150 },
+        { "kelas": 9, "nominal": 5079200 },
+        { "kelas": 10, "nominal": 5979200 },
+        { "kelas": 11, "nominal": 8757600 },
+        { "kelas": 12, "nominal": 9896000 },
+        { "kelas": 13, "nominal": 10936000 },
+        { "kelas": 14, "nominal": 17064000 },
+        { "kelas": 15, "nominal": 19280000 },
+        { "kelas": 16, "nominal": 27577500 },
+        { "kelas": 17, "nominal": 33240000 },
+        { "kelas": 18, "nominal": 38226000 }
+      ],
+      "formasi": {
+        "Sandiman Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas 8 konsisten di beberapa daftar kelas jabatan K/L; dokumen kelas jabatan instansi ini belum ditemukan."
+        }
+      }
+    },
+    "Kementerian Hak Asasi Manusia": {
+      "singkatan": "Kemenham",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 29/2025 — Tukin pegawai Kemenham",
+          "url": "https://peraturan.go.id/id/perpres-no-29-tahun-2025"
+        },
+        {
+          "judul": "Permenham 2/2026 — Jabatan dan kelas jabatan",
+          "url": "https://peraturan.go.id/id/permenham-no-2-tahun-2026"
+        },
+        {
+          "judul": "Permenham 8/2025 — Tata cara pemberian tukin",
+          "url": "https://peraturan.go.id/id/permenham-no-8-tahun-2025"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2531250 },
+        { "kelas": 2, "nominal": 2708250 },
+        { "kelas": 3, "nominal": 2898000 },
+        { "kelas": 4, "nominal": 2985000 },
+        { "kelas": 5, "nominal": 3134250 },
+        { "kelas": 6, "nominal": 3510400 },
+        { "kelas": 7, "nominal": 3915950 },
+        { "kelas": 8, "nominal": 4595150 },
+        { "kelas": 9, "nominal": 5079200 },
+        { "kelas": 10, "nominal": 5979200 },
+        { "kelas": 11, "nominal": 8757600 },
+        { "kelas": 12, "nominal": 9896000 },
+        { "kelas": 13, "nominal": 10936000 },
+        { "kelas": 14, "nominal": 17064000 },
+        { "kelas": 15, "nominal": 19280000 },
+        { "kelas": 16, "nominal": 27577500 },
+        { "kelas": 17, "nominal": 33240000 }
+      ],
+      "formasi": {
+        "Pranata Komputer Ahli Pertama": {
+          "kelas": 8,
+          "status": "terverifikasi",
+          "dasar": "Permenham 2/2026"
+        }
+      }
+    },
+    "Kementerian Kelautan dan Perikanan": {
+      "singkatan": "KKP",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 131/2017 — Tukin pegawai KKP",
+          "url": "https://peraturan.go.id/id/perpres-no-131-tahun-2017"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2531250 },
+        { "kelas": 2, "nominal": 2708250 },
+        { "kelas": 3, "nominal": 2898000 },
+        { "kelas": 4, "nominal": 2985000 },
+        { "kelas": 5, "nominal": 3134250 },
+        { "kelas": 6, "nominal": 3510400 },
+        { "kelas": 7, "nominal": 3915950 },
+        { "kelas": 8, "nominal": 4595150 },
+        { "kelas": 9, "nominal": 5079200 },
+        { "kelas": 10, "nominal": 5979200 },
+        { "kelas": 11, "nominal": 8757600 },
+        { "kelas": 12, "nominal": 9896000 },
+        { "kelas": 13, "nominal": 10936000 },
+        { "kelas": 14, "nominal": 17064000 },
+        { "kelas": 15, "nominal": 19280000 },
+        { "kelas": 16, "nominal": 27577500 },
+        { "kelas": 17, "nominal": 33240000 }
+      ],
+      "formasi": {
+        "Pranata Komputer Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas 8 konsisten di beberapa daftar kelas jabatan K/L; dokumen kelas jabatan instansi ini belum ditemukan."
+        }
+      }
+    },
+    "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
+      "singkatan": "BKKBN",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 4/2024 — Tukin pegawai BKKBN",
+          "url": "https://peraturan.go.id/id/perpres-no-4-tahun-2024"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2531250 },
+        { "kelas": 2, "nominal": 2708250 },
+        { "kelas": 3, "nominal": 2898000 },
+        { "kelas": 4, "nominal": 2985000 },
+        { "kelas": 5, "nominal": 3134250 },
+        { "kelas": 6, "nominal": 3510400 },
+        { "kelas": 7, "nominal": 3915950 },
+        { "kelas": 8, "nominal": 4595150 },
+        { "kelas": 9, "nominal": 5079200 },
+        { "kelas": 10, "nominal": 5979200 },
+        { "kelas": 11, "nominal": 8757600 },
+        { "kelas": 12, "nominal": 9896000 },
+        { "kelas": 13, "nominal": 10936000 },
+        { "kelas": 14, "nominal": 17064000 },
+        { "kelas": 15, "nominal": 19280000 },
+        { "kelas": 16, "nominal": 27577500 },
+        { "kelas": 17, "nominal": 33240000 }
+      ],
+      "formasi": {
+        "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI": {
+          "kelas": 7,
+          "status": "perkiraan",
+          "dasar": "Kelas jabatan pelaksana 7 mengikuti daftar jabatan pelaksana; dokumen BKKBN khusus jabatan ini belum ditemukan."
+        },
+        "Pranata Komputer Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas 8 konsisten di beberapa daftar kelas jabatan K/L; dokumen kelas jabatan instansi ini belum ditemukan."
+        }
+      }
+    },
+    "Kementerian Keuangan": {
+      "singkatan": "Kemenkeu",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 156/2014 — Tukin pegawai Kemenkeu",
+          "url": "https://peraturan.go.id/id/perpres-no-156-tahun-2014"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2575000 },
+        { "kelas": 2, "nominal": 2755000 },
+        { "kelas": 3, "nominal": 2948000 },
+        { "kelas": 4, "nominal": 3154000 },
+        { "kelas": 5, "nominal": 3375000 },
+        { "kelas": 6, "nominal": 3611000 },
+        { "kelas": 7, "nominal": 3864000 },
+        { "kelas": 8, "nominal": 3980000 },
+        { "kelas": 9, "nominal": 4179000 },
+        { "kelas": 10, "nominal": 4388000 },
+        { "kelas": 11, "nominal": 4607000 },
+        { "kelas": 12, "nominal": 4837000 },
+        { "kelas": 13, "nominal": 5079000 },
+        { "kelas": 14, "nominal": 6349000 },
+        { "kelas": 15, "nominal": 7474000 },
+        { "kelas": 16, "nominal": 8458000 },
+        { "kelas": 17, "nominal": 10947000 },
+        { "kelas": 18, "nominal": 12370000 },
+        { "kelas": 19, "nominal": 13670000 },
+        { "kelas": 20, "nominal": 16700000 },
+        { "kelas": 21, "nominal": 18880000 },
+        { "kelas": 22, "nominal": 21330000 },
+        { "kelas": 23, "nominal": 24100000 },
+        { "kelas": 24, "nominal": 32540000 },
+        { "kelas": 25, "nominal": 36770000 },
+        { "kelas": 26, "nominal": 41550000 },
+        { "kelas": 27, "nominal": 46950000 }
+      ],
+      "formasi": {
+        "PENELAAH TEKNIS KEBIJAKAN": {
+          "kelas": 7,
+          "status": "perkiraan",
+          "dasar": "KepmenPANRB 656/2023 — Tabel Konversi Nomenklatur Jabatan Pelaksana (Penelaah Teknis Kebijakan = 7)."
+        }
+      }
+    },
+    "Kementerian Luar Negeri": {
+      "singkatan": "Kemenlu",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 124/2018 — Tukin pegawai Kemenlu",
+          "url": "https://peraturan.bpk.go.id/Download/88508/Perpres%20Nomor%20124%20Tahun%202018.pdf"
+        },
+        {
+          "judul": "Permenlu 1/2026 — Jabatan dan kelas jabatan",
+          "url": "https://peraturan.go.id/id/permenlu-no-1-tahun-2026"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2531250 },
+        { "kelas": 2, "nominal": 2708250 },
+        { "kelas": 3, "nominal": 2898000 },
+        { "kelas": 4, "nominal": 2985000 },
+        { "kelas": 5, "nominal": 3134250 },
+        { "kelas": 6, "nominal": 3510400 },
+        { "kelas": 7, "nominal": 3915950 },
+        { "kelas": 8, "nominal": 4595150 },
+        { "kelas": 9, "nominal": 5079200 },
+        { "kelas": 10, "nominal": 5979200 },
+        { "kelas": 11, "nominal": 8757600 },
+        { "kelas": 12, "nominal": 9896000 },
+        { "kelas": 13, "nominal": 10936000 },
+        { "kelas": 14, "nominal": 17064000 },
+        { "kelas": 15, "nominal": 19280000 },
+        { "kelas": 16, "nominal": 27577500 },
+        { "kelas": 17, "nominal": 33240000 }
+      ],
+      "formasi": {
+        "Pranata Informasi Diplomatik Ahli Pertama": {
+          "kelas": 8,
+          "status": "terverifikasi",
+          "dasar": "Permenlu 1/2026, Lampiran II"
+        }
+      }
+    },
+    "Kementerian Pertanian": {
+      "singkatan": "Kementan",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 121/2018 — Tukin pegawai Kementan",
+          "url": "https://peraturan.go.id/id/perpres-no-121-tahun-2018"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2531250 },
+        { "kelas": 2, "nominal": 2708250 },
+        { "kelas": 3, "nominal": 2898000 },
+        { "kelas": 4, "nominal": 2985000 },
+        { "kelas": 5, "nominal": 3134250 },
+        { "kelas": 6, "nominal": 3510400 },
+        { "kelas": 7, "nominal": 3915950 },
+        { "kelas": 8, "nominal": 4595150 },
+        { "kelas": 9, "nominal": 5079200 },
+        { "kelas": 10, "nominal": 5979200 },
+        { "kelas": 11, "nominal": 8757600 },
+        { "kelas": 12, "nominal": 9896000 },
+        { "kelas": 13, "nominal": 10936000 },
+        { "kelas": 14, "nominal": 17064000 },
+        { "kelas": 15, "nominal": 19280000 },
+        { "kelas": 16, "nominal": 27577500 },
+        { "kelas": 17, "nominal": 33240000 }
+      ],
+      "formasi": {
+        "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI": {
+          "kelas": 7,
+          "status": "perkiraan",
+          "dasar": "Kelas jabatan pelaksana 7 mengikuti daftar jabatan pelaksana; dokumen Kementan khusus jabatan ini belum ditemukan."
+        },
+        "Pengelola Pengadaan Barang/Jasa Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas 8 lazim untuk Pengelola Pengadaan Barang/Jasa Ahli Pertama; dokumen Kementan khusus jabatan ini belum ditemukan."
+        },
+        "Pranata Komputer Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas 8 konsisten di beberapa daftar kelas jabatan K/L; dokumen kelas jabatan instansi ini belum ditemukan."
+        }
+      }
+    },
+    "Kepolisian Negara": {
+      "singkatan": "Polri",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 103/2018 — Tukin pegawai Polri",
+          "url": "https://peraturan.go.id/id/perpres-no-103-tahun-2018"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 1968000 },
+        { "kelas": 2, "nominal": 2089000 },
+        { "kelas": 3, "nominal": 2216000 },
+        { "kelas": 4, "nominal": 2350000 },
+        { "kelas": 5, "nominal": 2493000 },
+        { "kelas": 6, "nominal": 2702000 },
+        { "kelas": 7, "nominal": 2928000 },
+        { "kelas": 8, "nominal": 3319000 },
+        { "kelas": 9, "nominal": 3781000 },
+        { "kelas": 10, "nominal": 4551000 },
+        { "kelas": 11, "nominal": 5183000 },
+        { "kelas": 12, "nominal": 7271000 },
+        { "kelas": 13, "nominal": 8562000 },
+        { "kelas": 14, "nominal": 11670000 },
+        { "kelas": 15, "nominal": 14721000 },
+        { "kelas": 16, "nominal": 20695000 },
+        { "kelas": 17, "nominal": 29085000 },
+        { "kelas": 18, "nominal": 34902000 }
+      ],
+      "formasi": {
+        "Pranata Komputer Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kelas 8 konsisten di beberapa daftar kelas jabatan K/L; dokumen kelas jabatan instansi ini belum ditemukan."
         }
       }
     }

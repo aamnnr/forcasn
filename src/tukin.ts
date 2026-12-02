@@ -17,7 +17,7 @@ export type TukinInstansi = {
   singkatan?: string;
   status?: "lengkap" | "sebagian" | "belum";
   dasarHukum: { judul: string; url: string }[];
-  /** tabel kelas jabatan 1–17 dari Perpres/Peraturan tukin */
+  /** tabel kelas jabatan (umumnya 1–17; sebagian instansi memakai sampai 18 atau 27 kelas) */
   tabel: TabelTukin[];
   /** nama jabatan -> kelas jabatan */
   formasi?: Record<string, TukinFormasi>;
