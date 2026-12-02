@@ -4,7 +4,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { gabungTahapan, type Tahap } from "../src/jadwal.ts";
 
-const SUMBER = "https://api-rekrutmen.bkn.go.id/portal/api/spf";
+const API = "https://api-rekrutmen.bkn.go.id/portal/api";
 const EVENT = "Seleksi CASN Nasional 2026";
 const PRODI = "S-1 TEKNIK KOMPUTER";
 const DIR = new URL("../public/data/", import.meta.url);
@@ -31,10 +31,41 @@ const bersih = (s: string | null) =>
 const daftarProdi = (s: string | null) =>
   (s ?? "").split("|").map((p) => p.trim().toUpperCase().replace(/\s+/g, " "));
 
-async function ambil(percobaan = 3): Promise<Mentah[]> {
+// Daftar event menentukan id yang dipakai endpoint formasi: /spf/{event_id}.
+// Endpoint lama /spf tanpa id sudah tidak tersedia (HTTP 404).
+async function ambilEventId(): Promise<string> {
   for (let i = 1; ; i++) {
     try {
-      const res = await fetch(SUMBER, { signal: AbortSignal.timeout(60_000) });
+      const res = await fetch(`${API}/event`, { signal: AbortSignal.timeout(60_000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const isi = (await res.json()) as {
+        error?: boolean;
+        data?: { event_id?: string; nama_event?: string }[];
+      };
+      if (isi?.error !== false || !Array.isArray(isi.data)) {
+        throw new Error("Bentuk respons daftar event tidak dikenali");
+      }
+      const cocok = isi.data.find(
+        (e) => e.nama_event?.trim().toLowerCase() === EVENT.toLowerCase(),
+      );
+      if (!cocok?.event_id) {
+        const tersedia = isi.data.map((e) => e.nama_event).filter(Boolean).join("; ");
+        throw new Error(`Event "${EVENT}" tidak ada. Tersedia: ${tersedia || "-"}`);
+      }
+      return cocok.event_id;
+    } catch (e) {
+      const sebab = e instanceof Error ? `${e.message} ${(e.cause as Error)?.message ?? ""}` : String(e);
+      console.error(`Daftar event percobaan ${i} gagal: ${sebab.trim()}`);
+      if (i >= 3) throw e;
+      await new Promise((r) => setTimeout(r, i * 10_000));
+    }
+  }
+}
+
+async function ambil(sumber: string, percobaan = 3): Promise<Mentah[]> {
+  for (let i = 1; ; i++) {
+    try {
+      const res = await fetch(sumber, { signal: AbortSignal.timeout(60_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const isi = await res.json();
       if (isi?.error !== false || !Array.isArray(isi.data)) {
@@ -59,8 +90,10 @@ async function bacaJson<T>(nama: string, cadangan: T): Promise<T> {
   }
 }
 
-const semua = await ambil();
-const nasional = semua.filter((r) => r.nama_event === EVENT);
+const eventId = await ambilEventId();
+const SUMBER = `${API}/spf/${encodeURIComponent(eventId)}`;
+const semua = await ambil(SUMBER);
+const nasional = semua.filter((r) => r.nama_event?.trim().toLowerCase() === EVENT.toLowerCase());
 if (nasional.length === 0) throw new Error(`Tidak ada data untuk "${EVENT}"; data lama dipertahankan.`);
 
 const instansi = new Map<string, { instansi: string; totalKursi: number }>();
@@ -147,14 +180,14 @@ console.log(
 // SSCASN menampilkan nama sendiri. Karena itu nama yang sudah ada dipertahankan bila tanggalnya sama,
 // dan tahap tanpa nama yang tidak dikenal dilewati. Gagal di sini tidak menggagalkan update formasi.
 try {
-  const res = await fetch("https://api-rekrutmen.bkn.go.id/portal/api/tahapan", { signal: AbortSignal.timeout(60_000) });
+  const res = await fetch(`${API}/tahapan`, { signal: AbortSignal.timeout(60_000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const isi = (await res.json()) as {
     data?: { event_nama: string; rekrutmen_tahapan: { nama: string | null; urutan: number; tanggal_mulai: string; tanggal_akhir: string }[] }[];
   };
   const lamaTimeline = await bacaJson<{ tahapan: Tahap[] }>("timeline.json", { tahapan: [] });
   const tahapan = gabungTahapan(
-    isi.data?.find((e) => e.event_nama.trim() === EVENT)?.rekrutmen_tahapan ?? [],
+    isi.data?.find((e) => e.event_nama?.trim().toLowerCase() === EVENT.toLowerCase())?.rekrutmen_tahapan ?? [],
     lamaTimeline.tahapan,
   );
   // jangan menimpa dengan daftar yang jauh lebih pendek dari yang sudah ada

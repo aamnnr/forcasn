@@ -1,12 +1,16 @@
 {
-  "dicekPada": "2026-11-30T13:05:47.614Z",
-  "sumber": "https://api-rekrutmen.bkn.go.id/portal/api/spf",
+  "dicekPada": "2026-12-02T03:38:52.680Z",
+  "sumber": "https://api-rekrutmen.bkn.go.id/portal/api/spf/01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
   "event": "Seleksi CASN Nasional 2026",
   "prodi": "S-1 TEKNIK KOMPUTER",
   "instansi": [
     {
       "instansi": "Badan Gizi Nasional",
       "totalKursi": 1618
+    },
+    {
+      "instansi": "Badan Intelijen Negara",
+      "totalKursi": 300
     },
     {
       "instansi": "Badan Pemeriksa Keuangan",
@@ -57,6 +61,10 @@
       "totalKursi": 1049
     },
     {
+      "instansi": "Kementerian Kesehatan",
+      "totalKursi": 12612
+    },
+    {
       "instansi": "Kementerian Keuangan",
       "totalKursi": 1915
     },
@@ -67,6 +75,10 @@
     {
       "instansi": "Kementerian Luar Negeri",
       "totalKursi": 285
+    },
+    {
+      "instansi": "Kementerian Pendidikan Dasar dan Menengah",
+      "totalKursi": 3187
     },
     {
       "instansi": "Kementerian Pertanian",
@@ -196,6 +208,129 @@
       "dokumen": [
         "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
         "Surat Pernyataan Kesediaan Penempatan",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Badan Intelijen Negara | PENELAAH TEKNIS INTELIJEN | UMUM | BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN SIBER | DIREKTORAT DETEKSI DINI | SUBDIREKTORAT MONITORING TRAFIK",
+      "instansi": "Badan Intelijen Negara",
+      "jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "jenis": "UMUM",
+      "penempatan": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN SIBER | DIREKTORAT DETEKSI DINI | SUBDIREKTORAT MONITORING TRAFIK",
+      "jumlah": 1,
+      "gajiMin": 4500000,
+      "gajiMax": 6500000,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan analisis dan penelaahan teknis bahan/data/sampel/informasi",
+      "pendidikan": [
+        "D-IV INFORMATIKA",
+        "S-1 ILMU KOMPUTER DAN INFORMATIKA",
+        "S-1 INFORMATIKA",
+        "S-1 KOMUNIKASI",
+        "S-1 MULTIMEDIA",
+        "S-1 SISTEM INFORMASI",
+        "S-1 TEKNIK INDUSTRI",
+        "S-1 TEKNIK KOMPUTER"
+      ],
+      "dokumen": [
+        "Ijazah Asli & Persyaratan Khusus",
+        "Kartu Tanda Penduduk (KTP)",
+        "Pas Foto",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat Akreditasi Perguruan Tinggi dan atau Program Studi",
+        "Surat Keterangan Belum Pernah Menikah",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Badan Intelijen Negara | PENELAAH TEKNIS INTELIJEN | UMUM | BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN SIBER | DIREKTORAT PERENCANAAN PENGENDALIAN KEGIATAN DAN OPERASI",
+      "instansi": "Badan Intelijen Negara",
+      "jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "jenis": "UMUM",
+      "penempatan": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN SIBER | DIREKTORAT PERENCANAAN PENGENDALIAN KEGIATAN DAN OPERASI",
+      "jumlah": 1,
+      "gajiMin": 4500000,
+      "gajiMax": 6500000,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan analisis dan penelaahan teknis bahan/data/sampel/informasi",
+      "pendidikan": [
+        "S-1 AGAMA ISLAM",
+        "S-1 ILMU KOMPUTER",
+        "S-1 KOMUNIKASI",
+        "S-1 SISTEM INFORMASI",
+        "S-1 TEKNIK INDUSTRI",
+        "S-1 TEKNIK KOMPUTER"
+      ],
+      "dokumen": [
+        "Ijazah Asli & Persyaratan Khusus",
+        "Kartu Tanda Penduduk (KTP)",
+        "Pas Foto",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat Akreditasi Perguruan Tinggi dan atau Program Studi",
+        "Surat Keterangan Belum Pernah Menikah",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Badan Intelijen Negara | PENELAAH TEKNIS INTELIJEN | UMUM | BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN SIBER | DIREKTORAT PERENCANAAN PENGENDALIAN KEGIATAN DAN OPERASI | SUBDIREKTORAT ANALISIS DAN EVALUASI",
+      "instansi": "Badan Intelijen Negara",
+      "jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "jenis": "UMUM",
+      "penempatan": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN SIBER | DIREKTORAT PERENCANAAN PENGENDALIAN KEGIATAN DAN OPERASI | SUBDIREKTORAT ANALISIS DAN EVALUASI",
+      "jumlah": 1,
+      "gajiMin": 4500000,
+      "gajiMax": 6500000,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan analisis dan penelaahan teknis bahan/data/sampel/informasi",
+      "pendidikan": [
+        "S-1 EKONOMI",
+        "S-1 ILMU KOMPUTER",
+        "S-1 MANAJEMEN",
+        "S-1 PSIKOLOGI",
+        "S-1 SISTEM INFORMASI",
+        "S-1 TEKNIK INDUSTRI",
+        "S-1 TEKNIK KOMPUTER"
+      ],
+      "dokumen": [
+        "Ijazah Asli & Persyaratan Khusus",
+        "Kartu Tanda Penduduk (KTP)",
+        "Pas Foto",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat Akreditasi Perguruan Tinggi dan atau Program Studi",
+        "Surat Keterangan Belum Pernah Menikah",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Badan Intelijen Negara | PENELAAH TEKNIS INTELIJEN | UMUM | BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN TEKNOLOGI | DIREKTORAT MONITORING | SUBDIREKTORAT MONITORING TERTUTUP",
+      "instansi": "Badan Intelijen Negara",
+      "jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "jenis": "UMUM",
+      "penempatan": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN TEKNOLOGI | DIREKTORAT MONITORING | SUBDIREKTORAT MONITORING TERTUTUP",
+      "jumlah": 1,
+      "gajiMin": 4500000,
+      "gajiMax": 6500000,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan analisis dan penelaahan teknis bahan/data/sampel/informasi",
+      "pendidikan": [
+        "D-IV INFORMATIKA",
+        "D-IV SISTEM INFORMASI",
+        "S-1 INFORMATIKA",
+        "S-1 SISTEM DAN TEKNOLOGI INFORMASI",
+        "S-1 SISTEM INFORMASI",
+        "S-1 TEKNIK KOMPUTER"
+      ],
+      "dokumen": [
+        "Ijazah Asli & Persyaratan Khusus",
+        "Kartu Tanda Penduduk (KTP)",
+        "Pas Foto",
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat Akreditasi Perguruan Tinggi dan atau Program Studi",
+        "Surat Keterangan Belum Pernah Menikah",
         "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
       ]
     },
@@ -38364,6 +38499,151 @@
         "Hasil pindai Daftar Riwayat Hidup (DRH) terakhir sesuai dengan format yang telah disediakan, diketik menggunakan komputer dan ditandatangani. Format DRH dapat diunduh melalui laman e-CASN Kementerian Luar Negeri",
         "Hasil pindai dokumen asli Sertifikat TOEFL PBT (Paper Based Test)/ TOEFL Prediction/ TOEFL ITP (Institutional Testing Program)/ EPT (English Proficency Test)/TOEFL IBT (Internet Based Test)/ TOEFL CBT (Computer Based Test)/ TOEIC/ IELTS dan/atau hasil Tes Kemampuan Bahasa Asing lainnya",
         "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Kementerian Pendidikan Dasar dan Menengah | PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI | UMUM | Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Asesmen Pendidikan | Subbagian Tata Usaha, Pusat Asesmen Pendidikan",
+      "instansi": "Kementerian Pendidikan Dasar dan Menengah",
+      "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+      "jenis": "UMUM",
+      "penempatan": "Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Asesmen Pendidikan | Subbagian Tata Usaha, Pusat Asesmen Pendidikan",
+      "jumlah": 1,
+      "gajiMin": 6329510,
+      "gajiMax": 7700650,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melakukan kegiatan yang meliputi pengumpulan, pengklasifikasian, persiapan dan pelaksanaan penyuluhan pemantauan, pengendalian, pemanfaatan, evaluasi dan pelaporan dan penelaahan untuk menyimpulkan dan menyusun rekomendasi di bidang sistem dan teknologi informasi berdasarkan prosedur dan ketentuan yang berlaku agar pelaksanaan pekerjaan sesuai dengan program kerja yang telah disusun.",
+      "pendidikan": [
+        "S-1 TEKNIK JARINGAN",
+        "S-1 TEKNIK KOMPUTER",
+        "S-1 TEKNIK TELEKOMUNIKASI"
+      ],
+      "dokumen": [
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat persetujuan secara tertulis untuk mengikuti seleksi yang ditandatangani oleh ketua yayasan bagi pelamar dengan status guru non ASN yang bekerja pada satuan pendidikan yang diselenggarakan oleh masyarakat.",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Kementerian Pendidikan Dasar dan Menengah | PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI | UMUM | Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Guru dan Tenaga Kependidikan | Balai Guru dan Tenaga Kependidikan Provinsi Kalimantan Barat | Subbagian Umum, Balai GTK Provinsi Kalimantan Barat, Kemendikdasmen",
+      "instansi": "Kementerian Pendidikan Dasar dan Menengah",
+      "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+      "jenis": "UMUM",
+      "penempatan": "Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Guru dan Tenaga Kependidikan | Balai Guru dan Tenaga Kependidikan Provinsi Kalimantan Barat | Subbagian Umum, Balai GTK Provinsi Kalimantan Barat, Kemendikdasmen",
+      "jumlah": 1,
+      "gajiMin": 6329510,
+      "gajiMax": 7700650,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melakukan kegiatan yang meliputi pengumpulan, pengklasifikasian, persiapan dan pelaksanaan penyuluhan pemantauan, pengendalian, pemanfaatan, evaluasi dan pelaporan dan penelaahan untuk menyimpulkan dan menyusun rekomendasi di bidang sistem dan teknologi informasi berdasarkan prosedur dan ketentuan yang berlaku agar pelaksanaan pekerjaan sesuai dengan program kerja yang telah disusun.",
+      "pendidikan": [
+        "S-1 TEKNIK INFORMATIKA",
+        "S-1 TEKNIK KOMPUTER"
+      ],
+      "dokumen": [
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat persetujuan secara tertulis untuk mengikuti seleksi yang ditandatangani oleh ketua yayasan bagi pelamar dengan status guru non ASN yang bekerja pada satuan pendidikan yang diselenggarakan oleh masyarakat.",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Kementerian Pendidikan Dasar dan Menengah | PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI | UMUM | Kementerian Pendidikan Dasar dan Menengah | Sekretariat Jenderal | Biro Umum dan Pengadaan Barang dan Jasa | Bagian Rumah Tangga, Persuratan, dan Kearsipan",
+      "instansi": "Kementerian Pendidikan Dasar dan Menengah",
+      "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+      "jenis": "UMUM",
+      "penempatan": "Kementerian Pendidikan Dasar dan Menengah | Sekretariat Jenderal | Biro Umum dan Pengadaan Barang dan Jasa | Bagian Rumah Tangga, Persuratan, dan Kearsipan",
+      "jumlah": 4,
+      "gajiMin": 6329510,
+      "gajiMax": 7700650,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melakukan kegiatan yang meliputi pengumpulan, pengklasifikasian, persiapan dan pelaksanaan penyuluhan pemantauan, pengendalian, pemanfaatan, evaluasi dan pelaporan dan penelaahan untuk menyimpulkan dan menyusun rekomendasi di bidang sistem dan teknologi informasi berdasarkan prosedur dan ketentuan yang berlaku agar pelaksanaan pekerjaan sesuai dengan program kerja yang telah disusun.",
+      "pendidikan": [
+        "D-IV TEKNIK KOMPUTER",
+        "S-1 INFORMATIKA",
+        "S-1 PENDIDIKAN TEKNIK INFORMATIKA DAN KOMPUTER",
+        "S-1 PENDIDIKAN TEKNOLOGI INFORMASI",
+        "S-1 TEKNIK KOMPUTER"
+      ],
+      "dokumen": [
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat persetujuan secara tertulis untuk mengikuti seleksi yang ditandatangani oleh ketua yayasan bagi pelamar dengan status guru non ASN yang bekerja pada satuan pendidikan yang diselenggarakan oleh masyarakat.",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Kementerian Pendidikan Dasar dan Menengah | PENELAAH TEKNIS KEBIJAKAN | UMUM | Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Asesmen Pendidikan | Bidang Pengembangan dan Fasilitasi Pelaksanaan Asesmen, Pusat Asesmen Pendidikan",
+      "instansi": "Kementerian Pendidikan Dasar dan Menengah",
+      "jabatan": "PENELAAH TEKNIS KEBIJAKAN",
+      "jenis": "UMUM",
+      "penempatan": "Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Asesmen Pendidikan | Bidang Pengembangan dan Fasilitasi Pelaksanaan Asesmen, Pusat Asesmen Pendidikan",
+      "jumlah": 2,
+      "gajiMin": 6329510,
+      "gajiMax": 7700650,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan dukungan teknis dalam rangka penyiapan bahan di lingkungan instansi pemerintah.",
+      "pendidikan": [
+        "S-1 ILMU KOMPUTER",
+        "S-1 TEKNIK INFORMATIKA",
+        "S-1 TEKNIK KOMPUTER"
+      ],
+      "dokumen": [
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat persetujuan secara tertulis untuk mengikuti seleksi yang ditandatangani oleh ketua yayasan bagi pelamar dengan status guru non ASN yang bekerja pada satuan pendidikan yang diselenggarakan oleh masyarakat.",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Kementerian Pendidikan Dasar dan Menengah | Pengembang Teknologi Pembelajaran Ahli Pertama | UMUM | Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Guru dan Tenaga Kependidikan | Balai Besar Guru dan Tenaga Kependidikan Provinsi Jawa Barat",
+      "instansi": "Kementerian Pendidikan Dasar dan Menengah",
+      "jabatan": "Pengembang Teknologi Pembelajaran Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Guru dan Tenaga Kependidikan | Balai Besar Guru dan Tenaga Kependidikan Provinsi Jawa Barat",
+      "jumlah": 2,
+      "gajiMin": 6329510,
+      "gajiMax": 8734850,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan analisis dan pengkajian, perancangan, produksi, implementasi, pengendalian, dan evaluasi untuk pengembangan teknologi pembelajaran.",
+      "pendidikan": [
+        "S-1 CYBER SECURITY",
+        "S-1 DESIGN KOMUNIKASI VISUAL",
+        "S-1 MANAJEMEN INFORMATIKA",
+        "S-1 REKAYASA PERANGKAT LUNAK",
+        "S-1 SISTEM DAN TEKNOLOGI INFORMASI",
+        "S-1 SISTEM INFORMASI",
+        "S-1 TEKNIK INFORMATIKA",
+        "S-1 TEKNIK KOMPUTER",
+        "S-1 TEKNIK KOMPUTER DAN JARINGAN",
+        "S-1 TEKNOLOGI INFORMASI"
+      ],
+      "dokumen": [
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat persetujuan secara tertulis untuk mengikuti seleksi yang ditandatangani oleh ketua yayasan bagi pelamar dengan status guru non ASN yang bekerja pada satuan pendidikan yang diselenggarakan oleh masyarakat.",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
+      ]
+    },
+    {
+      "kunci": "Kementerian Pendidikan Dasar dan Menengah | Pranata Komputer Ahli Pertama | UMUM | Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Pendidikan Anak Usia Dini, Pendidikan Dasar, dan Pendidikan Nonformal dan Informal | Balai Penjaminan Mutu Pendidikan Provinsi Sulawesi Tengah",
+      "instansi": "Kementerian Pendidikan Dasar dan Menengah",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenis": "UMUM",
+      "penempatan": "Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Pendidikan Anak Usia Dini, Pendidikan Dasar, dan Pendidikan Nonformal dan Informal | Balai Penjaminan Mutu Pendidikan Provinsi Sulawesi Tengah",
+      "jumlah": 1,
+      "gajiMin": 6329510,
+      "gajiMax": 8734850,
+      "usiaMin": 18,
+      "usiaMax": 35,
+      "uraian": "Melaksanakan kegiatan teknologi informasi berbasis komputer yang meliputi tata kelola dan tata laksana teknologi informasi.",
+      "pendidikan": [
+        "S-1 TEKNIK INFORMATIKA",
+        "S-1 TEKNIK KOMPUTER"
+      ],
+      "dokumen": [
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Surat persetujuan secara tertulis untuk mengikuti seleksi yang ditandatangani oleh ketua yayasan bagi pelamar dengan status guru non ASN yang bekerja pada satuan pendidikan yang diselenggarakan oleh masyarakat.",
         "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
       ]
     },
