@@ -1,5 +1,5 @@
 {
-  "dibacaPada": "2026-12-02",
+  "dibacaPada": "2026-12-03",
   "pendaftaran": {
     "mulai": "2026-11-27",
     "tutup": "2026-12-21"
@@ -77,7 +77,7 @@
         "Bahasa Inggris": "Tidak disebut di halaman resmi",
         "Fisik": "Tanpa syarat BMI, tinggi, atau batas minus mata",
         "Penempatan": "Seluruh Indonesia atau negara lain, unit ditentukan setelah diterima",
-        "Ikatan dan sanksi": "Belum dicek (PDF pengumuman dan Lampiran III belum dibaca)",
+        "Ikatan dan sanksi": "Ikatan wajib kerja 5 tahun; mengundurkan diri dikenakan ganti rugi Rp50.000.000 (Pengumuman BPKP butir 7–8)",
         "Dokumen khusus": "Surat lamaran dan surat pernyataan dari SSCASN, bermeterai",
         "SKB": "CAT + non-CAT: psikotes (menggugurkan), wawancara"
       },
@@ -742,30 +742,62 @@
     "Kementerian Imigrasi dan Pemasyarakatan": {
       "singkatan": "Kemenimipas",
       "ipkMin": {
-        "umum": 0,
-        "khusus": 0
+        "umum": 2.75,
+        "khusus": 2.75
       },
       "akreditasiMin": 1,
-      "belumLengkap": true,
-      "cekManual": [],
+      "tinggiMin": {
+        "L": 160,
+        "P": 155
+      },
+      "cekManual": [
+        "Tidak buta warna dan tidak pernah patah tulang yang mengganggu tugas; tidak bertato atau bertindik"
+      ],
       "ringkasan": {
-        "IPK minimal": "Belum diketahui",
-        "Akreditasi": "Belum diketahui (cum laude: A/Unggul, dari data SSCASN)",
-        "Bahasa Inggris": "Belum diketahui",
-        "Fisik": "Belum diketahui",
-        "Penempatan": "Belum diketahui",
-        "Ikatan dan sanksi": "Belum diketahui",
-        "Dokumen khusus": "Jalur umum: tidak ada dokumen khusus di data SSCASN",
-        "SKB": "Belum diketahui"
+        "IPK minimal": "2,75",
+        "Akreditasi": "PT dan/atau prodi terakreditasi (cum laude: A/Unggul pada tahun lulus)",
+        "Bahasa Inggris": "Tidak disebut di pengumuman",
+        "Fisik": "Tinggi minimal 160 cm pria / 155 cm wanita (S-1); tidak buta warna; tidak pernah patah tulang yang mengganggu tugas; tidak bertato atau bertindik (wanita boleh satu tindik per telinga)",
+        "Penempatan": "Unit kerja di seluruh Indonesia sesuai kebutuhan organisasi",
+        "Ikatan dan sanksi": "Mundur setelah lulus/NIP dilarang daftar ASN 2 tahun anggaran. Ikatan pindah instansi tidak disebut.",
+        "Dokumen khusus": "Surat pernyataan (format di portal Kemenimipas) bermeterai, e-KTP, transkrip, bukti akreditasi",
+        "SKB": "CAT + non-CAT: tes kesehatan (menggugurkan), wawancara"
       },
       "skb": {
-        "jenis": null,
-        "komponen": []
+        "jenis": "campuran",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "Substansi jabatan (CAT)",
+            "bobot": 70
+          },
+          {
+            "nama": "Tes kesehatan",
+            "bobot": 20,
+            "gugur": true
+          },
+          {
+            "nama": "Wawancara",
+            "bobot": 10
+          }
+        ],
+        "catatan": "Bobot untuk pelamar S-1/D-IV. Pranata Komputer punya skema sendiri (praktik kerja 30%), tetapi formasi yang cocok di sini Analis Keimigrasian."
       },
       "tautan": [
         {
-          "judul": "Situs Kemenimipas (gagal dibuka, 504)",
-          "url": "https://kemenimipas.go.id/"
+          "judul": "Halaman pengumuman resmi",
+          "url": "https://seleksicasn.kemenimipas.go.id/pengumuman/seleksi-pengadaan-calon-pegawai-negeri-sipil-kementerian-imigrasi-dan-pemasyarakatan-tahun-anggaran-2026"
+        },
+        {
+          "judul": "Pengumuman SDM/SA.02.01/19/2026 (PDF)",
+          "url": "https://seleksicasn.kemenimipas.go.id/lampiran/3/unduh"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman SDM/SA.02.01/19/2026 (PDF)",
+          "url": "https://seleksicasn.kemenimipas.go.id/lampiran/3/unduh",
+          "sidik": "2624f090a86624fe734aad5c5dd072093c6c8aa5fbb8f7c0a1126080a903e06c"
         }
       ]
     },
@@ -1092,27 +1124,15 @@
         "SKB": "Non-guru: full CAT BKN. JF guru: CAT BKN 50% + praktik mengajar 35% + kemampuan bahasa Inggris 15%; tidak mengikuti salah satu subtes dinyatakan gugur."
       },
       "skb": {
-        "jenis": "campuran",
+        "jenis": "cat",
         "bobotAkhir": 60,
         "komponen": [
           {
             "nama": "SKB CAT BKN",
-            "bobot": 50
-          },
-          {
-            "nama": "Praktik mengajar (JF guru)",
-            "bobot": 35,
-            "gugur": false,
-            "ket": "skor 1,00-4,00; tidak menggugurkan"
-          },
-          {
-            "nama": "Kemampuan Bahasa Inggris (JF guru)",
-            "bobot": 15,
-            "gugur": false,
-            "ket": "skor 310-677; tidak menggugurkan"
+            "bobot": 100
           }
         ],
-        "catatan": "Komponen tambahan hanya untuk JF guru; jabatan lain full CAT BKN."
+        "catatan": "Tes tambahan (praktik mengajar 35% dan bahasa Inggris 15%) hanya untuk JF guru, tidak berlaku untuk formasi yang cocok di sini."
       },
       "tautan": [
         {
