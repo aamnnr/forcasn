@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-12-02T17:55:36.627Z",
+  "dicekPada": "2026-12-03T08:53:56.472Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -123,6 +123,17 @@
           "url": "https://casn.pertanian.go.id/berkas/01a229d1-adaa-7c41-9d0c-3d29e7ffad16/pengumuman-cpns-kementan-tahun-2026.pdf",
           "status": "gagal",
           "alasan": "HTTP 403"
+        }
+      ]
+    },
+    "Kementerian Imigrasi dan Pemasyarakatan": {
+      "status": "gagal",
+      "berkas": [
+        {
+          "judul": "Pengumuman SDM/SA.02.01/19/2026 (PDF)",
+          "url": "https://seleksicasn.kemenimipas.go.id/lampiran/3/unduh",
+          "status": "gagal",
+          "alasan": "UND_ERR_CONNECT_TIMEOUT"
         }
       ]
     },
