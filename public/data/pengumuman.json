@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-12-04T02:59:57.972Z",
+  "dicekPada": "2026-12-04T11:20:58.798Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -159,12 +159,13 @@
       ]
     },
     "Kementerian Agama": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman 1/SJ/KP.00.1/Peng/11/2026 (PDF)",
           "url": "https://cms2025.kemenag.go.id/storage/files/Pengumuman%20tentang%20Pengadaan%20Calon%20Pegawai%20Negeri%20Sipil%20Kementerian%20Agama%20Tahun%20Anggaran%202026.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "UND_ERR_CONNECT_TIMEOUT"
         }
       ]
     },
