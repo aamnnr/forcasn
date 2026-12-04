@@ -47,7 +47,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      url: ${{ steps.pages3.outputs.page_url || steps.pages2.outputs.page_url || steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -61,5 +61,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      # GitHub kadang belum "melihat" artefak yang baru diunggah (galat: No artifacts named
+      # "github-pages"). Percobaan ulang dengan jeda biasanya cukup; hanya yang terakhir boleh gagal.
       - id: pages
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: ${{ steps.pages.outcome == 'failure' }}
+        run: sleep 45
+      - id: pages2
+        if: ${{ steps.pages.outcome == 'failure' }}
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: ${{ steps.pages.outcome == 'failure' && steps.pages2.outcome == 'failure' }}
+        run: sleep 90
+      - id: pages3
+        if: ${{ steps.pages.outcome == 'failure' && steps.pages2.outcome == 'failure' }}
         uses: actions/deploy-pages@v5
