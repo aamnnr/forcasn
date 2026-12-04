@@ -40,4 +40,5 @@ Bila ada instansi baru atau pengumuman direvisi, perbarui `syarat.json`, termasu
 
 `tukin.json` diisi hanya dari Perpres/Peraturan tukin atau dokumen kelas jabatan resmi. Simpan nominal PNS 100%; halaman menghitung CPNS 80%. Nama jabatan tidak perlu persis sama dengan SSCASN — pencocokan mengabaikan huruf besar dan spasi. Pakai `status: "terverifikasi"` bila kelas jabatan disebut dokumen instansi itu sendiri, dan `"perkiraan"` bila kelas diambil dari dokumen resmi instansi lain. Jangan menambahkan tukin ke `gajiMin`/`gajiMax`: keduanya adalah penghasilan SSCASN yang sudah mencakup tunjangan. Formasi yang kelas jabatannya belum dipetakan menampilkan `—`; tidak ada angka yang ditebak. `status` tingkat instansi (`lengkap`/`sebagian`) hanya menandai cakupan: `lengkap` berarti semua formasi instansi itu sudah dipetakan dan kelas jabatannya terverifikasi.
 
-Profil pengunjung hanya disimpan di `localStorage` browser masing-masing.
+Profil pengunjung hanya disimpan di `localStorage` browser masing-masing. Begitu juga jumlah pelamar dan formasi yang diberi bintang
+(`bintang-cpns`): tidak ikut ke server dan tidak berpindah antar browser atau perangkat.

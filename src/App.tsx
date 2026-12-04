@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { TombolTema } from "./bagian.tsx";
 import { syaratDariDokumen } from "./dokumen.ts";
 import { nilai, PROFIL_KOSONG, rasio, type Formasi, type Profil, type Syarat } from "./cocok.ts";
+import type { Bintang } from "./bintang.ts";
 import { BagianFormasi, type Baris } from "./formasi.tsx";
 import { rentang, statusTahap, type Timeline } from "./jadwal.ts";
 import { TEKS_PANTAU, type Pemantauan } from "./pantau.ts";
@@ -22,6 +23,7 @@ type Data = {
 
 const KUNCI_PROFIL = "profil-cpns";
 const KUNCI_PELAMAR = "pelamar-cpns";
+const KUNCI_BINTANG = "bintang-cpns";
 // Update manual dijalankan di GitHub: hanya akun yang punya akses tulis ke repo yang bisa.
 // Situs statis tidak boleh menyimpan token, jadi tidak bisa memicu workflow sendiri.
 const URL_WORKFLOW = "https://github.com/aamnnr/forcasn/actions/workflows/update-data.yml";
@@ -269,6 +271,7 @@ function Bagian({ id, judul, children }: { id: string; judul: string; children: 
 function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boolean> }) {
   const [profil, setProfil] = useSimpanan<Profil>(KUNCI_PROFIL, PROFIL_KOSONG);
   const [pelamar, setPelamar] = useSimpanan<Record<string, string>>(KUNCI_PELAMAR, {});
+  const [bintang, setBintang] = useSimpanan<Bintang>(KUNCI_BINTANG, {});
   const syarat = data.syarat.instansi;
   const hariIni = hariWIB();
 
@@ -326,6 +329,8 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
               profil={profil}
               ubahProfil={setProfil}
               isiPelamar={(kunci, v) => setPelamar((p) => ({ ...p, [kunci]: v }))}
+              bintang={bintang}
+              setBintang={setBintang}
             />
           </Bagian>
 

@@ -7,19 +7,21 @@ import {
   type ColumnDef,
   type SortingState,
 } from "@tanstack/react-table";
-import { useEffect, useMemo, useState } from "react";
-import { FormProfil, InputPelamar, IsiDetail, judulJenis, Kolom, LABEL, LabelJabatan, LabelStatus, PanelDetail, rentangRupiah, rupiah } from "./bagian.tsx";
+import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react";
+import { FormProfil, InputPelamar, IsiDetail, judulJenis, Kolom, LABEL, LabelJabatan, LabelStatus, PanelDetail, rentangRupiah, rupiah, TombolBintang } from "./bagian.tsx";
+import { bintangYatim, gantiBintang, hapusBintang, waktuBintang, type Bintang } from "./bintang.ts";
 import { rapikanLokasi } from "./riwayat.ts";
 import { cakupan, CAKUPAN, JENIS_JABATAN, jenisJabatan, jenisSkb, SKB, teksRasio, type Cakupan, type JenisJabatan, type JenisSkb, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
 import { tukinCpns, tukinFormasi, type NilaiTukin, type Tukin } from "./tukin.ts";
 
 export type Baris = Formasi & { hasil: Hasil; pelamar: string; rasio: number | undefined; baruBerubah: "baru" | "berubah" | undefined };
 
-const FILTER_KOSONG = { cari: "", instansi: "", jenis: "", jabatan: "", status: "", gaji: "", prodi: "", skb: "" };
-const DI_HP = ["jabatan", "jumlah", "status"];
+const FILTER_KOSONG = { cari: "", instansi: "", jenis: "", jabatan: "", status: "", gaji: "", prodi: "", skb: "", bintang: "" };
+const DI_HP = ["bintang", "jabatan", "jumlah", "status"];
 const tampil = (id: string) => (DI_HP.includes(id) ? "" : "hidden md:table-cell");
 
 const URUTAN: { nilai: string; teks: string; id: string; desc: boolean }[] = [
+  { nilai: "bintang-desc", teks: "Pilihan saya dulu", id: "bintang", desc: true },
   { nilai: "jumlah-desc", teks: "Kursi terbanyak", id: "jumlah", desc: true },
   { nilai: "jumlah-asc", teks: "Kursi paling sedikit", id: "jumlah", desc: false },
   { nilai: "prodi-asc", teks: "Prodi paling sedikit", id: "prodi", desc: false },
@@ -145,6 +147,8 @@ export function BagianFormasi({
   profil,
   ubahProfil,
   isiPelamar,
+  bintang,
+  setBintang,
 }: {
   semua: Baris[];
   syarat: Record<string, Syarat>;
@@ -153,6 +157,8 @@ export function BagianFormasi({
   profil: Profil;
   ubahProfil: (p: Profil) => void;
   isiPelamar: (kunci: string, nilai: string) => void;
+  bintang: Bintang;
+  setBintang: Dispatch<SetStateAction<Bintang>>;
 }) {
   const [filter, setFilter] = useState(FILTER_KOSONG);
   const [sorting, setSorting] = useState<SortingState>([{ id: "jumlah", desc: true }]);
@@ -160,6 +166,15 @@ export function BagianFormasi({
   const [pilih, setPilih] = useState<string | null>(null);
   const layarLebar = useLayarLebar();
   const nama = (i: string) => syarat[i]?.singkatan ?? i;
+  const berbintang = (kunci: string) => kunci in bintang;
+  const tombolBintang = (b: Baris, kelas = "") => (
+    <TombolBintang
+      aktif={berbintang(b.kunci)}
+      ubah={() => setBintang((x) => gantiBintang(x, b.kunci, Date.now()))}
+      label={`${b.jabatan}, ${nama(b.instansi)}, ${rapikanLokasi(b.penempatan)}`}
+      kelas={kelas}
+    />
+  );
 
   const baris = useMemo(() => {
     const q = filter.cari.trim().toLowerCase();
@@ -172,12 +187,20 @@ export function BagianFormasi({
         (!filter.status || b.hasil.status === filter.status) &&
         (!filter.gaji || (b.gajiMax ?? 0) >= Number(filter.gaji)) &&
         (!filter.prodi || cakupan(b.pendidikan)?.kelompok === filter.prodi) &&
-        (!filter.skb || jenisSkb(syarat[b.instansi]) === filter.skb),
+        (!filter.skb || jenisSkb(syarat[b.instansi]) === filter.skb) &&
+        (!filter.bintang || b.kunci in bintang),
     );
-  }, [semua, filter]);
+  }, [semua, filter, bintang]);
 
   const kolom = useMemo<ColumnDef<Baris>[]>(
     () => [
+      {
+        id: "bintang",
+        header: "★",
+        accessorFn: (b) => waktuBintang(bintang, b.kunci),
+        sortDescFirst: true,
+        cell: ({ row }) => tombolBintang(row.original),
+      },
       { id: "instansi", header: "Instansi", accessorFn: (b) => nama(b.instansi) },
       {
         accessorKey: "jabatan",
@@ -244,7 +267,7 @@ export function BagianFormasi({
       },
       { id: "status", header: "Status", accessorFn: (b) => LABEL[b.hasil.status].teks, cell: ({ row }) => <LabelStatus status={row.original.hasil.status} /> },
     ],
-    [syarat, tukin],
+    [syarat, tukin, bintang],
   );
 
   const tabel = useReactTable({
@@ -259,6 +282,9 @@ export function BagianFormasi({
   const terurut = tabel.getRowModel().rows.map((r) => r.original);
 
   const instansiCocok = [...new Set(semua.map((b) => b.instansi))];
+  const kunciAda = useMemo(() => new Set(semua.map((b) => b.kunci)), [semua]);
+  const jumlahBintang = semua.filter((b) => berbintang(b.kunci)).length;
+  const yatim = bintangYatim(bintang, kunciAda);
   const jenisAda = [...new Set(semua.map((b) => b.jenis))];
   // di tampilan kartu hanya yang masih lolos filter; dialog tetap bisa dibuka dari tabel
   const terpilih = baris.find((b) => b.kunci === pilih);
@@ -404,6 +430,15 @@ export function BagianFormasi({
           {baris.length === semua.length ? "Menampilkan semua formasi" : "Sesuai filter"}
         </p>
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            className={`pil border ${filter.bintang ? "pil-aktif border-transparent" : "border-line bg-surface"}`}
+            aria-pressed={!!filter.bintang}
+            title="Tampilkan hanya formasi yang Anda beri bintang"
+            onClick={() => setFilter((f) => ({ ...f, bintang: f.bintang ? "" : "1" }))}
+          >
+            <span aria-hidden className={filter.bintang ? "" : "text-warn"}>★</span> Pilihan saya ({jumlahBintang})
+          </button>
           <select
             className="isian w-auto"
             aria-label="Urutkan"
@@ -428,9 +463,23 @@ export function BagianFormasi({
         </div>
       </div>
 
+      {yatim.length > 0 && (
+        <p className="flex flex-wrap items-center justify-center gap-2 rounded-lg border border-warn px-3 py-2 text-sm" role="status">
+          <span className="font-medium text-warn">!</span>
+          {yatim.length} formasi pilihan Anda sudah tidak ada di data (diubah atau dihapus instansi).
+          <button type="button" className="tombol" onClick={() => setBintang((x) => hapusBintang(x, yatim))}>
+            Hapus dari pilihan
+          </button>
+        </p>
+      )}
+
       {baris.length === 0 ? (
         <div className="kartu grid justify-items-center gap-3 text-center text-sm text-ink-2">
-          <p>Tidak ada formasi dengan filter ini.</p>
+          <p>
+            {filter.bintang && jumlahBintang === 0
+              ? "Belum ada formasi yang diberi bintang. Klik ☆ pada kartu atau baris untuk menyimpannya."
+              : "Tidak ada formasi dengan filter ini."}
+          </p>
           <button type="button" className="tombol-utama" onClick={() => setFilter(FILTER_KOSONG)}>
             Hapus semua filter
           </button>
@@ -439,14 +488,14 @@ export function BagianFormasi({
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
           <ul className="grid gap-3 md:grid-cols-2 lg:max-h-[75vh] lg:grid-cols-1 lg:overflow-y-auto lg:p-0.5">
             {terurut.map((b) => (
-              <li key={b.kunci}>
+              <li key={b.kunci} className="relative">
                 <button
                   type="button"
                   onClick={() => setPilih(b.kunci)}
                   aria-pressed={pilih === b.kunci}
                   className={`kartu group grid h-full w-full cursor-pointer content-start gap-2 text-left transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md motion-reduce:hover:translate-y-0 ${pilih === b.kunci ? "border-brand bg-soft ring-2 ring-brand" : ""}`}
                 >
-                  <span className="flex items-start gap-3">
+                  <span className="flex items-start gap-3 pr-9">
                     <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-soft text-xs font-bold text-accent">
                       {HURUF[nama(b.instansi)] ?? nama(b.instansi).split(" ").filter((k) => /^[A-Z]/.test(k)).map((k) => k[0]).join("").slice(0, 4)}
                     </span>
@@ -489,12 +538,13 @@ export function BagianFormasi({
                     </span>
                   </span>
                 </button>
+                {tombolBintang(b, "absolute top-2 right-2")}
               </li>
             ))}
           </ul>
           <div className="kartu hidden p-0 lg:block lg:max-h-[75vh] lg:overflow-y-auto">
             {terpilih ? (
-              <IsiDetail key={terpilih.kunci} formasi={terpilih} hasil={terpilih.hasil} syarat={syarat[terpilih.instansi]} tukin={tukin}>
+              <IsiDetail key={terpilih.kunci} formasi={terpilih} hasil={terpilih.hasil} syarat={syarat[terpilih.instansi]} tukin={tukin} bintang={tombolBintang(terpilih)}>
                 {detail(terpilih)}
               </IsiDetail>
             ) : (
@@ -593,7 +643,7 @@ export function BagianFormasi({
       {tukin && <BagianTukinInstansi tukin={tukin} />}
 
       {terpilih && !panelSamping && (
-        <PanelDetail key={terpilih.kunci} formasi={terpilih} hasil={terpilih.hasil} syarat={syarat[terpilih.instansi]} tukin={tukin} tutup={() => setPilih(null)}>
+        <PanelDetail key={terpilih.kunci} formasi={terpilih} hasil={terpilih.hasil} syarat={syarat[terpilih.instansi]} tukin={tukin} bintang={tombolBintang(terpilih)} tutup={() => setPilih(null)}>
           {detail(terpilih)}
         </PanelDetail>
       )}

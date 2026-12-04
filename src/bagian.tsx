@@ -174,9 +174,30 @@ export function FormProfil({ profil, ubah }: { profil: Profil; ubah: (p: Profil)
   );
 }
 
-type PropDetail = { formasi: Formasi; hasil: Hasil; syarat: Syarat | undefined; tukin?: Tukin | null; children?: ReactNode };
+/** Bintang untuk menyimpan formasi ke daftar pilihan; dipakai di kartu, tabel, dan detail. */
+export function TombolBintang({ aktif, ubah, label, kelas = "" }: { aktif: boolean; ubah: () => void; label: string; kelas?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        ubah();
+      }}
+      aria-pressed={aktif}
+      aria-label={`${aktif ? "Hapus dari pilihan saya" : "Simpan ke pilihan saya"}: ${label}`}
+      title={aktif ? "Hapus dari pilihan saya" : "Simpan ke pilihan saya"}
+      className={`grid size-9 shrink-0 cursor-pointer place-items-center rounded-full transition hover:scale-110 hover:bg-soft motion-reduce:hover:scale-100 ${aktif ? "text-warn" : "text-ink-2 hover:text-warn"} ${kelas}`}
+    >
+      <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill={aktif ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+        <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z" />
+      </svg>
+    </button>
+  );
+}
 
-export function IsiDetail({ formasi, hasil, syarat, tukin, children, aksi }: PropDetail & { aksi?: ReactNode }) {
+type PropDetail = { formasi: Formasi; hasil: Hasil; syarat: Syarat | undefined; tukin?: Tukin | null; children?: ReactNode; bintang?: ReactNode };
+
+export function IsiDetail({ formasi, hasil, syarat, tukin, children, aksi, bintang }: PropDetail & { aksi?: ReactNode }) {
   const jenis = jenisJabatan(formasi.kodeJabatan, formasi.jabatan);
   const jenjang = jenjangJabatan(formasi.jabatan);
   const labelJabatan =
@@ -189,7 +210,12 @@ export function IsiDetail({ formasi, hasil, syarat, tukin, children, aksi }: Pro
           <p className="text-sm font-medium text-accent">{formasi.instansi}</p>
           <h2 className="text-lg font-semibold text-balance">{formasi.jabatan}</h2>
         </div>
-        {aksi}
+        {(bintang || aksi) && (
+          <div className="flex shrink-0 items-center gap-1">
+            {bintang}
+            {aksi}
+          </div>
+        )}
       </div>
       <dl className="grid grid-cols-2 gap-3 text-sm">
         {[
