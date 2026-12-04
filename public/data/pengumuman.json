@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-12-04T01:57:26.172Z",
+  "dicekPada": "2026-12-04T02:59:57.972Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -84,13 +84,12 @@
       ]
     },
     "Kementerian Luar Negeri": {
-      "status": "gagal",
+      "status": "sama",
       "berkas": [
         {
           "judul": "Pengumuman 00006/KP/11/2026/03 (PDF)",
           "url": "https://e-casn.kemlu.go.id/assets/lib/2026/00006-PENGUMUMAN%20PEMBUKAAN%20SELEKSI%20PENGADAAN%20CPNS%20KEMLU%20TA%202026-signed.pdf",
-          "status": "gagal",
-          "alasan": "UND_ERR_CONNECT_TIMEOUT"
+          "status": "sama"
         }
       ]
     },
