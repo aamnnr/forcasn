@@ -1,0 +1,44 @@
+{
+  "periode": "2026-12-04T11:00:00+07:00",
+  "dibacaPada": "2026-12-06",
+  "sumber": "BKN, infografis @bkngoidofficial",
+  "tautan": [
+    {
+      "judul": "Instagram BKN (@bkngoidofficial)",
+      "url": "https://www.instagram.com/bkngoidofficial/"
+    },
+    {
+      "judul": "Rangkuman Radar Pati, 5 Des 2026",
+      "url": "https://radarpati.jawapos.com/nasional/2612050022/bagaimana-cara-melihat-jumlah-pendaftar-cpns-2026"
+    }
+  ],
+  "total": {
+    "pelamar": 570546,
+    "submit": 191426
+  },
+  "catatan": "Pelamar = sudah memilih formasi; submit = pendaftaran selesai. Angka per instansi, bukan per formasi. Kursi pembagi diambil dari data formasi SSCASN event Seleksi CASN Nasional 2026.",
+  "instansi": {
+    "Badan Gizi Nasional": { "pelamar": 21353, "submit": 5639 },
+    "Badan Intelijen Negara": { "pelamar": 1963, "submit": 154 },
+    "Badan Pemeriksa Keuangan": { "pelamar": 25861, "submit": 7770 },
+    "Badan Pengawasan Keuangan dan Pembangunan": { "pelamar": 29724, "submit": 11784 },
+    "Badan Pusat Statistik": { "pelamar": 28378, "submit": 9191 },
+    "Badan Siber dan Sandi Negara": { "pelamar": 16337, "submit": 1426 },
+    "Kejaksaan Republik Indonesia": { "pelamar": 2811, "submit": 345 },
+    "Kementerian Agama": { "pelamar": 8395, "submit": 3049 },
+    "Kementerian Hak Asasi Manusia": { "pelamar": 51403, "submit": 21761 },
+    "Kementerian Hukum": { "pelamar": 67288, "submit": 28817 },
+    "Kementerian Imigrasi dan Pemasyarakatan": { "pelamar": 62059, "submit": 20454 },
+    "Kementerian Kehutanan": { "pelamar": 97788, "submit": 36262 },
+    "Kementerian Kelautan dan Perikanan": { "pelamar": 16415, "submit": 6169 },
+    "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": { "pelamar": 4641, "submit": 1024 },
+    "Kementerian Kesehatan": { "pelamar": 12074, "submit": 3577 },
+    "Kementerian Keuangan": { "pelamar": 11426, "submit": 4093 },
+    "Kementerian Koperasi": { "pelamar": 27315, "submit": 11208 },
+    "Kementerian Luar Negeri": { "pelamar": 1620, "submit": 294 },
+    "Kementerian Pendidikan Dasar dan Menengah": { "pelamar": 18442, "submit": 3242 },
+    "Kementerian Pertanian": { "pelamar": 26942, "submit": 9456 },
+    "Kepolisian Negara": { "pelamar": 8329, "submit": 1698 },
+    "Mahkamah Agung RI": { "pelamar": 29982, "submit": 4013 }
+  }
+}

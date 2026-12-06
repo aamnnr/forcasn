@@ -6,6 +6,8 @@ import type { Bintang } from "./bintang.ts";
 import { BagianFormasi, type Baris } from "./formasi.tsx";
 import { rentang, statusTahap, type Timeline } from "./jadwal.ts";
 import { TEKS_PANTAU, type Pemantauan } from "./pantau.ts";
+import { BagianPelamar } from "./bagian-pelamar.tsx";
+import type { Pelamar } from "./pelamar.ts";
 import { BagianRiwayat } from "./riwayat-panel.tsx";
 import { TabelSyarat } from "./tabel-syarat.tsx";
 import { kunciBaruBerubah, type Riwayat } from "./riwayat.ts";
@@ -19,6 +21,7 @@ type Data = {
   timeline: Timeline;
   pantau: Pemantauan | null;
   tukin: Tukin | null;
+  pelamar: Pelamar | null;
 };
 
 const KUNCI_PROFIL = "profil-cpns";
@@ -32,6 +35,7 @@ const MENU = [
   ["beranda", "Beranda"],
   ["timeline", "Timeline"],
   ["formasi", "Formasi"],
+  ["pelamar", "Pelamar"],
   ["syarat", "Syarat"],
 ] as const;
 
@@ -75,18 +79,19 @@ async function muatData(): Promise<Data> {
     if (!res.ok) throw new Error(`${nama}.json: HTTP ${res.status}`);
     return res.json();
   };
-  const [formasi, syarat, riwayat, timeline, pantau, tukin] = await Promise.all([
+  const [formasi, syarat, riwayat, timeline, pantau, tukin, pelamar] = await Promise.all([
     ambil("formasi"),
     ambil("syarat"),
     ambil("riwayat"),
     ambil("timeline"),
     ambil("pengumuman").catch(() => null), // pemantauan bersifat tambahan, halaman tetap jalan tanpanya
     ambil("tukin").catch(() => null), // data tukin manual, belum tentu sudah ada
+    ambil("pelamar").catch(() => null), // rekap pelamar BKN, tambahan dan bisa kedaluwarsa
   ]);
   for (const [nama, s] of Object.entries((syarat as Data["syarat"]).instansi)) {
     s.statusBerkas = (pantau as Pemantauan | null)?.instansi[nama]?.status;
   }
-  return { formasi, syarat, riwayat, timeline, pantau, tukin };
+  return { formasi, syarat, riwayat, timeline, pantau, tukin, pelamar };
 }
 
 export default function App() {
@@ -332,6 +337,19 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
               bintang={bintang}
               setBintang={setBintang}
             />
+          </Bagian>
+
+          <Bagian id="pelamar" judul="Pelamar per Instansi">
+            {data.pelamar ? (
+              <BagianPelamar
+                data={data.pelamar}
+                semuaInstansi={data.formasi.instansi}
+                instansiTK={instansiCocok}
+                nama={(i) => syarat[i]?.singkatan ?? i}
+              />
+            ) : (
+              <p className="text-center text-sm text-ink-2">Rekap pelamar belum tersedia.</p>
+            )}
           </Bagian>
 
           <Bagian id="syarat" judul="Syarat Instansi">
