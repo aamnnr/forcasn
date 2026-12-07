@@ -17,8 +17,13 @@ Perintah lain: `npm run data` (ambil data terbaru), `npm test`, `npm run build`.
 ## Update otomatis
 
 `.github/workflows/update-data.yml` berjalan tiap pukul 06.00 WIB (jadwal GitHub bisa terlambat):
-mengambil data, lalu menyimpannya ke repo bila lolos validasi.
+mengambil data dan memantau berkas pengumuman, lalu menyimpannya ke repo bila lolos validasi.
 Bila pengambilan gagal, job `update` merah dan data terakhir dipertahankan.
+
+Pada `push` biasa (perubahan kode atau data manual), job `update` tidak mengambil data maupun
+memantau pengumuman — hanya job `deploy` yang berjalan. Ini mencegah runner GitHub yang diblokir
+situs instansi menimpa hasil pemantauan yang sudah diperiksa dari mesin lokal. Pengambilan data
+tetap berjalan pada jadwal harian dan saat workflow dijalankan manual.
 
 ## Hosting
 
