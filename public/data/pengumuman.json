@@ -1,23 +1,25 @@
 {
-  "dicekPada": "2026-12-08T03:08:41.686Z",
+  "dicekPada": "2026-12-08T07:56:20.772Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman dan lampiran (PDF)",
           "url": "https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2026/11/1-S.Peng-Pengumuman-Tentang-Pengadaan-Calon-Pegawai-Negeri-Sipil-Pada-Pelaksana-Badan-Pemeriksa-Keuangan-TA-2026.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "HTTP 403"
         }
       ]
     },
     "Badan Pengawasan Keuangan dan Pembangunan": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman (PDF)",
           "url": "https://storage-sdm.bpkp.go.id/rekrutmen/cms-public/assets/42831bd0a1570ec06f14c3985ee3d08314e11fdcf84323737e6a097634f9cd4b.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "ECONNRESET"
         }
       ]
     },
@@ -92,32 +94,35 @@
       ]
     },
     "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman 7608/KP.02.02/B4/2026 (PDF)",
           "url": "https://kkbdrive.bkkbn.go.id/public.php/dav/files/PEXPm8DLNGFsLMA/1.%20Pelaksanaan%20Seleksi%20Pengadaan%20Calon%20Pegawai%20Negeri%20Sipil%20Kementerian%20Kependudukan%20dan%20Pembangunan%20Keluarga_Badan%20Kependudukan%20dan%20Keluarga%20Berencana%20Nasional%20Tahun%20Anggaran%202026.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "UND_ERR_CONNECT_TIMEOUT"
         }
       ]
     },
     "Badan Pusat Statistik": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman B-2/02000/KP.100/2026 (PDF)",
           "url": "https://casn.bps.go.id/assets/docs/2026/20261129-Pengumuman-Lowongan-CPNS-BPS-Tahun-2026.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
         }
       ]
     },
     "Kementerian Pertanian": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman B-3728/KP.110/A2/11/2026 (PDF)",
           "url": "https://casn.pertanian.go.id/berkas/01a229d1-adaa-7c41-9d0c-3d29e7ffad16/pengumuman-cpns-kementan-tahun-2026.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "HTTP 403"
         }
       ]
     },
@@ -128,7 +133,7 @@
           "judul": "Pengumuman SDM/SA.02.01/19/2026 (PDF)",
           "url": "https://seleksicasn.kemenimipas.go.id/lampiran/3/unduh",
           "status": "gagal",
-          "alasan": "HTTP 403"
+          "alasan": "UND_ERR_CONNECT_TIMEOUT"
         }
       ]
     },
@@ -143,22 +148,24 @@
       ]
     },
     "Badan Siber dan Sandi Negara": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman PENG.102/BSSN/SU/KP.02.01/11/2026 (PDF)",
           "url": "https://www.bssn.go.id/media/uploads/2026/11/PUM-Seleksi-Pengadaan-CPNS-BSSN-TA-2026_revisi-BKN.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "HTTP 403"
         }
       ]
     },
     "Kementerian Agama": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman 1/SJ/KP.00.1/Peng/11/2026 (PDF)",
           "url": "https://cms2025.kemenag.go.id/storage/files/Pengumuman%20tentang%20Pengadaan%20Calon%20Pegawai%20Negeri%20Sipil%20Kementerian%20Agama%20Tahun%20Anggaran%202026.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "UND_ERR_CONNECT_TIMEOUT"
         }
       ]
     },
@@ -178,12 +185,13 @@
       ]
     },
     "Kementerian Koperasi": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman 12/Pum/SM.KOP/2026 (PDF)",
           "url": "https://berkas.kop.go.id/Pengumuman_Seleksi_CalonPNS_2026.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "HTTP 403"
         }
       ]
     },
@@ -208,12 +216,13 @@
       ]
     },
     "Kementerian Pendidikan Tinggi, Sains, dan Teknologi": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman 4471/DST/A3/KP.01.00/2026 (PDF)",
           "url": "https://osdm.kemdiktisaintek.go.id/pengadaan/uploads/announcements/PENGUMUMAN-SELEKSI-PENERIMAAN-CPNS-KEMDIKTISAINTEK-TA-2026-u-3cda8211ffc8.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "HTTP 403"
         },
         {
           "judul": "Perubahan 4498/DST/A3/KP.01.00/2026 (PDF)",
