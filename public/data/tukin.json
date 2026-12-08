@@ -1,5 +1,5 @@
 {
-  "dibacaPada": "2026-12-02",
+  "dibacaPada": "2026-12-08",
   "catatan": [
     "Nominal adalah tukin PNS 100% per bulan sebelum pajak dan potongan.",
     "CPNS menerima 80% dari nominal kelas jabatannya.",
@@ -7,7 +7,8 @@
     "Penghasilan SSCASN sudah mencakup tunjangan; jangan menjumlahkan tukin ke penghasilan.",
     "Status terverifikasi berarti kelas jabatan disebut dokumen resmi instansi itu sendiri; perkiraan berarti kelas diambil dari dokumen resmi instansi lain dan belum dikonfirmasi untuk instansi ini.",
     "Angka hanya diisi bila ada Perpres/Peraturan tukin atau dokumen kelas jabatan resmi.",
-    "Tautan peraturan.go.id untuk Perpres 74/2025 dan 29/2025 belum tersedia; dasar hukumnya dikutip lewat peraturan pelaksana resmi instansi."
+    "Tautan peraturan.go.id untuk Perpres 74/2025 dan 29/2025 belum tersedia; dasar hukumnya dikutip lewat peraturan pelaksana resmi instansi.",
+    "Kelas jabatan Kemendiktisaintek diambil dari Kepmendikbudristek 22/O/2024 untuk LLDIKTI karena Kepmen kelas jabatan khusus Kemendiktisaintek belum ditemukan; nominalnya memakai lampiran Perpres 19/2025."
   ],
   "instansi": {
     "Badan Pusat Statistik": {
@@ -704,6 +705,71 @@
           "kelas": 8,
           "status": "perkiraan",
           "dasar": "Kelas 8 konsisten di beberapa daftar kelas jabatan K/L; dokumen kelas jabatan instansi ini belum ditemukan."
+        }
+      }
+    },
+    "Kementerian Pendidikan Tinggi, Sains, dan Teknologi": {
+      "singkatan": "Kemendiktisaintek",
+      "status": "sebagian",
+      "dasarHukum": [
+        {
+          "judul": "Perpres 19/2025 — Tukin pegawai Kemendiktisaintek",
+          "url": "https://peraturan.bpk.go.id/Details/316720/perpres-no-19-tahun-2025"
+        },
+        {
+          "judul": "Kepmendikbudristek 22/O/2024 — Kelas jabatan LLDIKTI",
+          "url": "https://lldikti5.kemdiktisaintek.go.id/assets/files/aturan/lldikti5_22O2024.pdf"
+        }
+      ],
+      "tabel": [
+        { "kelas": 1, "nominal": 2531250 },
+        { "kelas": 2, "nominal": 2708250 },
+        { "kelas": 3, "nominal": 2898000 },
+        { "kelas": 4, "nominal": 2985000 },
+        { "kelas": 5, "nominal": 3134250 },
+        { "kelas": 6, "nominal": 3510400 },
+        { "kelas": 7, "nominal": 3915950 },
+        { "kelas": 8, "nominal": 4595150 },
+        { "kelas": 9, "nominal": 5079200 },
+        { "kelas": 10, "nominal": 5979200 },
+        { "kelas": 11, "nominal": 8757600 },
+        { "kelas": 12, "nominal": 9896000 },
+        { "kelas": 13, "nominal": 10936000 },
+        { "kelas": 14, "nominal": 17064000 },
+        { "kelas": 15, "nominal": 19280000 },
+        { "kelas": 16, "nominal": 27577500 },
+        { "kelas": 17, "nominal": 33240000 }
+      ],
+      "formasi": {
+        "Pranata Komputer Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kepmendikbudristek 22/O/2024 — Kelas Jabatan di Lingkungan LLDIKTI (unit yang kini berada di Kemendiktisaintek); belum ada Kepmen Kemendiktisaintek khusus."
+        },
+        "Pranata Laboratorium Pendidikan Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kepmendikbudristek 22/O/2024 — Kelas Jabatan di Lingkungan LLDIKTI (unit yang kini berada di Kemendiktisaintek); belum ada Kepmen Kemendiktisaintek khusus."
+        },
+        "Arsiparis Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kepmendikbudristek 22/O/2024 — Kelas Jabatan di Lingkungan LLDIKTI (unit yang kini berada di Kemendiktisaintek); belum ada Kepmen Kemendiktisaintek khusus."
+        },
+        "Perencana Ahli Pertama": {
+          "kelas": 8,
+          "status": "perkiraan",
+          "dasar": "Kepmendikbudristek 22/O/2024 — Kelas Jabatan di Lingkungan LLDIKTI (unit yang kini berada di Kemendiktisaintek); belum ada Kepmen Kemendiktisaintek khusus."
+        },
+        "PENELAAH TEKNIS KEBIJAKAN": {
+          "kelas": 7,
+          "status": "perkiraan",
+          "dasar": "Kepmendikbudristek 22/O/2024 — Kelas Jabatan di Lingkungan LLDIKTI (unit yang kini berada di Kemendiktisaintek); jabatan pelaksana ini tercatat kelas 7, belum ada Kepmen Kemendiktisaintek khusus."
+        },
+        "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI": {
+          "kelas": 7,
+          "status": "perkiraan",
+          "dasar": "Kepmendikbudristek 22/O/2024 — Kelas Jabatan di Lingkungan LLDIKTI (unit yang kini berada di Kemendiktisaintek); jabatan pelaksana ini tercatat kelas 7, belum ada Kepmen Kemendiktisaintek khusus."
         }
       }
     }

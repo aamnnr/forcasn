@@ -103,6 +103,16 @@ export function BagianPelamar({
   const rasioTampil = keketatan(totalTampil.pelamar, totalTampil.kursi);
   const tanpaFormasi = semuaBaris.filter((b) => !b.relevan).length;
 
+  // Instansi yang sudah membuka formasi tetapi belum masuk rilis BKN. Tanpa angka,
+  // jadi tidak boleh diberi pelamar 0 dan tidak ikut menghitung rasio.
+  const belumDirilis = useMemo(() => {
+    const ada = new Set(Object.keys(data.instansi));
+    const kursi = new Map(semuaInstansi.map((i) => [i.instansi, i.totalKursi]));
+    return (data.belumDirilis ?? [])
+      .filter((n) => !ada.has(n))
+      .map((n) => ({ instansi: n, kursi: kursi.get(n) }));
+  }, [data, semuaInstansi]);
+
   const kartu = [
     { label: "Pelamar", nilai: angka(totalDasar.pelamar), ket: `${dasar.length} instansi · seluruh formasi` },
     { label: "Sudah submit", nilai: angka(totalDasar.submit), ket: persenSubmit === undefined ? "dari pelamar" : `${angka(Math.round(persenSubmit * 10) / 10)}% dari pelamar` },
@@ -152,6 +162,8 @@ export function BagianPelamar({
               Dari {dasar.length} instansi yang membuka formasi S-1 Teknik Komputer, <strong>{angka(totalDasar.pelamar)}</strong> pelamar
               memperebutkan <strong>{angka(totalDasar.kursi)}</strong> kursi seluruh jurusan — <strong>{rasioDasar === undefined ? "rasio belum bisa dihitung" : teksKeketatan(rasioDasar)}</strong>.
               Paling ketat: {palingKetat.map((b) => sorot(b, nama)).join(", ")}. Paling longgar: {palingLonggar.map((b) => sorot(b, nama)).join(", ")}.
+              {belumDirilis.length > 0 &&
+                ` ${belumDirilis.length} instansi yang membuka formasi S-1 Teknik Komputer belum dirilis BKN sehingga tidak ikut dihitung.`}
             </>
           ) : (
             <>Kursi pembagi belum tersedia di data formasi, jadi rasio belum bisa dihitung.</>
@@ -204,6 +216,13 @@ export function BagianPelamar({
             </tfoot>
           </table>
         </div>
+
+        {belumDirilis.length > 0 && (
+          <p className="mt-2 text-xs text-ink-2">
+            Belum dirilis BKN: {belumDirilis.map((b) => `${nama(b.instansi)}${b.kursi === undefined ? "" : ` (${angka(b.kursi)} kursi)`}`).join(", ")}.
+            Instansi ini membuka formasi S-1 Teknik Komputer, tetapi angkanya belum tersedia sehingga tidak dihitung dalam rasio di atas.
+          </p>
+        )}
 
         <p className="mt-2 text-xs text-ink-2">
           * Kursi adalah total kebutuhan instansi untuk semua jurusan, bukan kursi S-1 Teknik Komputer. BKN belum merilis jumlah pelamar

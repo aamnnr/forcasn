@@ -16,7 +16,7 @@
     "pelamar": 570546,
     "submit": 191426
   },
-  "catatan": "Pelamar = sudah memilih formasi; submit = pendaftaran selesai. Angka per instansi, bukan per formasi. Kursi pembagi diambil dari data formasi SSCASN event Seleksi CASN Nasional 2026.",
+  "catatan": "Pelamar = sudah memilih formasi; submit = pendaftaran selesai. Angka per instansi, bukan per formasi. Kursi pembagi diambil dari data formasi SSCASN event Seleksi CASN Nasional 2026. Kementerian Pendidikan Tinggi, Sains, dan Teknologi (10.456 kursi) membuka formasi tetapi belum masuk rilis ini; angkanya tidak dihitung dalam total.",
   "instansi": {
     "Badan Gizi Nasional": { "pelamar": 21353, "submit": 5639 },
     "Badan Intelijen Negara": { "pelamar": 1963, "submit": 154 },
@@ -40,5 +40,8 @@
     "Kementerian Pertanian": { "pelamar": 26942, "submit": 9456 },
     "Kepolisian Negara": { "pelamar": 8329, "submit": 1698 },
     "Mahkamah Agung RI": { "pelamar": 29982, "submit": 4013 }
-  }
+  },
+  "belumDirilis": [
+    "Kementerian Pendidikan Tinggi, Sains, dan Teknologi"
+  ]
 }

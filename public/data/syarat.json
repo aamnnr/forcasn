@@ -1,5 +1,5 @@
 {
-  "dibacaPada": "2026-12-03",
+  "dibacaPada": "2026-12-08",
   "pendaftaran": {
     "mulai": "2026-11-27",
     "tutup": "2026-12-21"
@@ -1201,6 +1201,64 @@
           "judul": "Pengumuman 34/SEK/PENG.KP1.1.2/XI/2026 (PDF)",
           "url": "https://www.mahkamahagung.go.id/media/15386",
           "sidik": "9758c767791f02405af11c9b3a403d755e48ee3ccc6ded0ba419c9547eef1165"
+        }
+      ]
+    },
+    "Kementerian Pendidikan Tinggi, Sains, dan Teknologi": {
+      "singkatan": "Kemendiktisaintek",
+      "ipkMin": {
+        "umum": 2.8,
+        "khusus": 2.8,
+        "terbaik": 0
+      },
+      "akreditasiMin": 1,
+      "cekManual": [
+        "Jalur cum laude: perguruan tinggi dan program studi wajib terakreditasi A/Unggul saat kelulusan; predikat \"dengan pujian\" dibuktikan ijazah/transkrip/surat keterangan.",
+        "Formasi SMA Unggul Garuda Baru (guru dan tenaga kependidikan): wajib sertifikat bahasa Inggris IELTS 5,5; TOEFL-iBT 51; PTE Academic 45,4; atau TOEFL-ITP 500.",
+        "Formasi SMA Unggul Garuda Baru: SKB tambahan berupa psikotes dan wawancara.",
+        "Pengumuman perubahan 4498/DST/A3/KP.01.00/2026 (8 Desember 2026) menambah pilihan TOEFL-ITP 500 dan mengubah 5 alokasi kebutuhan khusus cum laude menjadi umum di 3 PTN; pastikan rincian formasi yang dilamar sudah versi terbaru."
+      ],
+      "ringkasan": {
+        "IPK minimal": "2,80 skala 4,00 untuk jabatan tenaga kependidikan dan teknis lainnya; 3,00 untuk jabatan Dosen. Jalur cum laude tidak memakai ambang IPK angka, tetapi wajib berpredikat dengan pujian.",
+        "Akreditasi": "Perguruan tinggi dan/atau program studi terakreditasi BAN-PT/LAM saat kelulusan; jalur cum laude wajib PT dan prodi terakreditasi A/Unggul.",
+        "Bahasa Inggris": "Hanya formasi SMA Unggul Garuda Baru (guru dan tenaga kependidikan): IELTS 5,5; TOEFL-iBT 51; PTE Academic 45,4; atau TOEFL-ITP 500.",
+        "Fisik": "Sehat jasmani dan rohani; tidak menggunakan atau memiliki ketergantungan NAPZA; tidak terlibat organisasi kemasyarakatan yang dilarang pemerintah.",
+        "Penempatan": "Seluruh wilayah NKRI atau negara lain yang ditentukan; unit kerja dan rincian kebutuhan mengikuti lampiran pengumuman di osdm.kemdiktisaintek.go.id/pengadaan.",
+        "Ikatan dan sanksi": "Bersedia tidak mengajukan pindah ke instansi lain maupun mutasi antar satuan kerja dengan alasan pribadi paling singkat 5 tahun sejak diangkat CPNS, kecuali ditentukan PyB untuk kebutuhan organisasi.",
+        "Dokumen khusus": "Surat lamaran dan pernyataan SSCASN bermeterai Rp10.000; transkrip nilai, ijazah kualifikasi dasar, bukti peminatan, dan sertifikat digabung dalam 1 file PDF; STR untuk JF tenaga kesehatan; sertifikat bahasa asing untuk formasi SMA Unggul Garuda Baru; penyandang disabilitas: surat keterangan dokter dan tautan video aktivitas.",
+        "SKB": "Semua formasi memakai CAT BKN. Formasi SMA Unggul Garuda Baru menambah psikotes dan wawancara; JF Dosen menambah wawancara dan praktik mengajar/microteaching; JF Guru SMA Unggul Garuda Baru menambah psikotes, praktik mengajar, dan wawancara."
+      },
+      "skb": {
+        "jenis": "campuran",
+        "bobotAkhir": 60,
+        "komponen": [
+          {
+            "nama": "SKB CAT BKN",
+            "bobot": 100
+          }
+        ],
+        "catatan": "Formasi tenaga kependidikan di SMA Unggul Garuda Baru menambah psikotes dan wawancara; formasi lain hanya CAT BKN. Komposisi tambahan untuk JF Dosen dan JF Guru tidak berlaku untuk formasi yang cocok di sini."
+      },
+      "tautan": [
+        {
+          "judul": "Pengumuman 4471/DST/A3/KP.01.00/2026 (PDF)",
+          "url": "https://osdm.kemdiktisaintek.go.id/pengadaan/uploads/announcements/PENGUMUMAN-SELEKSI-PENERIMAAN-CPNS-KEMDIKTISAINTEK-TA-2026-u-3cda8211ffc8.pdf"
+        },
+        {
+          "judul": "Perubahan 4498/DST/A3/KP.01.00/2026 (PDF)",
+          "url": "https://kemdiktisaintek.go.id/api/file/humas-production/announcements/2026/12/files/b1558543-69aa-4695-ad25-aee19bcd6b97/pengumuman_sekolah_garuda.pdf"
+        }
+      ],
+      "pantau": [
+        {
+          "judul": "Pengumuman 4471/DST/A3/KP.01.00/2026 (PDF)",
+          "url": "https://osdm.kemdiktisaintek.go.id/pengadaan/uploads/announcements/PENGUMUMAN-SELEKSI-PENERIMAAN-CPNS-KEMDIKTISAINTEK-TA-2026-u-3cda8211ffc8.pdf",
+          "sidik": "92f426725848a4d290b526059c483133f48047fea04c65b3aa422af8bb41270a"
+        },
+        {
+          "judul": "Perubahan 4498/DST/A3/KP.01.00/2026 (PDF)",
+          "url": "https://kemdiktisaintek.go.id/api/file/humas-production/announcements/2026/12/files/b1558543-69aa-4695-ad25-aee19bcd6b97/pengumuman_sekolah_garuda.pdf",
+          "sidik": "baec998f3141c87b7ddab41cee968ef43bab13064624d6a20dc6452787f28db6"
         }
       ]
     }

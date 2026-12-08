@@ -10,6 +10,8 @@ export type Pelamar = {
   total: { pelamar: number; submit: number };
   catatan: string;
   instansi: Record<string, { pelamar: number; submit: number }>;
+  /** instansi yang membuka formasi tetapi belum masuk rilis BKN; sengaja tanpa angka */
+  belumDirilis?: string[];
 };
 
 /** Pelamar per kursi. undefined bila angkanya tidak masuk akal atau kursi kosong. */

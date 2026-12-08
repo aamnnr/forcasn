@@ -10,12 +10,19 @@ const formasi = baca<{ instansi: { instansi: string; totalKursi: number }[] }>("
 const kursi = new Map(formasi.instansi.map((i) => [i.instansi, i.totalKursi]));
 
 test("rekap pelamar menutup semua instansi di data formasi", () => {
-  assert.equal(Object.keys(data.instansi).length, kursi.size);
+  const belum = new Set(data.belumDirilis ?? []);
+  const tercakup = new Set([...Object.keys(data.instansi), ...belum]);
+  assert.equal(tercakup.size, kursi.size);
+  for (const nama of kursi.keys()) assert.ok(tercakup.has(nama), `${nama} tidak masuk rekap maupun belumDirilis`);
   for (const [nama, v] of Object.entries(data.instansi)) {
     assert.ok(kursi.has(nama), `${nama} tidak punya kursi pembagi`);
     assert.ok((kursi.get(nama) ?? 0) > 0, `${nama} kursinya kosong`);
     assert.ok(Number.isInteger(v.pelamar) && v.pelamar > 0, `${nama}: pelamar ${v.pelamar}`);
     assert.ok(Number.isInteger(v.submit) && v.submit >= 0 && v.submit <= v.pelamar, `${nama}: submit ${v.submit}`);
+  }
+  for (const nama of belum) {
+    assert.ok(kursi.has(nama), `${nama}: belumDirilis tanpa formasi`);
+    assert.ok(!(nama in data.instansi), `${nama}: sudah punya angka tetapi masih belumDirilis`);
   }
 });
 
