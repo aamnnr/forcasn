@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-12-12T12:00:55.791Z",
+  "dicekPada": "2026-12-13T09:50:45.914Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -34,12 +34,13 @@
       ]
     },
     "Kementerian Hukum": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman SEK.2-KP.02.01-326 (PDF)",
           "url": "https://casn.kemenkum.go.id/download/1",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "balasan bukan file PDF"
         }
       ]
     },
