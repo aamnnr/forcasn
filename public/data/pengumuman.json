@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-12-13T09:50:45.914Z",
+  "dicekPada": "2026-12-14T10:19:32.930Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -65,22 +65,24 @@
       ]
     },
     "Kementerian Kelautan dan Perikanan": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman B.1389/SJ/KP.310/XI/2026 (PDF)",
           "url": "https://portal-repo.kkp.go.id/s/iSdYzTWWjiHWk2A/download/PENGUMUMAN%20PENGADAAN%20PEGAWAI%20NEGERI%20SIPIL%20DI%20LINGKUNGAN%20KEMENTERIAN%20KELAUTAN%20DAN%20PERIKANAN%20TAHUN%20ANGGARAN%202026.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "UND_ERR_CONNECT_TIMEOUT"
         }
       ]
     },
     "Kementerian Keuangan": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman rekrutmen CPNS 2026 (PDF)",
           "url": "https://rekrutmen.kemenkeu.go.id/api/Pengumuman/DokumenPengumuman/fc64ddd7-7a0d-40a1-9f47-07e5f11396ef",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "UND_ERR_CONNECT_TIMEOUT"
         }
       ]
     },
@@ -139,12 +141,13 @@
       ]
     },
     "Badan Intelijen Negara": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman PENG-01/PANSEL CPNS/XI/2026 (PDF)",
           "url": "https://www.bin.go.id/Dokumen/DownloadFile?ID=ff356f73-0556-425d-9365-e5df6fe56d44&Extension=.pdf&FileName=ff356f73-0556-425d-9365-e5df6fe56d44",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "ETIMEDOUT"
         }
       ]
     },
@@ -207,12 +210,13 @@
       ]
     },
     "Mahkamah Agung RI": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman 34/SEK/PENG.KP1.1.2/XI/2026 (PDF)",
           "url": "https://www.mahkamahagung.go.id/media/15386",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "HTTP 403"
         }
       ]
     },
