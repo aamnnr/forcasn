@@ -1229,7 +1229,7 @@
         "SKB": "Semua formasi memakai CAT BKN. Formasi SMA Unggul Garuda Baru menambah psikotes dan wawancara; JF Dosen menambah wawancara dan praktik mengajar/microteaching; JF Guru SMA Unggul Garuda Baru menambah psikotes, praktik mengajar, dan wawancara."
       },
       "skb": {
-        "jenis": "campuran",
+        "jenis": "cat",
         "bobotAkhir": 60,
         "komponen": [
           {
@@ -1237,8 +1237,32 @@
             "bobot": 100
           }
         ],
-        "catatan": "Formasi tenaga kependidikan di SMA Unggul Garuda Baru menambah psikotes dan wawancara; formasi lain hanya CAT BKN. Komposisi tambahan untuk JF Dosen dan JF Guru tidak berlaku untuk formasi yang cocok di sini."
+        "catatan": "Formasi di luar SMA Unggul Garuda Baru hanya CAT BKN. Komposisi tambahan untuk JF Dosen dan JF Guru tidak berlaku untuk formasi yang cocok di sini."
       },
+      "skbFormasi": [
+        {
+          "label": "SMA Unggul Garuda Baru",
+          "cocok": {
+            "penempatan": "SMA Unggul Garuda"
+          },
+          "jenis": "campuran",
+          "komponen": [
+            {
+              "nama": "SKB CAT BKN",
+              "bobot": 100
+            },
+            {
+              "nama": "Psikotes (non-CAT)",
+              "bobot": null
+            },
+            {
+              "nama": "Wawancara (non-CAT)",
+              "bobot": null
+            }
+          ],
+          "catatan": "Formasi tenaga kependidikan di SMA Unggul Garuda Baru menambah psikotes dan wawancara; bobot keduanya tidak disebut di pengumuman."
+        }
+      ],
       "tautan": [
         {
           "judul": "Pengumuman 4471/DST/A3/KP.01.00/2026 (PDF)",

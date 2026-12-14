@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { syaratDariDokumen } from "./dokumen.ts";
 import { TEKS_PANTAU } from "./pantau.ts";
 import { rapikanLokasi } from "./riwayat.ts";
-import { cakupan, JENIS_JABATAN, jenisJabatan, jenisSkb, jenjangJabatan, PROFIL_KOSONG, rapikanProdi, SKB, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
+import { cakupan, JENIS_JABATAN, jenisJabatan, jenisSkb, jenjangJabatan, PROFIL_KOSONG, rapikanProdi, SKB, skbUntuk, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
 import { tukinFormasi, type Tukin } from "./tukin.ts";
 
 export const angkaJt = (n: number) => (n / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 1 });
@@ -203,6 +203,7 @@ export function IsiDetail({ formasi, hasil, syarat, tukin, children, aksi, binta
   const labelJabatan =
     jenis === "lainnya" ? JENIS_JABATAN.lainnya : `${JENIS_JABATAN[jenis]}${jenjang ? ` (${jenjang})` : ""}`;
   const t = tukinFormasi(tukin, formasi.instansi, formasi.jabatan);
+  const skb = skbUntuk(syarat, formasi);
   return (
     <div className="grid gap-4 p-5">
       <div className="flex items-start justify-between gap-3">
@@ -307,14 +308,14 @@ export function IsiDetail({ formasi, hasil, syarat, tukin, children, aksi, binta
       {syarat?.statusBerkas === "berubah" && (
         <p className="rounded-lg border border-warn px-3 py-2 text-sm font-medium text-warn">! {TEKS_PANTAU.berubah}.</p>
       )}
-      {syarat?.skb && (
+      {skb && (
         <section className="text-sm">
           <h3 className="mb-1 text-base font-medium">
-            Seleksi Kompetensi Bidang <span className="text-sm font-normal text-ink-2">({SKB[jenisSkb(syarat)]})</span>
+            Seleksi Kompetensi Bidang <span className="text-sm font-normal text-ink-2">({SKB[jenisSkb(syarat, formasi)]})</span>
           </h3>
-          {syarat.skb.bobotAkhir && <p className="text-ink-2">Bobot SKB {syarat.skb.bobotAkhir}% dari nilai akhir.</p>}
+          {skb.bobotAkhir && <p className="text-ink-2">Bobot SKB {skb.bobotAkhir}% dari nilai akhir.</p>}
           <ul className="mt-1 grid gap-1">
-            {syarat.skb.komponen.map((k) => (
+            {skb.komponen.map((k) => (
               <li key={k.nama} className="flex items-baseline justify-between gap-3 border-b border-line pb-1 last:border-0">
                 <span>
                   {k.nama}
@@ -325,7 +326,7 @@ export function IsiDetail({ formasi, hasil, syarat, tukin, children, aksi, binta
               </li>
             ))}
           </ul>
-          {syarat.skb.catatan && <p className="mt-1 text-ink-2">{syarat.skb.catatan}</p>}
+          {skb.catatan && <p className="mt-1 text-ink-2">{skb.catatan}</p>}
         </section>
       )}
       {children}

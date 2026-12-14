@@ -28,6 +28,12 @@ function Ujian({ syarat }: { syarat: Syarat }) {
           </li>
         ))}
       </ul>
+      {syarat.skbFormasi?.map((v) => (
+        <p key={v.label ?? v.cocok.penempatan ?? v.cocok.jabatan} className="mt-1 text-xs">
+          <span className="font-semibold">{v.label ?? v.cocok.penempatan ?? v.cocok.jabatan}</span>: {SKB[v.jenis ?? "belum"]}
+          {v.catatan && <span className="text-ink-2"> — {v.catatan}</span>}
+        </p>
+      ))}
     </>
   );
 }

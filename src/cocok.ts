@@ -30,6 +30,8 @@ export type Syarat = {
   cekManual: string[];
   ringkasan: Record<string, string>;
   skb?: Skb;
+  /** varian SKB yang hanya berlaku untuk sebagian formasi, mis. penempatan tertentu */
+  skbFormasi?: SkbKhusus[];
   /** pengumumannya belum bisa dibaca; isinya baru sebagian */
   belumLengkap?: boolean;
   /** diisi dari pengumuman.json saat halaman dimuat */
@@ -214,8 +216,32 @@ export type Skb = {
   komponen: { nama: string; bobot: number | null; gugur?: boolean; ket?: string }[];
   catatan?: string;
 };
+
+/**
+ * Varian SKB untuk sebagian formasi dalam satu instansi. Contoh: instansi memakai
+ * full CAT, tetapi formasi di penempatan tertentu menambah psikotes dan wawancara.
+ * Kriteria dicocokkan sebagai potongan teks tanpa membedakan huruf besar-kecil.
+ */
+export type SkbKhusus = Skb & {
+  cocok: { penempatan?: string; jabatan?: string; jenis?: string };
+  /** nama singkat penempatan/jabatan untuk ditampilkan di tabel perbandingan */
+  label?: string;
+};
+
 export type JenisSkb = "cat" | "campuran" | "belum";
 
 export const SKB: Record<JenisSkb, string> = { cat: "Full CAT", campuran: "CAT + non-CAT", belum: "SKB belum diketahui" };
 
-export const jenisSkb = (s: Syarat | undefined): JenisSkb => s?.skb?.jenis ?? "belum";
+const memuat = (nilai: string, cari?: string) => !cari || nilai.toLowerCase().includes(cari.trim().toLowerCase());
+
+const cocokSkb = (f: Formasi, v: SkbKhusus) =>
+  memuat(f.penempatan, v.cocok.penempatan) && memuat(f.jabatan, v.cocok.jabatan) && memuat(f.jenis, v.cocok.jenis);
+
+/** SKB yang berlaku untuk satu formasi: varian khusus lebih dulu, lalu SKB instansi. */
+export function skbUntuk(s: Syarat | undefined, f?: Formasi): Skb | undefined {
+  if (!f) return s?.skb;
+  const varian = s?.skbFormasi?.find((v) => cocokSkb(f, v));
+  return varian ? { ...s?.skb, ...varian } : s?.skb;
+}
+
+export const jenisSkb = (s: Syarat | undefined, f?: Formasi): JenisSkb => skbUntuk(s, f)?.jenis ?? "belum";

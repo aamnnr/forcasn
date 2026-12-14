@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { cakupan, jenisJabatan, jenisSkb, jenjangJabatan, nilai, PROFIL_KOSONG, rapikanProdi, rasio, teksRasio, type Formasi, type Syarat } from "../src/cocok.ts";
+import { cakupan, jenisJabatan, jenisSkb, jenjangJabatan, nilai, PROFIL_KOSONG, rapikanProdi, rasio, skbUntuk, teksRasio, type Formasi, type Syarat } from "../src/cocok.ts";
 
 const baca = (n: string) => JSON.parse(readFileSync(new URL(`../public/data/${n}`, import.meta.url), "utf8"));
 const syarat: Record<string, Syarat> = baca("syarat.json").instansi;
@@ -100,6 +100,32 @@ test("jenis SKB tiap instansi, dan bobot komponennya genap 100", () => {
     if (!s.skb?.jenis || s.skb.komponen.some((k) => k.bobot === null && !k.gugur)) continue;
     assert.equal(s.skb.komponen.reduce((n, k) => n + (k.bobot ?? 0), 0), 100, nama);
   }
+});
+
+test("SKB bisa berbeda per formasi dalam satu instansi", () => {
+  const kdt = syarat["Kementerian Pendidikan Tinggi, Sains, dan Teknologi"];
+  assert.equal(jenisSkb(kdt), "cat");
+  const dasar: Formasi = {
+    kunci: "contoh",
+    instansi: "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+    jabatan: "PENELAAH TEKNIS KEBIJAKAN",
+    jenis: "UMUM",
+    penempatan: "SMA Unggul Garuda Belitung Timur, Provinsi Kepulauan Bangka Belitung",
+    jumlah: 1,
+    gajiMin: null,
+    gajiMax: null,
+    usiaMin: null,
+    usiaMax: null,
+    uraian: "",
+    dokumen: [],
+  };
+  assert.equal(jenisSkb(kdt, dasar), "campuran");
+  assert.equal(skbUntuk(kdt, dasar)?.komponen.length, 3);
+  const biasa = { ...dasar, penempatan: "Universitas Syiah Kuala" };
+  assert.equal(jenisSkb(kdt, biasa), "cat");
+  assert.equal(skbUntuk(kdt, biasa)?.komponen.length, 1);
+  // formasi tanpa varian tetap mengikuti SKB instansi
+  assert.equal(jenisSkb(syarat["Badan Pusat Statistik"], { ...biasa, instansi: "Badan Pusat Statistik" }), "cat");
 });
 
 test("ringkasan yang belum lengkap tidak pernah dinyatakan memenuhi", () => {

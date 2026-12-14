@@ -187,7 +187,7 @@ export function BagianFormasi({
         (!filter.status || b.hasil.status === filter.status) &&
         (!filter.gaji || (b.gajiMax ?? 0) >= Number(filter.gaji)) &&
         (!filter.prodi || cakupan(b.pendidikan)?.kelompok === filter.prodi) &&
-        (!filter.skb || jenisSkb(syarat[b.instansi]) === filter.skb) &&
+        (!filter.skb || jenisSkb(syarat[b.instansi], b) === filter.skb) &&
         (!filter.bintang || b.kunci in bintang),
     );
   }, [semua, filter, bintang]);
@@ -248,8 +248,8 @@ export function BagianFormasi({
       {
         id: "skb",
         header: "SKB",
-        accessorFn: (b) => SKB[jenisSkb(syarat[b.instansi])],
-        cell: ({ row }) => <span className="whitespace-nowrap">{jenisSkb(syarat[row.original.instansi]) === "belum" ? "Belum diketahui" : SKB[jenisSkb(syarat[row.original.instansi])]}</span>,
+        accessorFn: (b) => SKB[jenisSkb(syarat[b.instansi], b)],
+        cell: ({ row }) => <span className="whitespace-nowrap">{jenisSkb(syarat[row.original.instansi], row.original) === "belum" ? "Belum diketahui" : SKB[jenisSkb(syarat[row.original.instansi], row.original)]}</span>,
       },
       {
         id: "rasio",
@@ -414,7 +414,7 @@ export function BagianFormasi({
             <option value="">Semua</option>
             {(Object.keys(SKB) as JenisSkb[]).map((k) => (
               <option key={k} value={k}>
-                {SKB[k]} ({semua.filter((b) => jenisSkb(syarat[b.instansi]) === k).length})
+                {SKB[k]} ({semua.filter((b) => jenisSkb(syarat[b.instansi], b) === k).length})
               </option>
             ))}
           </select>
@@ -523,8 +523,8 @@ export function BagianFormasi({
                         {cakupan(b.pendidikan)!.teks}
                       </span>
                     )}
-                    <span className={`rounded-md border px-2 py-0.5 ${jenisSkb(syarat[b.instansi]) === "campuran" ? "border-warn text-warn" : "border-line"}`}>
-                      {SKB[jenisSkb(syarat[b.instansi])]}
+                    <span className={`rounded-md border px-2 py-0.5 ${jenisSkb(syarat[b.instansi], b) === "campuran" ? "border-warn text-warn" : "border-line"}`}>
+                      {SKB[jenisSkb(syarat[b.instansi], b)]}
                     </span>
                     <span className="rounded-md border border-line px-2 py-0.5">{b.jumlah} kebutuhan</span>
                     <span className="rounded-md border border-line px-2 py-0.5">{rentangRupiah(b.gajiMin, b.gajiMax)}</span>
