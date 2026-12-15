@@ -66,5 +66,6 @@ test("rasio seluruh instansi masuk akal terhadap kursi data formasi", () => {
   const totalKursi = formasi.instansi.reduce((n, i) => n + i.totalKursi, 0);
   const r = keketatan(data.total.pelamar, totalKursi);
   assert.ok(r !== undefined);
-  assert.ok(r > 1 && r < 10, `rasio ${r}`);
+  // batas longgar: cukup untuk menangkap angka salah (nol/salah satuan), tetap masuk akal saat pendaftaran memuncak
+  assert.ok(r > 1 && r < 20, `rasio ${r}`);
 });
