@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-12-14T10:19:32.930Z",
+  "dicekPada": "2026-12-15T16:18:08.519Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -34,13 +34,12 @@
       ]
     },
     "Kementerian Hukum": {
-      "status": "gagal",
+      "status": "sama",
       "berkas": [
         {
           "judul": "Pengumuman SEK.2-KP.02.01-326 (PDF)",
           "url": "https://casn.kemenkum.go.id/download/1",
-          "status": "gagal",
-          "alasan": "balasan bukan file PDF"
+          "status": "sama"
         }
       ]
     },
@@ -65,13 +64,12 @@
       ]
     },
     "Kementerian Kelautan dan Perikanan": {
-      "status": "gagal",
+      "status": "sama",
       "berkas": [
         {
           "judul": "Pengumuman B.1389/SJ/KP.310/XI/2026 (PDF)",
           "url": "https://portal-repo.kkp.go.id/s/iSdYzTWWjiHWk2A/download/PENGUMUMAN%20PENGADAAN%20PEGAWAI%20NEGERI%20SIPIL%20DI%20LINGKUNGAN%20KEMENTERIAN%20KELAUTAN%20DAN%20PERIKANAN%20TAHUN%20ANGGARAN%202026.pdf",
-          "status": "gagal",
-          "alasan": "UND_ERR_CONNECT_TIMEOUT"
+          "status": "sama"
         }
       ]
     },
@@ -141,13 +139,12 @@
       ]
     },
     "Badan Intelijen Negara": {
-      "status": "gagal",
+      "status": "sama",
       "berkas": [
         {
           "judul": "Pengumuman PENG-01/PANSEL CPNS/XI/2026 (PDF)",
           "url": "https://www.bin.go.id/Dokumen/DownloadFile?ID=ff356f73-0556-425d-9365-e5df6fe56d44&Extension=.pdf&FileName=ff356f73-0556-425d-9365-e5df6fe56d44",
-          "status": "gagal",
-          "alasan": "ETIMEDOUT"
+          "status": "sama"
         }
       ]
     },
