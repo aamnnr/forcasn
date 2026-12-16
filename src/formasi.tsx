@@ -12,6 +12,7 @@ import { FormProfil, InputPelamar, IsiDetail, judulJenis, Kolom, LABEL, LabelJab
 import { bintangYatim, gantiBintang, hapusBintang, waktuBintang, type Bintang } from "./bintang.ts";
 import { rapikanLokasi } from "./riwayat.ts";
 import { cakupan, CAKUPAN, JENIS_JABATAN, jenisJabatan, jenisSkb, SKB, teksRasio, type Cakupan, type JenisJabatan, type JenisSkb, type Formasi, type Hasil, type Profil, type Status, type Syarat } from "./cocok.ts";
+import { keketatan, type Pelamar } from "./pelamar.ts";
 import { tukinCpns, tukinFormasi, type NilaiTukin, type Tukin } from "./tukin.ts";
 
 export type Baris = Formasi & { hasil: Hasil; pelamar: string; rasio: number | undefined; baruBerubah: "baru" | "berubah" | undefined };
@@ -144,6 +145,7 @@ export function BagianFormasi({
   syarat,
   tukin,
   semuaInstansi,
+  pelamarInstansi,
   profil,
   ubahProfil,
   isiPelamar,
@@ -154,6 +156,7 @@ export function BagianFormasi({
   syarat: Record<string, Syarat>;
   tukin: Tukin | null;
   semuaInstansi: { instansi: string; totalKursi: number }[];
+  pelamarInstansi: Pelamar | null;
   profil: Profil;
   ubahProfil: (p: Profil) => void;
   isiPelamar: (kunci: string, nilai: string) => void;
@@ -254,7 +257,7 @@ export function BagianFormasi({
       {
         id: "rasio",
         header: "Pelamar / rasio",
-        accessorFn: (b) => b.rasio,
+        accessorFn: (b) => b.rasio ?? rasioInstansiMap.get(b.instansi),
         // yang belum diisi selalu di bawah; klik pertama mengurutkan dari yang paling longgar
         sortUndefined: "last",
         sortDescFirst: false,
@@ -269,6 +272,18 @@ export function BagianFormasi({
     ],
     [syarat, tukin, bintang],
   );
+
+  const rasioInstansiMap = useMemo(() => {
+    const m = new Map<string, number>();
+    if (!pelamarInstansi) return m;
+    const kursiMap = new Map(semuaInstansi.map((i) => [i.instansi, i.totalKursi]));
+    for (const [inst, v] of Object.entries(pelamarInstansi.instansi)) {
+      const k = kursiMap.get(inst);
+      const r = k !== undefined ? keketatan(v.pelamar, k) : undefined;
+      if (r !== undefined) m.set(inst, r);
+    }
+    return m;
+  }, [pelamarInstansi, semuaInstansi]);
 
   const tabel = useReactTable({
     data: baris,

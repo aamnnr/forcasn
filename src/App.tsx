@@ -331,6 +331,7 @@ function Halaman({ data, muatUlang }: { data: Data; muatUlang: () => Promise<boo
               syarat={syarat}
               tukin={data.tukin}
               semuaInstansi={data.formasi.instansi}
+              pelamarInstansi={data.pelamar}
               profil={profil}
               ubahProfil={setProfil}
               isiPelamar={(kunci, v) => setPelamar((p) => ({ ...p, [kunci]: v }))}
