@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-12-17T02:54:50.635Z",
+  "dicekPada": "2026-12-18T01:50:59.904Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -112,7 +112,7 @@
           "judul": "Pengumuman B-2/02000/KP.100/2026 (PDF)",
           "url": "https://casn.bps.go.id/assets/docs/2026/20261129-Pengumuman-Lowongan-CPNS-BPS-Tahun-2026.pdf",
           "status": "gagal",
-          "alasan": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+          "alasan": "UND_ERR_CONNECT_TIMEOUT"
         }
       ]
     },
@@ -171,17 +171,19 @@
       ]
     },
     "Kementerian Kesehatan": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman KP.01.02/A/19423/2026 (PDF)",
           "url": "https://casn.kemkes.go.id/documents26/cpns/Pengumuman_Pengadaan_CPNS_2026.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "The operation was aborted due to timeout"
         },
         {
           "judul": "Lampiran 2: persyaratan kualifikasi pendidikan dan STR (PDF)",
           "url": "https://casn.kemkes.go.id/documents26/cpns/Lampiran_2_SE_Persyaratan_Kualdik_dan_STR_CPNS_2026.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "The operation was aborted due to timeout"
         }
       ]
     },
