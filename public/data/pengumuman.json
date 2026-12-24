@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-12-23T02:58:56.053Z",
+  "dicekPada": "2026-12-24T02:57:34.266Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -80,7 +80,7 @@
           "judul": "Pengumuman rekrutmen CPNS 2026 (PDF)",
           "url": "https://rekrutmen.kemenkeu.go.id/api/Pengumuman/DokumenPengumuman/fc64ddd7-7a0d-40a1-9f47-07e5f11396ef",
           "status": "gagal",
-          "alasan": "UND_ERR_CONNECT_TIMEOUT"
+          "alasan": "UND_ERR_SOCKET"
         }
       ]
     },
@@ -139,12 +139,13 @@
       ]
     },
     "Badan Intelijen Negara": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman PENG-01/PANSEL CPNS/XI/2026 (PDF)",
           "url": "https://www.bin.go.id/Dokumen/DownloadFile?ID=ff356f73-0556-425d-9365-e5df6fe56d44&Extension=.pdf&FileName=ff356f73-0556-425d-9365-e5df6fe56d44",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "ECONNREFUSED"
         }
       ]
     },
