@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-12-26T02:41:15.894Z",
+  "dicekPada": "2026-12-27T02:03:28.364Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -172,19 +172,17 @@
       ]
     },
     "Kementerian Kesehatan": {
-      "status": "gagal",
+      "status": "sama",
       "berkas": [
         {
           "judul": "Pengumuman KP.01.02/A/19423/2026 (PDF)",
           "url": "https://casn.kemkes.go.id/documents26/cpns/Pengumuman_Pengadaan_CPNS_2026.pdf",
-          "status": "gagal",
-          "alasan": "UND_ERR_CONNECT_TIMEOUT"
+          "status": "sama"
         },
         {
           "judul": "Lampiran 2: persyaratan kualifikasi pendidikan dan STR (PDF)",
           "url": "https://casn.kemkes.go.id/documents26/cpns/Lampiran_2_SE_Persyaratan_Kualdik_dan_STR_CPNS_2026.pdf",
-          "status": "gagal",
-          "alasan": "UND_ERR_CONNECT_TIMEOUT"
+          "status": "sama"
         }
       ]
     },
@@ -232,8 +230,7 @@
         {
           "judul": "Perubahan 4498/DST/A3/KP.01.00/2026 (PDF)",
           "url": "https://kemdiktisaintek.go.id/api/file/humas-production/announcements/2026/12/files/b1558543-69aa-4695-ad25-aee19bcd6b97/pengumuman_sekolah_garuda.pdf",
-          "status": "gagal",
-          "alasan": "HTTP 403"
+          "status": "sama"
         }
       ]
     }
