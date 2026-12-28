@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-12-27T02:03:28.364Z",
+  "dicekPada": "2026-12-28T02:29:00.376Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -80,7 +80,7 @@
           "judul": "Pengumuman rekrutmen CPNS 2026 (PDF)",
           "url": "https://rekrutmen.kemenkeu.go.id/api/Pengumuman/DokumenPengumuman/fc64ddd7-7a0d-40a1-9f47-07e5f11396ef",
           "status": "gagal",
-          "alasan": "ECONNRESET"
+          "alasan": "UND_ERR_CONNECT_TIMEOUT"
         }
       ]
     },
