@@ -1,5 +1,5 @@
 {
-  "dicekPada": "2026-12-29T04:28:47.407Z",
+  "dicekPada": "2026-12-31T03:12:53.121Z",
   "instansi": {
     "Badan Pemeriksa Keuangan": {
       "status": "gagal",
@@ -64,12 +64,13 @@
       ]
     },
     "Kementerian Kelautan dan Perikanan": {
-      "status": "sama",
+      "status": "gagal",
       "berkas": [
         {
           "judul": "Pengumuman B.1389/SJ/KP.310/XI/2026 (PDF)",
           "url": "https://portal-repo.kkp.go.id/s/iSdYzTWWjiHWk2A/download/PENGUMUMAN%20PENGADAAN%20PEGAWAI%20NEGERI%20SIPIL%20DI%20LINGKUNGAN%20KEMENTERIAN%20KELAUTAN%20DAN%20PERIKANAN%20TAHUN%20ANGGARAN%202026.pdf",
-          "status": "sama"
+          "status": "gagal",
+          "alasan": "UND_ERR_CONNECT_TIMEOUT"
         }
       ]
     },
@@ -145,7 +146,7 @@
           "judul": "Pengumuman PENG-01/PANSEL CPNS/XI/2026 (PDF)",
           "url": "https://www.bin.go.id/Dokumen/DownloadFile?ID=ff356f73-0556-425d-9365-e5df6fe56d44&Extension=.pdf&FileName=ff356f73-0556-425d-9365-e5df6fe56d44",
           "status": "gagal",
-          "alasan": "ECONNREFUSED"
+          "alasan": "ETIMEDOUT"
         }
       ]
     },
